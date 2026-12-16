@@ -71,3 +71,4 @@ _shards/
 !manuscript/*.bbl
 !verify/logs_v3.2/*.log
 !results_reviewer/logs/*.log
+/manuscript/
