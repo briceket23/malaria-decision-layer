@@ -1,0 +1,35 @@
+{
+ "sweep_checkpoint": "rtdetr",
+ "n_configurations": 276,
+ "n_derivable": 137,
+ "n_not_derivable": 139,
+ "n_not_derivable_condition": 92,
+ "n_not_derivable_threshold": 47,
+ "derivable_all_validate": true,
+ "n_derivable_validated": 137,
+ "n_exact": 3,
+ "n_exact_derivable": 1,
+ "n_near": 73,
+ "n_near_derivable": 37,
+ "exact_rows": [
+  {
+   "condition": "matched",
+   "rule": "R3",
+   "theta": 0.6,
+   "derivable": true
+  },
+  {
+   "condition": "raw",
+   "rule": "R3",
+   "theta": 0.6,
+   "derivable": false
+  },
+  {
+   "condition": "source",
+   "rule": "R5",
+   "theta": 0.2,
+   "derivable": false
+  }
+ ],
+ "verdict": "not feasible: per-patient calls cannot be derived for every configuration of the sweep without the detector caches"
+}

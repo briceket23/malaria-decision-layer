@@ -1,0 +1,1538 @@
+[
+  {
+    "analysis": "results",
+    "paths": {
+      "predictions": "D:\\malariaaggregation\\malaria-decision-layer_release_v3.1\\malaria-decision-layer\\results\\predictions.csv",
+      "patients": "D:\\malariaaggregation\\malaria-decision-layer_release_v3.1\\malaria-decision-layer\\data\\patients.csv"
+    },
+    "sha256": {
+      "predictions_csv": "ebe2947c18f86672431ff0bd5df114572e81b797f5386ff00cef1434d34901e0",
+      "patients_csv": "a3baf45003711621d2cc04a85b624db6f0eccd933af5bede33f8a440c2afd5c4"
+    },
+    "cohort": {
+      "patients": 170,
+      "observations": 5100,
+      "rules": [
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R6b",
+        "R7",
+        "R8"
+      ],
+      "checkpoints": [
+        "rtdetr",
+        "yolov5x",
+        "yolov8x"
+      ],
+      "cluster_count": 170,
+      "observations_per_cluster_min": 30,
+      "observations_per_cluster_max": 30
+    },
+    "design_matrices": {
+      "additive": {
+        "shape": [
+          5100,
+          12
+        ],
+        "rank": 12,
+        "columns": [
+          "(intercept)",
+          "rule[R1]",
+          "rule[R2]",
+          "rule[R3]",
+          "rule[R4]",
+          "rule[R5]",
+          "rule[R6]",
+          "rule[R6b]",
+          "rule[R7]",
+          "rule[R8]",
+          "ckpt[yolov5x]",
+          "ckpt[yolov8x]"
+        ],
+        "condition_number": 12.069315229864072,
+        "reference_rule": "R0",
+        "reference_checkpoint": "rtdetr"
+      },
+      "full_interaction": {
+        "shape": [
+          5100,
+          30
+        ],
+        "rank": 30,
+        "columns": [
+          "(intercept)",
+          "rule[R1]",
+          "rule[R2]",
+          "rule[R3]",
+          "rule[R4]",
+          "rule[R5]",
+          "rule[R6]",
+          "rule[R6b]",
+          "rule[R7]",
+          "rule[R8]",
+          "ckpt[yolov5x]",
+          "ckpt[yolov8x]",
+          "rule[R1]:ckpt[yolov5x]",
+          "rule[R1]:ckpt[yolov8x]",
+          "rule[R2]:ckpt[yolov5x]",
+          "rule[R2]:ckpt[yolov8x]",
+          "rule[R3]:ckpt[yolov5x]",
+          "rule[R3]:ckpt[yolov8x]",
+          "rule[R4]:ckpt[yolov5x]",
+          "rule[R4]:ckpt[yolov8x]",
+          "rule[R5]:ckpt[yolov5x]",
+          "rule[R5]:ckpt[yolov8x]",
+          "rule[R6]:ckpt[yolov5x]",
+          "rule[R6]:ckpt[yolov8x]",
+          "rule[R6b]:ckpt[yolov5x]",
+          "rule[R6b]:ckpt[yolov8x]",
+          "rule[R7]:ckpt[yolov5x]",
+          "rule[R7]:ckpt[yolov8x]",
+          "rule[R8]:ckpt[yolov5x]",
+          "rule[R8]:ckpt[yolov8x]"
+        ],
+        "condition_number": 40.7104302656182,
+        "interaction_terms": 18
+      }
+    },
+    "additive_model": {
+      "exchangeable": {
+        "converged": true,
+        "iterations_reported": 7,
+        "working_correlation": "Exchangeable",
+        "dependence_parameters": 0.3410627298531646,
+        "covariance_type": "robust"
+      },
+      "independence": {
+        "converged": true,
+        "iterations_reported": 1,
+        "working_correlation": "Independence",
+        "dependence_parameters": null,
+        "covariance_type": "robust"
+      },
+      "hand_fisher_independence": {
+        "converged": true,
+        "clusters": 170,
+        "method": "Fisher scoring with independence working mean and cluster sandwich covariance"
+      },
+      "coefficient_gaps": {
+        "exchangeable_vs_independence_max_abs_beta": 0.07600002514263249,
+        "independence_vs_hand_fisher_max_abs_beta": 5.090217136682895e-10,
+        "exchangeable_vs_hand_fisher_max_abs_beta": 0.07600002467315436,
+        "largest_exchangeable_independence_coefficient": "(intercept)"
+      },
+      "max_abs_coefficient_difference_hand_vs_exchangeable": 0.07600002467315436,
+      "max_abs_coefficient_difference_hand_vs_independence": 5.090217136682895e-10
+    },
+    "full_interaction_model": {
+      "exchangeable": {
+        "converged": true,
+        "iterations_reported": 1,
+        "working_correlation": "Exchangeable",
+        "dependence_parameters": 0.3430284496668112,
+        "covariance_type": "robust"
+      },
+      "independence": {
+        "converged": true,
+        "iterations_reported": 1,
+        "working_correlation": "Independence",
+        "dependence_parameters": null,
+        "covariance_type": "robust"
+      },
+      "bias_reduced_exchangeable": {
+        "converged": true,
+        "iterations_reported": 1,
+        "working_correlation": "Exchangeable",
+        "dependence_parameters": 0.3430284496668112,
+        "covariance_type": "bias_reduced"
+      },
+      "bias_reduced_independence": {
+        "converged": true,
+        "iterations_reported": 1,
+        "working_correlation": "Independence",
+        "dependence_parameters": null,
+        "covariance_type": "bias_reduced"
+      },
+      "wald_tests": {
+        "exchangeable": {
+          "statistic": 284.7527536680722,
+          "df": 18,
+          "p_value": 6.510791117111285e-50
+        },
+        "independence": {
+          "statistic": 284.7527536680682,
+          "df": 18,
+          "p_value": 6.510791117123687e-50
+        },
+        "exchangeable_bias_reduced": {
+          "statistic": 281.41257430843393,
+          "df": 18,
+          "p_value": 3.1495699943341556e-49
+        },
+        "independence_bias_reduced": {
+          "statistic": 281.412574308442,
+          "df": 18,
+          "p_value": 3.149569994322154e-49
+        },
+        "max_abs_beta_difference_exchangeable_vs_independence": 2.4424906541753444e-15
+      }
+    },
+    "ontology_sensitivities": {
+      "six_parasite_classes": {
+        "observations": 5100,
+        "patients": 170,
+        "mean_patient_correctness": 0.5668627450980392,
+        "design": {
+          "shape": [
+            5100,
+            30
+          ],
+          "rank": 30,
+          "condition_number": 40.7104302656182,
+          "interaction_terms": 18
+        },
+        "exchangeable": {
+          "converged": true,
+          "iterations_reported": 1,
+          "working_correlation": "Exchangeable",
+          "dependence_parameters": 0.3430284496668112,
+          "covariance_type": "robust",
+          "statistic": 284.7527536680722,
+          "df": 18,
+          "p_value": 6.510791117111285e-50
+        },
+        "independence": {
+          "converged": true,
+          "iterations_reported": 1,
+          "working_correlation": "Independence",
+          "dependence_parameters": null,
+          "covariance_type": "robust",
+          "statistic": 284.7527536680682,
+          "df": 18,
+          "p_value": 6.510791117123687e-50
+        },
+        "max_abs_beta_difference": 2.4424906541753444e-15,
+        "separated_cells": 0,
+        "minimum_cell_successes": 43,
+        "minimum_cell_failures": 42
+      },
+      "source_five_merge_ovale_vivax": {
+        "observations": 5100,
+        "patients": 170,
+        "mean_patient_correctness": 0.6333333333333333,
+        "design": {
+          "shape": [
+            5100,
+            30
+          ],
+          "rank": 30,
+          "condition_number": 40.7104302656182,
+          "interaction_terms": 18
+        },
+        "exchangeable": {
+          "converged": true,
+          "iterations_reported": 1,
+          "working_correlation": "Exchangeable",
+          "dependence_parameters": 0.30186472076795573,
+          "covariance_type": "robust",
+          "statistic": 271.0436035755582,
+          "df": 18,
+          "p_value": 4.172503569612767e-47
+        },
+        "independence": {
+          "converged": true,
+          "iterations_reported": 1,
+          "working_correlation": "Independence",
+          "dependence_parameters": null,
+          "covariance_type": "robust",
+          "statistic": 271.043603575553,
+          "df": 18,
+          "p_value": 4.172503569622994e-47
+        },
+        "max_abs_beta_difference": 3.552713678800501e-15,
+        "separated_cells": 0,
+        "minimum_cell_successes": 43,
+        "minimum_cell_failures": 25
+      }
+    },
+    "cell_sparsity": {
+      "zero_success_cells": 0,
+      "zero_failure_cells": 0,
+      "minimum_cell_successes": 43,
+      "minimum_cell_failures": 42,
+      "cells": [
+        {
+          "rule": "R0",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 51,
+          "failures": 119,
+          "accuracy": 0.3
+        },
+        {
+          "rule": "R0",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 95,
+          "failures": 75,
+          "accuracy": 0.5588235294117647
+        },
+        {
+          "rule": "R0",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 92,
+          "failures": 78,
+          "accuracy": 0.5411764705882353
+        },
+        {
+          "rule": "R1",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 107,
+          "failures": 63,
+          "accuracy": 0.6294117647058823
+        },
+        {
+          "rule": "R1",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 108,
+          "failures": 62,
+          "accuracy": 0.6352941176470588
+        },
+        {
+          "rule": "R1",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 111,
+          "failures": 59,
+          "accuracy": 0.6529411764705882
+        },
+        {
+          "rule": "R2",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 54,
+          "failures": 116,
+          "accuracy": 0.3176470588235294
+        },
+        {
+          "rule": "R2",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 104,
+          "failures": 66,
+          "accuracy": 0.611764705882353
+        },
+        {
+          "rule": "R2",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 114,
+          "failures": 56,
+          "accuracy": 0.6705882352941176
+        },
+        {
+          "rule": "R3",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 112,
+          "failures": 58,
+          "accuracy": 0.6588235294117647
+        },
+        {
+          "rule": "R3",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 105,
+          "failures": 65,
+          "accuracy": 0.6176470588235294
+        },
+        {
+          "rule": "R3",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 120,
+          "failures": 50,
+          "accuracy": 0.7058823529411765
+        },
+        {
+          "rule": "R4",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 107,
+          "failures": 63,
+          "accuracy": 0.6294117647058823
+        },
+        {
+          "rule": "R4",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 128,
+          "failures": 42,
+          "accuracy": 0.7529411764705882
+        },
+        {
+          "rule": "R4",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 121,
+          "failures": 49,
+          "accuracy": 0.711764705882353
+        },
+        {
+          "rule": "R5",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 114,
+          "failures": 56,
+          "accuracy": 0.6705882352941176
+        },
+        {
+          "rule": "R5",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 122,
+          "failures": 48,
+          "accuracy": 0.7176470588235294
+        },
+        {
+          "rule": "R5",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 119,
+          "failures": 51,
+          "accuracy": 0.7
+        },
+        {
+          "rule": "R6",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 43,
+          "failures": 127,
+          "accuracy": 0.2529411764705882
+        },
+        {
+          "rule": "R6",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 58,
+          "failures": 112,
+          "accuracy": 0.3411764705882353
+        },
+        {
+          "rule": "R6",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 61,
+          "failures": 109,
+          "accuracy": 0.3588235294117647
+        },
+        {
+          "rule": "R6b",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 43,
+          "failures": 127,
+          "accuracy": 0.2529411764705882
+        },
+        {
+          "rule": "R6b",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 117,
+          "failures": 53,
+          "accuracy": 0.6882352941176471
+        },
+        {
+          "rule": "R6b",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 106,
+          "failures": 64,
+          "accuracy": 0.6235294117647059
+        },
+        {
+          "rule": "R7",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 50,
+          "failures": 120,
+          "accuracy": 0.29411764705882354
+        },
+        {
+          "rule": "R7",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 116,
+          "failures": 54,
+          "accuracy": 0.6823529411764706
+        },
+        {
+          "rule": "R7",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 116,
+          "failures": 54,
+          "accuracy": 0.6823529411764706
+        },
+        {
+          "rule": "R8",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 68,
+          "failures": 102,
+          "accuracy": 0.4
+        },
+        {
+          "rule": "R8",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 113,
+          "failures": 57,
+          "accuracy": 0.6647058823529411
+        },
+        {
+          "rule": "R8",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 116,
+          "failures": 54,
+          "accuracy": 0.6823529411764706
+        }
+      ],
+      "no_separated_cells": true
+    },
+    "interpretation": "The hand-written Fisher-scoring estimator uses an independence working mean. Comparing it with an exchangeable GEE on the non-saturated additive model is not a like-for-like numerical validation. Its coefficient comparison should be made against the statsmodels independence GEE. The full interaction design is saturated at the rule-by-checkpoint cell-mean level; in that model the point estimates and interaction Wald test can be compared across the two working correlations."
+  },
+  {
+    "analysis": "results_source",
+    "paths": {
+      "predictions": "D:\\malariaaggregation\\malaria-decision-layer_release_v3.1\\malaria-decision-layer\\results_source\\predictions.csv",
+      "patients": "D:\\malariaaggregation\\malaria-decision-layer_release_v3.1\\malaria-decision-layer\\data\\patients.csv"
+    },
+    "sha256": {
+      "predictions_csv": "0975540758c27c4fbb2c0d08a13afa133d5d2ca9ab0d4c4070285a934308ee93",
+      "patients_csv": "a3baf45003711621d2cc04a85b624db6f0eccd933af5bede33f8a440c2afd5c4"
+    },
+    "cohort": {
+      "patients": 170,
+      "observations": 5100,
+      "rules": [
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R6b",
+        "R7",
+        "R8"
+      ],
+      "checkpoints": [
+        "rtdetr",
+        "yolov5x",
+        "yolov8x"
+      ],
+      "cluster_count": 170,
+      "observations_per_cluster_min": 30,
+      "observations_per_cluster_max": 30
+    },
+    "design_matrices": {
+      "additive": {
+        "shape": [
+          5100,
+          12
+        ],
+        "rank": 12,
+        "columns": [
+          "(intercept)",
+          "rule[R1]",
+          "rule[R2]",
+          "rule[R3]",
+          "rule[R4]",
+          "rule[R5]",
+          "rule[R6]",
+          "rule[R6b]",
+          "rule[R7]",
+          "rule[R8]",
+          "ckpt[yolov5x]",
+          "ckpt[yolov8x]"
+        ],
+        "condition_number": 12.069315229864072,
+        "reference_rule": "R0",
+        "reference_checkpoint": "rtdetr"
+      },
+      "full_interaction": {
+        "shape": [
+          5100,
+          30
+        ],
+        "rank": 30,
+        "columns": [
+          "(intercept)",
+          "rule[R1]",
+          "rule[R2]",
+          "rule[R3]",
+          "rule[R4]",
+          "rule[R5]",
+          "rule[R6]",
+          "rule[R6b]",
+          "rule[R7]",
+          "rule[R8]",
+          "ckpt[yolov5x]",
+          "ckpt[yolov8x]",
+          "rule[R1]:ckpt[yolov5x]",
+          "rule[R1]:ckpt[yolov8x]",
+          "rule[R2]:ckpt[yolov5x]",
+          "rule[R2]:ckpt[yolov8x]",
+          "rule[R3]:ckpt[yolov5x]",
+          "rule[R3]:ckpt[yolov8x]",
+          "rule[R4]:ckpt[yolov5x]",
+          "rule[R4]:ckpt[yolov8x]",
+          "rule[R5]:ckpt[yolov5x]",
+          "rule[R5]:ckpt[yolov8x]",
+          "rule[R6]:ckpt[yolov5x]",
+          "rule[R6]:ckpt[yolov8x]",
+          "rule[R6b]:ckpt[yolov5x]",
+          "rule[R6b]:ckpt[yolov8x]",
+          "rule[R7]:ckpt[yolov5x]",
+          "rule[R7]:ckpt[yolov8x]",
+          "rule[R8]:ckpt[yolov5x]",
+          "rule[R8]:ckpt[yolov8x]"
+        ],
+        "condition_number": 40.7104302656182,
+        "interaction_terms": 18
+      }
+    },
+    "additive_model": {
+      "exchangeable": {
+        "converged": true,
+        "iterations_reported": 4,
+        "working_correlation": "Exchangeable",
+        "dependence_parameters": 0.4806528215348639,
+        "covariance_type": "robust"
+      },
+      "independence": {
+        "converged": true,
+        "iterations_reported": 1,
+        "working_correlation": "Independence",
+        "dependence_parameters": null,
+        "covariance_type": "robust"
+      },
+      "hand_fisher_independence": {
+        "converged": true,
+        "clusters": 170,
+        "method": "Fisher scoring with independence working mean and cluster sandwich covariance"
+      },
+      "coefficient_gaps": {
+        "exchangeable_vs_independence_max_abs_beta": 0.013224938646064666,
+        "independence_vs_hand_fisher_max_abs_beta": 2.608517846169889e-10,
+        "exchangeable_vs_hand_fisher_max_abs_beta": 0.01322493850591333,
+        "largest_exchangeable_independence_coefficient": "(intercept)"
+      },
+      "max_abs_coefficient_difference_hand_vs_exchangeable": 0.01322493850591333,
+      "max_abs_coefficient_difference_hand_vs_independence": 2.608517846169889e-10
+    },
+    "full_interaction_model": {
+      "exchangeable": {
+        "converged": true,
+        "iterations_reported": 1,
+        "working_correlation": "Exchangeable",
+        "dependence_parameters": 0.4805003136327521,
+        "covariance_type": "robust"
+      },
+      "independence": {
+        "converged": true,
+        "iterations_reported": 1,
+        "working_correlation": "Independence",
+        "dependence_parameters": null,
+        "covariance_type": "robust"
+      },
+      "bias_reduced_exchangeable": {
+        "converged": true,
+        "iterations_reported": 1,
+        "working_correlation": "Exchangeable",
+        "dependence_parameters": 0.4805003136327521,
+        "covariance_type": "bias_reduced"
+      },
+      "bias_reduced_independence": {
+        "converged": true,
+        "iterations_reported": 1,
+        "working_correlation": "Independence",
+        "dependence_parameters": null,
+        "covariance_type": "bias_reduced"
+      },
+      "wald_tests": {
+        "exchangeable": {
+          "statistic": 31.62529609428283,
+          "df": 18,
+          "p_value": 0.02434124225982948
+        },
+        "independence": {
+          "statistic": 31.62529609425659,
+          "df": 18,
+          "p_value": 0.02434124226000217
+        },
+        "exchangeable_bias_reduced": {
+          "statistic": 31.254328088193287,
+          "df": 18,
+          "p_value": 0.02689657244618276
+        },
+        "independence_bias_reduced": {
+          "statistic": 31.254328088183613,
+          "df": 18,
+          "p_value": 0.026896572446252504
+        },
+        "max_abs_beta_difference_exchangeable_vs_independence": 1.7069679003611782e-14
+      }
+    },
+    "ontology_sensitivities": {
+      "six_parasite_classes": {
+        "observations": 5100,
+        "patients": 170,
+        "mean_patient_correctness": 0.6447058823529411,
+        "design": {
+          "shape": [
+            5100,
+            30
+          ],
+          "rank": 30,
+          "condition_number": 40.7104302656182,
+          "interaction_terms": 18
+        },
+        "exchangeable": {
+          "converged": true,
+          "iterations_reported": 1,
+          "working_correlation": "Exchangeable",
+          "dependence_parameters": 0.4805003136327521,
+          "covariance_type": "robust",
+          "statistic": 31.62529609428283,
+          "df": 18,
+          "p_value": 0.02434124225982948
+        },
+        "independence": {
+          "converged": true,
+          "iterations_reported": 1,
+          "working_correlation": "Independence",
+          "dependence_parameters": null,
+          "covariance_type": "robust",
+          "statistic": 31.62529609425659,
+          "df": 18,
+          "p_value": 0.02434124226000217
+        },
+        "max_abs_beta_difference": 1.7069679003611782e-14,
+        "separated_cells": 0,
+        "minimum_cell_successes": 58,
+        "minimum_cell_failures": 40
+      },
+      "source_five_merge_ovale_vivax": {
+        "observations": 5100,
+        "patients": 170,
+        "mean_patient_correctness": 0.721764705882353,
+        "design": {
+          "shape": [
+            5100,
+            30
+          ],
+          "rank": 30,
+          "condition_number": 40.7104302656182,
+          "interaction_terms": 18
+        },
+        "exchangeable": {
+          "converged": true,
+          "iterations_reported": 1,
+          "working_correlation": "Exchangeable",
+          "dependence_parameters": 0.44699325239857307,
+          "covariance_type": "robust",
+          "statistic": 26.742833092082016,
+          "df": 18,
+          "p_value": 0.0839469219337896
+        },
+        "independence": {
+          "converged": true,
+          "iterations_reported": 1,
+          "working_correlation": "Independence",
+          "dependence_parameters": null,
+          "covariance_type": "robust",
+          "statistic": 26.742833092079778,
+          "df": 18,
+          "p_value": 0.08394692193383381
+        },
+        "max_abs_beta_difference": 3.9968028886505635e-15,
+        "separated_cells": 0,
+        "minimum_cell_successes": 58,
+        "minimum_cell_failures": 27
+      }
+    },
+    "cell_sparsity": {
+      "zero_success_cells": 0,
+      "zero_failure_cells": 0,
+      "minimum_cell_successes": 58,
+      "minimum_cell_failures": 40,
+      "cells": [
+        {
+          "rule": "R0",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 105,
+          "failures": 65,
+          "accuracy": 0.6176470588235294
+        },
+        {
+          "rule": "R0",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 120,
+          "failures": 50,
+          "accuracy": 0.7058823529411765
+        },
+        {
+          "rule": "R0",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 117,
+          "failures": 53,
+          "accuracy": 0.6882352941176471
+        },
+        {
+          "rule": "R1",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 107,
+          "failures": 63,
+          "accuracy": 0.6294117647058823
+        },
+        {
+          "rule": "R1",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 110,
+          "failures": 60,
+          "accuracy": 0.6470588235294118
+        },
+        {
+          "rule": "R1",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 113,
+          "failures": 57,
+          "accuracy": 0.6647058823529411
+        },
+        {
+          "rule": "R2",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 111,
+          "failures": 59,
+          "accuracy": 0.6529411764705882
+        },
+        {
+          "rule": "R2",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 109,
+          "failures": 61,
+          "accuracy": 0.6411764705882353
+        },
+        {
+          "rule": "R2",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 116,
+          "failures": 54,
+          "accuracy": 0.6823529411764706
+        },
+        {
+          "rule": "R3",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 111,
+          "failures": 59,
+          "accuracy": 0.6529411764705882
+        },
+        {
+          "rule": "R3",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 110,
+          "failures": 60,
+          "accuracy": 0.6470588235294118
+        },
+        {
+          "rule": "R3",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 118,
+          "failures": 52,
+          "accuracy": 0.6941176470588235
+        },
+        {
+          "rule": "R4",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 107,
+          "failures": 63,
+          "accuracy": 0.6294117647058823
+        },
+        {
+          "rule": "R4",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 125,
+          "failures": 45,
+          "accuracy": 0.7352941176470589
+        },
+        {
+          "rule": "R4",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 123,
+          "failures": 47,
+          "accuracy": 0.7235294117647059
+        },
+        {
+          "rule": "R5",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 114,
+          "failures": 56,
+          "accuracy": 0.6705882352941176
+        },
+        {
+          "rule": "R5",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 122,
+          "failures": 48,
+          "accuracy": 0.7176470588235294
+        },
+        {
+          "rule": "R5",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 119,
+          "failures": 51,
+          "accuracy": 0.7
+        },
+        {
+          "rule": "R6",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 59,
+          "failures": 111,
+          "accuracy": 0.34705882352941175
+        },
+        {
+          "rule": "R6",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 58,
+          "failures": 112,
+          "accuracy": 0.3411764705882353
+        },
+        {
+          "rule": "R6",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 59,
+          "failures": 111,
+          "accuracy": 0.34705882352941175
+        },
+        {
+          "rule": "R6b",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 108,
+          "failures": 62,
+          "accuracy": 0.6352941176470588
+        },
+        {
+          "rule": "R6b",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 130,
+          "failures": 40,
+          "accuracy": 0.7647058823529411
+        },
+        {
+          "rule": "R6b",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 125,
+          "failures": 45,
+          "accuracy": 0.7352941176470589
+        },
+        {
+          "rule": "R7",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 109,
+          "failures": 61,
+          "accuracy": 0.6411764705882353
+        },
+        {
+          "rule": "R7",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 119,
+          "failures": 51,
+          "accuracy": 0.7
+        },
+        {
+          "rule": "R7",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 120,
+          "failures": 50,
+          "accuracy": 0.7058823529411765
+        },
+        {
+          "rule": "R8",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 111,
+          "failures": 59,
+          "accuracy": 0.6529411764705882
+        },
+        {
+          "rule": "R8",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 115,
+          "failures": 55,
+          "accuracy": 0.6764705882352942
+        },
+        {
+          "rule": "R8",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 118,
+          "failures": 52,
+          "accuracy": 0.6941176470588235
+        }
+      ],
+      "no_separated_cells": true
+    },
+    "interpretation": "The hand-written Fisher-scoring estimator uses an independence working mean. Comparing it with an exchangeable GEE on the non-saturated additive model is not a like-for-like numerical validation. Its coefficient comparison should be made against the statsmodels independence GEE. The full interaction design is saturated at the rule-by-checkpoint cell-mean level; in that model the point estimates and interaction Wald test can be compared across the two working correlations."
+  },
+  {
+    "analysis": "results_cap3000",
+    "paths": {
+      "predictions": "D:\\malariaaggregation\\malaria-decision-layer_release_v3.1\\malaria-decision-layer\\results_cap3000\\predictions.csv",
+      "patients": "D:\\malariaaggregation\\malaria-decision-layer_release_v3.1\\malaria-decision-layer\\data\\patients.csv"
+    },
+    "sha256": {
+      "predictions_csv": "7ccf4781da4c41d71a0c9005f2a3317fb987ada23ebe49ae8fc8b82be803a24a",
+      "patients_csv": "a3baf45003711621d2cc04a85b624db6f0eccd933af5bede33f8a440c2afd5c4"
+    },
+    "cohort": {
+      "patients": 170,
+      "observations": 5100,
+      "rules": [
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R6b",
+        "R7",
+        "R8"
+      ],
+      "checkpoints": [
+        "rtdetr",
+        "yolov5x",
+        "yolov8x"
+      ],
+      "cluster_count": 170,
+      "observations_per_cluster_min": 30,
+      "observations_per_cluster_max": 30
+    },
+    "design_matrices": {
+      "additive": {
+        "shape": [
+          5100,
+          12
+        ],
+        "rank": 12,
+        "columns": [
+          "(intercept)",
+          "rule[R1]",
+          "rule[R2]",
+          "rule[R3]",
+          "rule[R4]",
+          "rule[R5]",
+          "rule[R6]",
+          "rule[R6b]",
+          "rule[R7]",
+          "rule[R8]",
+          "ckpt[yolov5x]",
+          "ckpt[yolov8x]"
+        ],
+        "condition_number": 12.069315229864072,
+        "reference_rule": "R0",
+        "reference_checkpoint": "rtdetr"
+      },
+      "full_interaction": {
+        "shape": [
+          5100,
+          30
+        ],
+        "rank": 30,
+        "columns": [
+          "(intercept)",
+          "rule[R1]",
+          "rule[R2]",
+          "rule[R3]",
+          "rule[R4]",
+          "rule[R5]",
+          "rule[R6]",
+          "rule[R6b]",
+          "rule[R7]",
+          "rule[R8]",
+          "ckpt[yolov5x]",
+          "ckpt[yolov8x]",
+          "rule[R1]:ckpt[yolov5x]",
+          "rule[R1]:ckpt[yolov8x]",
+          "rule[R2]:ckpt[yolov5x]",
+          "rule[R2]:ckpt[yolov8x]",
+          "rule[R3]:ckpt[yolov5x]",
+          "rule[R3]:ckpt[yolov8x]",
+          "rule[R4]:ckpt[yolov5x]",
+          "rule[R4]:ckpt[yolov8x]",
+          "rule[R5]:ckpt[yolov5x]",
+          "rule[R5]:ckpt[yolov8x]",
+          "rule[R6]:ckpt[yolov5x]",
+          "rule[R6]:ckpt[yolov8x]",
+          "rule[R6b]:ckpt[yolov5x]",
+          "rule[R6b]:ckpt[yolov8x]",
+          "rule[R7]:ckpt[yolov5x]",
+          "rule[R7]:ckpt[yolov8x]",
+          "rule[R8]:ckpt[yolov5x]",
+          "rule[R8]:ckpt[yolov8x]"
+        ],
+        "condition_number": 40.7104302656182,
+        "interaction_terms": 18
+      }
+    },
+    "additive_model": {
+      "exchangeable": {
+        "converged": true,
+        "iterations_reported": 7,
+        "working_correlation": "Exchangeable",
+        "dependence_parameters": 0.34375067237545626,
+        "covariance_type": "robust"
+      },
+      "independence": {
+        "converged": true,
+        "iterations_reported": 1,
+        "working_correlation": "Independence",
+        "dependence_parameters": null,
+        "covariance_type": "robust"
+      },
+      "hand_fisher_independence": {
+        "converged": true,
+        "clusters": 170,
+        "method": "Fisher scoring with independence working mean and cluster sandwich covariance"
+      },
+      "coefficient_gaps": {
+        "exchangeable_vs_independence_max_abs_beta": 0.07664878373722206,
+        "independence_vs_hand_fisher_max_abs_beta": 5.134124236860771e-10,
+        "exchangeable_vs_hand_fisher_max_abs_beta": 0.0766487832629752,
+        "largest_exchangeable_independence_coefficient": "(intercept)"
+      },
+      "max_abs_coefficient_difference_hand_vs_exchangeable": 0.0766487832629752,
+      "max_abs_coefficient_difference_hand_vs_independence": 5.134124236860771e-10
+    },
+    "full_interaction_model": {
+      "exchangeable": {
+        "converged": true,
+        "iterations_reported": 1,
+        "working_correlation": "Exchangeable",
+        "dependence_parameters": 0.3457646850674942,
+        "covariance_type": "robust"
+      },
+      "independence": {
+        "converged": true,
+        "iterations_reported": 1,
+        "working_correlation": "Independence",
+        "dependence_parameters": null,
+        "covariance_type": "robust"
+      },
+      "bias_reduced_exchangeable": {
+        "converged": true,
+        "iterations_reported": 1,
+        "working_correlation": "Exchangeable",
+        "dependence_parameters": 0.3457646850674942,
+        "covariance_type": "bias_reduced"
+      },
+      "bias_reduced_independence": {
+        "converged": true,
+        "iterations_reported": 1,
+        "working_correlation": "Independence",
+        "dependence_parameters": null,
+        "covariance_type": "bias_reduced"
+      },
+      "wald_tests": {
+        "exchangeable": {
+          "statistic": 280.57640054050773,
+          "df": 18,
+          "p_value": 4.672636814875743e-49
+        },
+        "independence": {
+          "statistic": 280.57640054051245,
+          "df": 18,
+          "p_value": 4.672636814865303e-49
+        },
+        "exchangeable_bias_reduced": {
+          "statistic": 277.2852102365898,
+          "df": 18,
+          "p_value": 2.2056996994529456e-48
+        },
+        "independence_bias_reduced": {
+          "statistic": 277.2852102365945,
+          "df": 18,
+          "p_value": 2.2056996994481103e-48
+        },
+        "max_abs_beta_difference_exchangeable_vs_independence": 1.099120794378905e-14
+      }
+    },
+    "ontology_sensitivities": {
+      "six_parasite_classes": {
+        "observations": 5100,
+        "patients": 170,
+        "mean_patient_correctness": 0.567843137254902,
+        "design": {
+          "shape": [
+            5100,
+            30
+          ],
+          "rank": 30,
+          "condition_number": 40.7104302656182,
+          "interaction_terms": 18
+        },
+        "exchangeable": {
+          "converged": true,
+          "iterations_reported": 1,
+          "working_correlation": "Exchangeable",
+          "dependence_parameters": 0.3457646850674942,
+          "covariance_type": "robust",
+          "statistic": 280.57640054050773,
+          "df": 18,
+          "p_value": 4.672636814875743e-49
+        },
+        "independence": {
+          "converged": true,
+          "iterations_reported": 1,
+          "working_correlation": "Independence",
+          "dependence_parameters": null,
+          "covariance_type": "robust",
+          "statistic": 280.57640054051245,
+          "df": 18,
+          "p_value": 4.672636814865303e-49
+        },
+        "max_abs_beta_difference": 1.099120794378905e-14,
+        "separated_cells": 0,
+        "minimum_cell_successes": 43,
+        "minimum_cell_failures": 42
+      },
+      "source_five_merge_ovale_vivax": {
+        "observations": 5100,
+        "patients": 170,
+        "mean_patient_correctness": 0.6347058823529412,
+        "design": {
+          "shape": [
+            5100,
+            30
+          ],
+          "rank": 30,
+          "condition_number": 40.7104302656182,
+          "interaction_terms": 18
+        },
+        "exchangeable": {
+          "converged": true,
+          "iterations_reported": 1,
+          "working_correlation": "Exchangeable",
+          "dependence_parameters": 0.3038995761812464,
+          "covariance_type": "robust",
+          "statistic": 270.93757392064725,
+          "df": 18,
+          "p_value": 4.386032570727383e-47
+        },
+        "independence": {
+          "converged": true,
+          "iterations_reported": 1,
+          "working_correlation": "Independence",
+          "dependence_parameters": null,
+          "covariance_type": "robust",
+          "statistic": 270.93757392064776,
+          "df": 18,
+          "p_value": 4.386032570726314e-47
+        },
+        "max_abs_beta_difference": 4.6629367034256575e-15,
+        "separated_cells": 0,
+        "minimum_cell_successes": 43,
+        "minimum_cell_failures": 25
+      }
+    },
+    "cell_sparsity": {
+      "zero_success_cells": 0,
+      "zero_failure_cells": 0,
+      "minimum_cell_successes": 43,
+      "minimum_cell_failures": 42,
+      "cells": [
+        {
+          "rule": "R0",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 51,
+          "failures": 119,
+          "accuracy": 0.3
+        },
+        {
+          "rule": "R0",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 95,
+          "failures": 75,
+          "accuracy": 0.5588235294117647
+        },
+        {
+          "rule": "R0",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 92,
+          "failures": 78,
+          "accuracy": 0.5411764705882353
+        },
+        {
+          "rule": "R1",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 107,
+          "failures": 63,
+          "accuracy": 0.6294117647058823
+        },
+        {
+          "rule": "R1",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 108,
+          "failures": 62,
+          "accuracy": 0.6352941176470588
+        },
+        {
+          "rule": "R1",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 111,
+          "failures": 59,
+          "accuracy": 0.6529411764705882
+        },
+        {
+          "rule": "R2",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 54,
+          "failures": 116,
+          "accuracy": 0.3176470588235294
+        },
+        {
+          "rule": "R2",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 109,
+          "failures": 61,
+          "accuracy": 0.6411764705882353
+        },
+        {
+          "rule": "R2",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 114,
+          "failures": 56,
+          "accuracy": 0.6705882352941176
+        },
+        {
+          "rule": "R3",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 112,
+          "failures": 58,
+          "accuracy": 0.6588235294117647
+        },
+        {
+          "rule": "R3",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 105,
+          "failures": 65,
+          "accuracy": 0.6176470588235294
+        },
+        {
+          "rule": "R3",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 120,
+          "failures": 50,
+          "accuracy": 0.7058823529411765
+        },
+        {
+          "rule": "R4",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 107,
+          "failures": 63,
+          "accuracy": 0.6294117647058823
+        },
+        {
+          "rule": "R4",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 128,
+          "failures": 42,
+          "accuracy": 0.7529411764705882
+        },
+        {
+          "rule": "R4",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 121,
+          "failures": 49,
+          "accuracy": 0.711764705882353
+        },
+        {
+          "rule": "R5",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 114,
+          "failures": 56,
+          "accuracy": 0.6705882352941176
+        },
+        {
+          "rule": "R5",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 122,
+          "failures": 48,
+          "accuracy": 0.7176470588235294
+        },
+        {
+          "rule": "R5",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 119,
+          "failures": 51,
+          "accuracy": 0.7
+        },
+        {
+          "rule": "R6",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 43,
+          "failures": 127,
+          "accuracy": 0.2529411764705882
+        },
+        {
+          "rule": "R6",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 58,
+          "failures": 112,
+          "accuracy": 0.3411764705882353
+        },
+        {
+          "rule": "R6",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 61,
+          "failures": 109,
+          "accuracy": 0.3588235294117647
+        },
+        {
+          "rule": "R6b",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 43,
+          "failures": 127,
+          "accuracy": 0.2529411764705882
+        },
+        {
+          "rule": "R6b",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 117,
+          "failures": 53,
+          "accuracy": 0.6882352941176471
+        },
+        {
+          "rule": "R6b",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 106,
+          "failures": 64,
+          "accuracy": 0.6235294117647059
+        },
+        {
+          "rule": "R7",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 50,
+          "failures": 120,
+          "accuracy": 0.29411764705882354
+        },
+        {
+          "rule": "R7",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 116,
+          "failures": 54,
+          "accuracy": 0.6823529411764706
+        },
+        {
+          "rule": "R7",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 116,
+          "failures": 54,
+          "accuracy": 0.6823529411764706
+        },
+        {
+          "rule": "R8",
+          "checkpoint": "rtdetr",
+          "n": 170,
+          "successes": 68,
+          "failures": 102,
+          "accuracy": 0.4
+        },
+        {
+          "rule": "R8",
+          "checkpoint": "yolov5x",
+          "n": 170,
+          "successes": 113,
+          "failures": 57,
+          "accuracy": 0.6647058823529411
+        },
+        {
+          "rule": "R8",
+          "checkpoint": "yolov8x",
+          "n": 170,
+          "successes": 116,
+          "failures": 54,
+          "accuracy": 0.6823529411764706
+        }
+      ],
+      "no_separated_cells": true
+    },
+    "interpretation": "The hand-written Fisher-scoring estimator uses an independence working mean. Comparing it with an exchangeable GEE on the non-saturated additive model is not a like-for-like numerical validation. Its coefficient comparison should be made against the statsmodels independence GEE. The full interaction design is saturated at the rule-by-checkpoint cell-mean level; in that model the point estimates and interaction Wald test can be compared across the two working correlations."
+  }
+]

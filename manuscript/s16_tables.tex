@@ -1,0 +1,42 @@
+% s16_tables.tex --- written by gen_tables.py. Do not edit.
+\begin{table}[ht]\centering\footnotesize
+\caption{Reconstruction by reference class: RT-DETR, rule R0 (summed confidence, then argmax), source settings (0.25 floor, class-agnostic suppression at IoU 0.45). Patients given the correct class over the archive manifest's denominator, against the patient-level counts published in Table~3 of the source study, whose denominators are its own.}\label{tab:s16species}
+\begin{tabular}{@{}lccc@{}}\toprule
+reference class & test images & test-zoom images & published (Table~3) \\ \midrule
+\emph{P.\,falciparum} & 38/43 & 39/43 & 38/42 \\
+\emph{P.\,malariae} & 8/22 & 18/22 & 18/22 \\
+\emph{P.\,ovale} & 9/23 & 10/23 & 10/23 \\
+\emph{P.\,vivax} & 6/22 & 6/22 & 6/23 \\
+\emph{B.\,divergens} & 1/3 & 1/3 & 1/3 \\
+\emph{T.\,brucei} & 3/3 & 3/3 & 3/3 \\
+uninfected & 40/54 & 40/54 & 40/54 \\
+\midrule
+six-class total & 105/170 & 117/170 & 116/170 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[ht]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Cross-tabulation of reference class (rows) against the R0 call (columns), RT-DETR, source settings, test-zoom images; the diagonal is Table~\ref{tab:s16species}. Pf, Pm, Po, Pv: \emph{P.\,falciparum}, \emph{malariae}, \emph{ovale}, \emph{vivax}; Bd: \emph{B.\,divergens}; Tb: \emph{T.\,brucei}; unf.: uninfected.}\label{tab:s16cmzoomsource}
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+reference & \emph{Pf} & \emph{Pm} & \emph{Po} & \emph{Pv} & \emph{Bd} & \emph{Tb} & unf. & total \\ \midrule
+\emph{Pf} & 39 & 1 & 0 & 1 & 2 & 0 & 0 & 43 \\
+\emph{Pm} & 4 & 18 & 0 & 0 & 0 & 0 & 0 & 22 \\
+\emph{Po} & 2 & 0 & 10 & 11 & 0 & 0 & 0 & 23 \\
+\emph{Pv} & 7 & 0 & 8 & 6 & 1 & 0 & 0 & 22 \\
+\emph{Bd} & 1 & 0 & 0 & 1 & 1 & 0 & 0 & 3 \\
+\emph{Tb} & 0 & 0 & 0 & 0 & 0 & 3 & 0 & 3 \\
+unf. & 3 & 10 & 1 & 0 & 0 & 0 & 40 & 54 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[ht]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Cross-tabulation of reference class (rows) against the R0 call (columns), RT-DETR, source settings, test images; the diagonal is Table~\ref{tab:s16species}. Pf, Pm, Po, Pv: \emph{P.\,falciparum}, \emph{malariae}, \emph{ovale}, \emph{vivax}; Bd: \emph{B.\,divergens}; Tb: \emph{T.\,brucei}; unf.: uninfected.}\label{tab:s16cmsource}
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+reference & \emph{Pf} & \emph{Pm} & \emph{Po} & \emph{Pv} & \emph{Bd} & \emph{Tb} & unf. & total \\ \midrule
+\emph{Pf} & 38 & 1 & 0 & 1 & 3 & 0 & 0 & 43 \\
+\emph{Pm} & 9 & 8 & 2 & 2 & 1 & 0 & 0 & 22 \\
+\emph{Po} & 3 & 0 & 9 & 10 & 0 & 0 & 1 & 23 \\
+\emph{Pv} & 8 & 0 & 7 & 6 & 1 & 0 & 0 & 22 \\
+\emph{Bd} & 2 & 0 & 0 & 0 & 1 & 0 & 0 & 3 \\
+\emph{Tb} & 0 & 0 & 0 & 0 & 0 & 3 & 0 & 3 \\
+unf. & 3 & 10 & 1 & 0 & 0 & 0 & 40 & 54 \\
+\bottomrule\end{tabular}\end{table}
+

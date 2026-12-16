@@ -1,0 +1,15 @@
+rule,in_main_paper,fitted,input_quantity,threshold_means,depends_on_field_count,depends_on_duplicate_boxes,depends_on_rbc_detection,can_abstain,yields_a_probability
+R0,True,False,sum of confidences,total evidence,False,True,False,True,False
+R1,True,False,maximum confidence,one detection's score,False,False,False,True,False
+R2,False,False,mean confidence,average detection quality,False,True,False,True,False
+R3,False,False,mean of the k strongest,average of the top k,False,True,False,True,False
+R4,True,False,count of detections >= tau,a number of detections,False,True,False,True,False
+R5,True,False,share of fields voting,a fraction of fields examined,True,False,False,True,False
+R6,True,False,parasites per erythrocyte,parasitaemia,False,True,True,True,False
+R6b,False,False,parasites per erythrocyte,parasitaemia,False,True,True,True,False
+R7,False,False,noisy-OR accumulation,an accumulated probability,False,True,False,True,False
+R8,False,False,log-sum-exp of confidences,a soft maximum,False,True,False,True,False
+R9iso,False,True,calibrated screening probability,a probability,False,True,False,True,True
+R10platt,False,True,calibrated screening probability,a probability,False,True,False,True,True
+R11temp,False,True,calibrated screening probability,a probability,False,True,False,True,True
+R13staged,False,True,calibrated screening probability,a probability,False,True,False,True,True

@@ -1,0 +1,22 @@
+  rtdetr   matched  scored 10 rules
+  rtdetr   source   scored 10 rules
+  yolov5x  matched  scored 10 rules
+  yolov5x  source   scored 10 rules
+  yolov8x  matched  scored 10 rules
+  yolov8x  source   scored 10 rules
+wrote D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\results_zoom_matched\predictions.csv
+wrote D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\results_zoom_source\predictions.csv
+wrote D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\results_reviewer\zoom_scores
+  rtdetr   matched  R0: AUROC 0.814 (0.742-0.869)
+  rtdetr   matched  R4: AUROC 0.989 (0.966-0.997)
+  rtdetr   source   R0: AUROC 0.994 (0.979-0.998)
+  rtdetr   source   R4: AUROC 0.990 (0.968-0.997)
+  yolov5x  matched  R0: AUROC 0.995 (0.984-0.999)
+  yolov5x  matched  R4: AUROC 0.987 (0.961-0.996)
+  yolov5x  source   R0: AUROC 0.993 (0.969-0.999)
+  yolov5x  source   R4: AUROC 0.989 (0.963-0.997)
+  yolov8x  matched  R0: AUROC 0.999 (0.994-1.000)
+  yolov8x  matched  R4: AUROC 0.997 (0.989-0.999)
+  yolov8x  source   R0: AUROC 0.999 (0.996-1.000)
+  yolov8x  source   R4: AUROC 0.998 (0.992-0.999)
+(pass --predictions to check the labels against the shipped calls)

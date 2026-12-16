@@ -1,0 +1,37 @@
+{
+ "started_utc": "2026-08-31T21:06:48+00:00",
+ "max_det": 6580,
+ "condition": "matched",
+ "depth": "full",
+ "seed": 0,
+ "stages": {
+  "preflight": {
+   "rc": 0,
+   "seconds": 0.0
+  },
+  "ingest": {
+   "rc": 0,
+   "seconds": 3.4
+  },
+  "detect": {
+   "rc": 0,
+   "seconds": 1780.1
+  },
+  "analyse": {
+   "rc": 0,
+   "seconds": 2498.8
+  },
+  "sensitivity": {
+   "rc": 0,
+   "seconds": 2694.8
+  },
+  "audit": {
+   "rc": 5,
+   "seconds": 0.0
+  },
+  "manuscript": {
+   "rc": 0,
+   "seconds": 0.0
+  }
+ }
+}

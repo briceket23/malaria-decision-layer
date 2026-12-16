@@ -1,0 +1,43 @@
+{
+ "build": "8d3140ff57",
+ "provenance": "cache test_cap3000/test_cap3000, mag 3.0.0 build 8d3140ff57, post-processing matched, 3 checkpoints (rtdetr, yolov5x, yolov8x) [e170b0be+90e22805+0c5b8ff2], 170 patients [7026a3f0]",
+ "condition": "matched",
+ "cache": "data\\test_cap3000",
+ "seed": 0,
+ "figures": {
+  "factorial_heatmap": [
+   "factorial.pdf",
+   "factorial.png"
+  ],
+  "apportionment": [
+   "apportionment.pdf",
+   "apportionment.png"
+  ],
+  "calibration": [
+   "calibration.pdf",
+   "calibration.png"
+  ],
+  "risk_coverage": [
+   "risk_coverage.pdf",
+   "risk_coverage.png"
+  ],
+  "box_census": [
+   "box_census.pdf",
+   "box_census.png"
+  ],
+  "field_curve": [
+   "field_curve.pdf",
+   "field_curve.png"
+  ],
+  "errors": [
+   "errors.pdf",
+   "errors.png"
+  ],
+  "reconstruction_sweep": [
+   "reconstruction_sweep.pdf",
+   "reconstruction_sweep.png"
+  ]
+ },
+ "skipped": [],
+ "failed": []
+}

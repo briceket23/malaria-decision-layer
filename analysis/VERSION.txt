@@ -1,0 +1,100 @@
+malaria experiment suite v6.0
+built 2026-08-31
+targets mag 3.0.0 build 8d3140ff57, Python 3.9+, Windows/Linux
+
+  python run_all.py --root ..\malaria_france_data_set \
+      --accept-reconstruction-refusal "registered endpoint must be evaluated; refusal recorded" \
+      --manuscript main.tex --pdf
+  python revision_analyses.py inspect      # where every input is; results.json's shape
+  python revision_analyses.py all          # auto-finds results/, build/results/, ...
+  python test_revision_analyses.py
+
+v6.0 adds the frozen-results baseline and comparator (baseline_tools.py),
+the spreadContrastExR6 macro, and CHANGELOG.md, which now holds the
+development history removed from the manuscript. No completed number
+changed; `compare` is the proof.
+
+v5.0 was the revision that answered the pre-submission peer-review panel
+(15 major concerns M1-M15, 20 minor m1-m20) and implements the revision
+dossier's N-list. No number from the v4.0 build changed; what changed is
+which analyses exist, which defects in the driver are fixed, and what the
+manuscript is able to report.
+
+THE FIVE DRIVER DEFECTS THE PANEL FOUND, FIXED
+
+ 1. THE RECONSTRUCTION GATE GATES AGAIN (M5). run_all.py no longer appends
+    --force-reconstruction unconditionally. Proceeding past a refusal now
+    requires --accept-reconstruction-refusal "<reason>", and the reason is
+    recorded in results/force_reason.json. The two stale "96/170" comments
+    are corrected to the reported 105/170.
+
+ 2. MONTE-CARLO REPLICATES ARE REPORTABLE (M9). --reps default raised from
+    an undocumented 50 to a documented 10,000; help text states the
+    (1+r)/(1+B) convention and that a p reported as "<0.0001" requires
+    B >= 10,000.
+
+ 3. cropModelGap NO LONGER EMITS A BARE % (m18). The formatter escapes the
+    percent; missing_results.py's hazard scan now covers EVERY defined
+    macro rather than only the ones the manuscript calls, and marks
+    uncalled carriers "(not currently called)". The test that pinned the
+    buggy string as expected output now pins the corrected one, and a new
+    assertion sweeps all derived macros for unescaped percents.
+
+ 4. THE WORDING GUARD ACTUALLY RUNS (statistical audit finding). The test
+    that claimed to run the manuscript wording guard called only mag's
+    typed-verdict check; it now runs run_experiment.check_manuscript first,
+    fails on any "forbidden" finding, and prints the demoted-macro count.
+
+ 5. aurcConf IS GLOSSED CORRECTLY (m19): the risk-coverage area of the
+    confirmatory RULE, not "of the confidence itself".
+
+NEW: revision_analyses.py (+ test_revision_analyses.py, all green)
+
+    One module, auditable without the engine, that computes the revision's
+    new quantities from artefacts the completed run already wrote, and
+    emits them as \defresult macros into revision.tex (read by
+    resultmacros.tex after tables.tex). Refuses absent inputs by name;
+    cross-checks against the engine's own macros and exits DISAGREE on a
+    mismatch; refuses to emit a macro body carrying a bare % or unbalanced
+    braces.
+
+    spans        rule/checkpoint marginal means; the R6-excluded span
+                 (spreadRuleExR6); the span's composition sentence; Wilson
+                 intervals for every factorial cell            [M3, m12]
+    nulls        SYMMETRIC permutation nulls: checkpoint values permuted
+                 within rule (the v4.0 construction) AND rule labels
+                 permuted within patient x checkpoint (the construction
+                 v4.0 wrongly called impossible); B emitted; p=(1+r)/(1+B)
+                                                               [M4, M9]
+    paired       recheck of the registered matched-condition 2x2 against
+                 the engine, and the POST HOC source-condition companion
+                 (functioning comparator), with exact McNemar and Tango
+                 bounds implemented here in ~40 auditable lines [M1, M2]
+    calibration  the no-skill Brier at the cohort prevalence; per-map bin
+                 counts/occupancies when the engine wrote them  [M12]
+    geometry     the sanitise_geometry exclusion counts into macros,
+                 including boxes above the 0.25 operating point [M13]
+    families     one macro per statistic naming its rule family [m8]
+
+STILL IN THE ENGINE'S COURT (documented refusals, not silent gaps)
+
+    GEE re-fit under Mancl-DeRouen + unstructured correlation, and the
+    separation diagnostics (M8): computed by mag; the manuscript now CALLS
+    attrSeparated / attrNSeparatedLevels and the two-fit chi-squares, so
+    a build without them shows red placeholders instead of silence.
+    Per-map ECE nulls (M12) likewise.
+
+MANUSCRIPT (companion repository)
+
+    main.tex v5.0: new title, PLOS-format abstract (unheaded, citation-
+    free, <=300 words) + Author Summary, corrected novelty paragraphs
+    (Yu 2023, Abdel Hamid 2024, Chen 2024, Ghaffari Laleh 2022...),
+    estimand table, comparator degeneracy disclosed at every endpoint
+    mention, spread contrast demoted to supplement, Discussion 4.1-4.9,
+    four-sentence Conclusion, STARD 2015 + STARD-AI, Appendix B removed
+    from the submission. 26 verified references added to refs.bib.
+
+STILL YOURS TO WRITE
+
+    The [FILL: ...] declarations (14), the OSF and Zenodo DOIs, and the
+    supplementary files S1-S8 assembled from the existing objects.

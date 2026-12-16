@@ -1,0 +1,1930 @@
+##############################################################################
+# malaria experiment suite v3.0
+# run_all.py  2026-08-31T21:02:18+00:00
+# from     D:\malariaaggregation\malaria_v6_analysis_repo\analysis
+# phases   env eda verify experiment manuscript bundle
+# files    exp_schema:a35434ec  eda_dataset:36ad654d  verify_models:c6e461f4  experiment_findings:5ee4fe44  run_experiment:ec958e77  make_archive_macros:bdad4487  make_result_tables:96c36f6e  missing_results:247d4519  verify_offline:47e1ab3e  run_all:21166e0d
+##############################################################################
+
+=== env ======================================================================
+  python      3.9.13
+  executable  D:\malariaaggregation\malaria_venv\Scripts\python.exe
+  platform    Windows-10-10.0.26200-SP0
+  started_utc 2026-08-31T21:02:18+00:00
+  mag         3.0.0 build 8d3140ff57
+  cuda        True
+  gpu         NVIDIA GeForce RTX 4050 Laptop GPU
+    PIL           11.3.0
+    matplotlib    3.9.4
+    numpy         2.0.2
+    openpyxl      3.1.5
+    pandas        2.3.3
+    pyarrow       21.0.0
+    statsmodels   0.14.6
+    torch         2.7.1+cu118
+    ultralytics   8.4.127
+    yolov5        7.0.14 (present; not imported)
+
+  [env finished in 5s, rc=0]
+
+=== eda ======================================================================
+  $ eda_dataset.py --root ..\malaria_france_data_set --out eda
+
+==============================================================================
+ eda_dataset.py --- what the archive says, before any model runs
+==============================================================================
+Traceback (most recent call last):
+  File "D:\malariaaggregation\malaria_v6_analysis_repo\analysis\eda_dataset.py", line 789, in <module>
+    raise SystemExit(main())
+  File "D:\malariaaggregation\malaria_v6_analysis_repo\analysis\eda_dataset.py", line 668, in main
+    d = discover.discover(Path(a.root), max_depth=6)
+  File "D:\malariaaggregation\malaria_venv\lib\site-packages\mag\discover.py", line 120, in discover
+    raise NotADirectoryError(f"not a directory: {root}")
+NotADirectoryError: not a directory: D:\malariaaggregation\malaria_v6_analysis_repo\malaria_france_data_set
+
+  [eda finished in 0s, rc=1]
+
+  eda failed; nothing later can run without it.
+
+================= PASTE-BACK SUMMARY (share this block) =================
+generated   2026-08-31T21:02:23+00:00
+provenance  --
+max_det     --   capBinding: --
+
+reconstruction  --/-- vs published -- (delta --, tolerance --)
+  gate passed: --   forced past: --   checkpoint: --
+
+confirmatory [--]  -- vs --
+  specificity -- -> --  delta --  CI --
+  sensitivity -- -> --  (n_pos --, n_neg --)
+  McNemar b=-- c=-- p=-- (--)  valid=--
+  non-inferiority: non_inferior=--  diff=--  tango_lower=--  margin=--
+  intersection-union reject: --  components: --
+  primaryVerdict macro: --
+
+findings fired  0: --
+audit           -- checks, -- failed (declarations supplied: --)
+verify verdict  --
+==========================================================================
+##############################################################################
+# malaria experiment suite v3.0
+# run_all.py  2026-08-31T21:03:19+00:00
+# from     D:\malariaaggregation\malaria_v6_analysis_repo\analysis
+# phases   env eda verify experiment manuscript bundle
+# files    exp_schema:a35434ec  eda_dataset:36ad654d  verify_models:c6e461f4  experiment_findings:5ee4fe44  run_experiment:ec958e77  make_archive_macros:bdad4487  make_result_tables:96c36f6e  missing_results:247d4519  verify_offline:47e1ab3e  run_all:21166e0d
+##############################################################################
+
+=== env ======================================================================
+  python      3.9.13
+  executable  D:\malariaaggregation\malaria_venv\Scripts\python.exe
+  platform    Windows-10-10.0.26200-SP0
+  started_utc 2026-08-31T21:03:19+00:00
+  mag         3.0.0 build 8d3140ff57
+  cuda        True
+  gpu         NVIDIA GeForce RTX 4050 Laptop GPU
+    PIL           11.3.0
+    matplotlib    3.9.4
+    numpy         2.0.2
+    openpyxl      3.1.5
+    pandas        2.3.3
+    pyarrow       21.0.0
+    statsmodels   0.14.6
+    torch         2.7.1+cu118
+    ultralytics   8.4.127
+    yolov5        7.0.14 (present; not imported)
+
+  [env finished in 4s, rc=0]
+
+=== eda ======================================================================
+  $ eda_dataset.py --root ..\malaria_france_data_set --out eda
+
+==============================================================================
+ eda_dataset.py --- what the archive says, before any model runs
+==============================================================================
+Traceback (most recent call last):
+  File "D:\malariaaggregation\malaria_v6_analysis_repo\analysis\eda_dataset.py", line 789, in <module>
+    raise SystemExit(main())
+  File "D:\malariaaggregation\malaria_v6_analysis_repo\analysis\eda_dataset.py", line 668, in main
+    d = discover.discover(Path(a.root), max_depth=6)
+  File "D:\malariaaggregation\malaria_venv\lib\site-packages\mag\discover.py", line 120, in discover
+    raise NotADirectoryError(f"not a directory: {root}")
+NotADirectoryError: not a directory: D:\malariaaggregation\malaria_v6_analysis_repo\malaria_france_data_set
+
+  [eda finished in 0s, rc=1]
+
+  eda failed; nothing later can run without it.
+
+================= PASTE-BACK SUMMARY (share this block) =================
+generated   2026-08-31T21:03:23+00:00
+provenance  --
+max_det     --   capBinding: --
+
+reconstruction  --/-- vs published -- (delta --, tolerance --)
+  gate passed: --   forced past: --   checkpoint: --
+
+confirmatory [--]  -- vs --
+  specificity -- -> --  delta --  CI --
+  sensitivity -- -> --  (n_pos --, n_neg --)
+  McNemar b=-- c=-- p=-- (--)  valid=--
+  non-inferiority: non_inferior=--  diff=--  tango_lower=--  margin=--
+  intersection-union reject: --  components: --
+  primaryVerdict macro: --
+
+findings fired  0: --
+audit           -- checks, -- failed (declarations supplied: --)
+verify verdict  --
+==========================================================================
+##############################################################################
+# malaria experiment suite v3.0
+# run_all.py  2026-08-31T21:05:54+00:00
+# from     D:\malariaaggregation\malaria_v6_analysis_repo\analysis
+# phases   env eda verify experiment manuscript bundle
+# files    exp_schema:a35434ec  eda_dataset:36ad654d  verify_models:c6e461f4  experiment_findings:5ee4fe44  run_experiment:ec958e77  make_archive_macros:bdad4487  make_result_tables:96c36f6e  missing_results:247d4519  verify_offline:47e1ab3e  run_all:21166e0d
+##############################################################################
+
+=== env ======================================================================
+  python      3.9.13
+  executable  D:\malariaaggregation\malaria_venv\Scripts\python.exe
+  platform    Windows-10-10.0.26200-SP0
+  started_utc 2026-08-31T21:05:54+00:00
+  mag         3.0.0 build 8d3140ff57
+  cuda        True
+  gpu         NVIDIA GeForce RTX 4050 Laptop GPU
+    PIL           11.3.0
+    matplotlib    3.9.4
+    numpy         2.0.2
+    openpyxl      3.1.5
+    pandas        2.3.3
+    pyarrow       21.0.0
+    statsmodels   0.14.6
+    torch         2.7.1+cu118
+    ultralytics   8.4.127
+    yolov5        7.0.14 (present; not imported)
+
+  [env finished in 4s, rc=0]
+
+=== eda ======================================================================
+  $ eda_dataset.py --root D:\malariaaggregation\malaria_france_data_set --out eda
+
+==============================================================================
+ eda_dataset.py --- what the archive says, before any model runs
+==============================================================================
+  mag       3.0.0  build 8d3140ff57
+  archive   D:\malariaaggregation\malaria_france_data_set\Plasmodium-v1.zip\Plasmodium-v1
+  manifest  D:\malariaaggregation\malaria_france_data_set\Plasmodium-v1.zip\Plasmodium-v1\image_list.xlsx
+  rows      29,228   columns: set_name, origin, species, smear_name, image_name, image_path
+
+--- class map ----------------------------------------------------------------
+  0  WBC                      -> WBC
+  1  RBC                      -> RBC
+  2  Platelets                -> platelet
+  3  P. falciparum            -> P_falciparum
+  4  P. ovale                 -> P_ovale
+  5  P. malariae              -> P_malariae
+  6  P. vivax                 -> P_vivax
+  7  Babesia                  -> Babesia_divergens
+  8  Trypanosoma brucei       -> T_brucei
+  9 classes, matching the protocol index for index (after the archive-to-protocol name mapping)
+
+--- partitions ---------------------------------------------------------------
+  train         403 smears   20,830 images   fields 1-317, median 40
+  validation     72 smears    3,890 images   fields 1-337, median 36
+  test          170 smears    4,508 images   fields 2-60, median 25
+
+--- cohort --- test ----------------------------------------------------------
+truth        uninfected  P_falciparum  P_ovale  P_malariae  P_vivax  Babesia_divergens  T_brucei  Total
+centre                                                                                                 
+Montpellier          54            11        0           0        0                  0         0     65
+Toulouse              0             5        5           5        5                  1         1     22
+Lille                 0             9        1           1        2                  1         1     15
+Nantes                0             1        0           0        0                  0         0      1
+Rouen                 0            12       12          11       10                  0         0     45
+Saint-Louis           0             5        5           5        5                  1         1     22
+Total                54            43       23          22       22                  3         3    170
+
+--- identifiability (Proposition 5) ------------------------------------------
+  170 patients: 116 infected, 54 uninfected  (prevalence 68.2%)
+  uninfected come from: Montpellier
+
+  ! SPECIFICITY IS NOT SEPARABLE FROM CENTRE.
+    Every uninfected smear comes from one site, so specificity and
+    site are perfectly collinear. This is RANK DEFICIENCY, not low
+    power: no sample size fixes it and no estimator recovers the
+    separated effects. No domain-stratified specificity can be
+    reported from this archive, in any rotation.
+
+--- annotations --- test -----------------------------------------------------
+    359,259 boxes over 4,502 fields (79.80/field)
+      RBC                    343,287    95.6%
+      platelet                10,384     2.9%
+      P_falciparum             2,965     0.8%
+      P_vivax                    706     0.2%
+      P_ovale                    696     0.2%
+      P_malariae                 514     0.1%
+      WBC                        418     0.1%
+      Babesia_divergens          221     0.1%
+      T_brucei                    68     0.0%
+  imbalance   5,048.3:1 (RBC to T_brucei)
+
+--- geometry: are parasites nearer the field centre? -------------------------
+  median radial distance from field centre (normalised):
+      parasite classes   0.2481
+      blood classes      0.4273
+  share in the margin a 4:3 -> 16:9 crop removes:
+      parasite classes   10.6%
+      blood classes      30.3%
+
+  -> parasites DO sit nearer the field centre. The manuscript's
+     explanation for differential retention is supported by the
+     geometry, not only inferred from the two totals.
+  under a pure crop, retention would be 89.4% parasite / 69.7% blood.
+  Those are PREDICTIONS. transform_retention below measures what
+  actually happened, and the two can be compared.
+
+--- parasite enrichment ------------------------------------------------------
+  96.7% of an infected patient's fields carry a parasite box
+  parasite boxes per infected smear: median 26, range 2-495  (over 116 annotated smears)
+
+  ! FIELDS ARE PARASITE-ENRICHED.
+    Real screening is dominated by parasite-free fields. Every
+    accuracy computed here is an optimistic upper bound, and the
+    bias is UNEVEN: counting and density rules see an inflated,
+    low-variance signal that would sit near zero under random
+    field sampling. The RANKING of rules is at risk, not only the
+    levels.
+
+--- annotations --- test-zoom (after the transform) --------------------------
+    275,240 boxes over 4,502 fields (61.14/field)
+      RBC                    261,789    95.1%
+      platelet                 8,581     3.1%
+      P_falciparum             2,488     0.9%
+      P_vivax                    672     0.2%
+      P_ovale                    530     0.2%
+      P_malariae                 500     0.2%
+      WBC                        363     0.1%
+      Babesia_divergens          250     0.1%
+      T_brucei                    67     0.0%
+  imbalance   3,907.3:1 (RBC to T_brucei)
+
+--- transform retention ------------------------------------------------------
+  parasite boxes kept 87.2%, other 76.5%, all 76.6%
+  mag's verdict: consistent with a 4:3 to 16:9 crop of the field margins: all-box retention sits at the 75% a uniform crop preserves, while parasite boxes survive preferentially, as expected when parasites are centred by the operator
+
+  ! CLASSES THAT GAIN BOXES AFTER THE TRANSFORM:
+      Babesia_divergens         221 ->    250  (1.131x)
+    A crop removes boxes; it cannot add one. These classes are
+    not related to their base by any subtractive transform, so
+    those smears were RE-ANNOTATED rather than merely re-cropped.
+    This is a property of the released label trees, not a
+    discrepancy between a paper and its data, and should be
+    stated that way.
+
+  crop model, predicted vs measured retention:
+      parasite   89.4% predicted, 87.2% measured  (-2.3%)
+      blood      69.7% predicted, 76.5% measured  (+6.7%)
+
+  ! THE GAPS HAVE OPPOSITE SIGNS.
+    The margin test is on box CENTRES, so a box straddling the new
+    boundary may be clipped and kept rather than dropped. That
+    effect can only push measured retention ABOVE the prediction,
+    never below --- so one positive gap proves nothing. Gaps of
+    opposite sign cannot both be clipping: something removed boxes
+    the crop would keep AND something kept boxes it would remove.
+
+--- image dimensions ---------------------------------------------------------
+      3840x2160     231 images   ratio 16:9
+      2560x1920     152 images   ratio 4:3
+      1920x1440      17 images   ratio 4:3
+  ! 2 distinct aspect ratios in the sample (16:9, 4:3).
+    A single geometric transform is unlikely to describe all contributing centres.
+
+--- figures ------------------------------------------------------------------
+  7 figures -> eda\figures
+
+--- schema -------------------------------------------------------------------
+  51 declared keys, all conforming
+
+--- written ------------------------------------------------------------------
+  eda\EDA.md
+  eda\eda.json
+  eda\figures/
+
+  [eda finished in 32s, rc=0]
+
+=== verify ===================================================================
+  $ verify_models.py --root D:\malariaaggregation\malaria_france_data_set --out verify --device 0
+
+==============================================================================
+ verify_models.py --- can these checkpoints detect?
+==============================================================================
+  mag       3.0.0  build 8d3140ff57
+  archive   D:\malariaaggregation\malaria_france_data_set\Plasmodium-v1.zip\Plasmodium-v1
+  weights   rtdetr, yolov5x, yolov8x
+  MAX_DET   3,000  (mag's own; the pass will use it)
+
+--- device -------------------------------------------------------------------
+  device        0
+  cuda          True
+  total_gb      6.4
+  batch         2
+  half          True
+  name          NVIDIA GeForce RTX 4050 Laptop GPU
+
+--- rtdetr -------------------------------------------------------------------
+  file      model.pt  135.4 MB
+  sha256    6b5df5bfc433b6faa1cba32cb35589321ccf4fff1e9d5293366bedde23c428c8
+  format    ultralytics
+  epoch     -1
+  date      2023-09-09T18:27:42.318024
+  version   8.0.157
+  classes   9, matching the protocol index for index
+
+--- yolov5x ------------------------------------------------------------------
+  file      model.pt  173.2 MB
+  sha256    1810d0797ed0884905bf50377e6a299994fb2e93d8f9358ea2b7370f650b86b8
+  format    yolov5-repo
+  epoch     -1
+  date      2023-09-07T23:28:26.020165
+  classes   9, matching the protocol index for index
+
+--- yolov8x ------------------------------------------------------------------
+  file      model.pt  136.7 MB
+  sha256    8f014a52219f3efb9ca2ac1e525c28c7f3e30a784cec397337711860e01727c7
+  format    ultralytics
+  epoch     -1
+  date      2023-08-29T23:14:15.411193
+  version   8.0.157
+  classes   9, matching the protocol index for index
+
+--- inference on 20 real fields ----------------------------------------------
+  from D:\malariaaggregation\malaria_france_data_set\Plasmodium-v1.zip\Plasmodium-v1\images\test
+
+  rtdetr
+  loader    RTDETR  (0.1s)
+  detections   6,000 over 20 fields   300.0/field  (range 300-300)
+  fields with at least one box: 20/20
+  scores    median 0.0939, max 0.9839, 2,325 above 0.25
+  speed     0.163s/field
+
+  yolov5x
+YOLOv5  2026-8-25 Python-3.9.13 torch-2.7.1+cu118 CUDA:0 (NVIDIA GeForce RTX 4050 Laptop GPU, 6140MiB)
+
+Fusing layers... 
+Model summary: 567 layers, 86271646 parameters, 0 gradients, 204.8 GFLOPs
+Adding AutoShape... 
+  loader    yolov5-repo  (0.5s)
+  detections  54,487 over 20 fields   2724.3/field  (range 1978-3000)
+  fields with at least one box: 20/20
+  scores    median 0.9528, max 0.9856, 38,690 above 0.25
+  speed     0.062s/field
+
+  ! 5 OF 20 FIELDS HIT THE DETECTION CAP (3,000).
+    Those fields are truncated. Ultralytics keeps the highest-scoring
+    max_det boxes and discards the rest, so the cache holds a censored
+    sample of the field, not the field. mag's yield gate checks the
+    floor, never the ceiling --- a cache like this passes every gate.
+
+    Lowest score still standing on a capped field: 0.002.
+    Above theta = 0.002 the truncation provably changed nothing:
+    everything cut was below it. At or below it, counts are censored
+    --- and the density rules apply no score filter at all.
+
+    probing 5 capped field(s) at max_det=30,000 ...
+    uncapped: 15,565 boxes over 5 field(s), 3113.0/field (max 3,290)
+    the cap keeps 15,000 and DISCARDS 565 (3.6% of the true output)
+    discarded tail by class: RBC 555, platelet 7, P_vivax 2, WBC 1
+
+    density on these fields: 0.00775 capped vs 0.00760 true
+    -> the cap moves R6/R6b density by +2.0% (555 RBC lost from the denominator, 2 parasite from the numerator)
+    That is material. R6 is one of the six MAIN_RULES.
+
+    true maximum over these 5 field(s): 3,290. Over a full
+    pass it will be higher --- this is a SAMPLE maximum. MAX_DET = 6,580
+    would clear it with margin.
+
+  yolov8x
+  loader    YOLO  (0.1s)
+  detections  22,834 over 20 fields   1141.7/field  (range 819-1348)
+  fields with at least one box: 20/20
+  scores    median 0.9559, max 0.9759, 21,630 above 0.25
+  speed     0.109s/field
+
+--- agreement on identical fields --------------------------------------------
+  - yolov5x left out of the comparison: 5 field(s) at the detection cap
+  boxes per field: rtdetr 300.0, yolov8x 1141.7
+  max:min ratio  3.81
+  ! rtdetr returned exactly 300 boxes on every field
+    That is a query budget, not a detection count. Any statistic
+    that counts, averages or thresholds boxes measures the
+    decoder's output convention before it measures the detector.
+
+--- projected full pass ------------------------------------------------------
+  rtdetr        12.2 min over 4,508 fields
+  yolov5x        4.7 min over 4,508 fields
+  yolov8x        8.2 min over 4,508 fields
+  total         25.1 min (0.4 h)
+
+--- verdict ------------------------------------------------------------------
+  1 of 3 checkpoint(s) failed: yolov5x
+
+  yolov5x: the opposite problem. A capped pass produces a
+  cache every gate ACCEPTS --- complete, well-formed, correctly
+  hashed, and censored at the top. Settle the cap before spending
+  the pass.
+
+--- schema -------------------------------------------------------------------
+  60 declared keys, all conforming
+
+  verify\VERIFY.md
+  verify\verify.json
+
+  verify reported failures, and every one is the known cap
+  saturation. The experiment corrects exactly this by raising
+  the cap, so the run continues.
+
+  [verify finished in 18s, rc=0]
+
+=== experiment ===============================================================
+  max_det   6,580  (the cap probe's measurement: 2x the true per-field
+            maximum yolov5x reached with the cap lifted)
+  wrote declarations.json as a TEMPLATE. Its [FILL: ...] values will fail
+  the audit until you replace them --- they are yours to write,
+  and the run continues past that failure either way.
+  $ run_experiment.py --root D:\malariaaggregation\malaria_france_data_set --out data --results results --eda eda --verify verify --max-det 6580 --device 0 --depth full --seed 0 --declarations declarations.json --force-reconstruction
+
+==============================================================================
+ run_experiment.py --- the experiment, start to finish
+==============================================================================
+  mag       3.0.0  build 8d3140ff57
+  stages    preflight ingest detect analyse sensitivity audit manuscript
+  max_det   6,580
+  archive   D:\malariaaggregation\malaria_france_data_set\Plasmodium-v1.zip\Plasmodium-v1
+
+--- preflight ----------------------------------------------------------------
+
+--- findings ledger ----------------------------------------------------------
+  [FIRED] BLOCK   cap_saturation     a checkpoint saturates the detection cap
+            yolov5x 5/20 fields at max_det=3000
+  [FIRED] BLOCK   identifiability    specificity is not separable from centre (Proposition 5)
+            all 54 uninfected smears come from Montpellier; specificity and site are perfectly collinear
+  [FIRED] BLOCK   rare_classes       some species are carried by too few smears for a per-class claim
+            Babesia_divergens 3 smears, T_brucei 3 smears
+  [FIRED] DECLARE crop_model         a pure crop does not account for the measured retention
+            parasite: crop predicts 89.4%, measured 87.2% (-2.3%); blood: crop predicts 69.7%, measured 76.5% (+6.7%)  --- OPPOSITE SIGNS: clipping cannot explain both
+  [FIRED] DECLARE density_bias       the cap moves R6/R6b density
+            yolov5x: R6/R6b density +2.0% on capped fields (555 RBC lost from the denominator, 2 parasite from the numerator)  --- material
+  [FIRED] DECLARE enrichment         fields are parasite-enriched
+            96.7% of an infected patient's fields carry a parasite box
+  [FIRED] DECLARE fixed_budget       a checkpoint emits a query budget, not a detection count
+            rtdetr exactly 300 boxes on all 20 fields (the PRE-REGISTERED primary)
+  [FIRED] DECLARE rising_class       a class gains boxes after the transform
+            Babesia_divergens 221->250 (1.131x)
+  [FIRED] DECLARE score_convention   confidence distributions are not comparable across checkpoints
+            median confidence differs by 10.2x across checkpoints: rtdetr 0.0939, yolov5x 0.9528, yolov8x 0.9559
+  [FIRED] CAVEAT  geometry           parasites sit nearer the field centre
+            parasites sit nearer the field centre: median radius 0.2481 vs 0.4273; 10.6% vs 30.3% in the crop margin
+  [FIRED] CAVEAT  imbalance          extreme class imbalance in the annotations
+            5,048.3:1 (RBC 343,287 to T_brucei 68)
+  [FIRED] CAVEAT  mixed_aspect       the archive carries more than one aspect ratio
+            2 distinct aspect ratios: 16:9 (231), 4:3 (169)
+  [clear] BLOCK   operating_point    verification did not run at mag's operating point
+            every checkpoint was driven at iou=1.0, max_det=3,000, matching mag
+  [clear] BLOCK   partition_overlap  a smear appears in two partitions
+            every partition pair is disjoint at the smear level
+
+  12 of 14 findings fired, 3 at BLOCK severity.
+
+  None of these stops the run. They are limits on what the cohort and
+  the released artefacts can support, and the manuscript must state
+  them --- results/findings.csv carries each one with the sentence it
+  owes and the section it belongs in.
+
+--- detection cap ------------------------------------------------------------
+  yolov5x needs >= 6,580  (true max 3,290 over 5 sampled fields)
+  configured --max-det 6,580
+  6,580 clears it. No field should reach the cap.
+
+--- ingest -------------------------------------------------------------------
+mag 3.0.0  build 8d3140ff57  from D:\malariaaggregation\malaria_venv\Lib\site-packages\mag
+image list  29,228 rows, 645 smears across 3 partitions
+classes.txt matches the expected order
+patients    170 rows, 4,508 fields -> data\patients.csv
+
+truth        uninfected  P_falciparum  P_ovale  P_malariae  P_vivax  Babesia_divergens  T_brucei  Total
+centre                                                                                                 
+Montpellier          54            11        0           0        0                  0         0     65
+Toulouse              0             5        5           5        5                  1         1     22
+Lille                 0             9        1           1        2                  1         1     15
+Nantes                0             1        0           0        0                  0         0      1
+Rouen                 0            12       12          11       10                  0         0     45
+Saint-Louis           0             5        5           5        5                  1         1     22
+Total                54            43       23          22       22                  3         3    170
+
+87 patients carry 25+ fields
+layout      4,508 images on disk against 4,508 listed; 4,508 label files
+
+transform   test -> test-zoom: 87.2% of parasite boxes kept, 76.6% of all boxes
+            consistent with a 4:3 to 16:9 crop of the field margins: all-box retention sits at the 75% a uniform crop preserves, while parasite boxes survive preferentially, as expected when parasites are centred by the operator
+            written to data\transform.json
+
+--- detect -------------------------------------------------------------------
+  detection cap: mag.detect.MAX_DET 3,000 -> 6,580
+  A declared property of the detection stage. A cache built at one cap
+  is not interchangeable with a cache built at another, and the
+  manifest's content hash does not record it --- so it is recorded in
+  run_state.json and in the capMaxDet macro.
+mag 3.0.0  build 8d3140ff57  from D:\malariaaggregation\malaria_venv\Lib\site-packages\mag
+
+=== rtdetr ===
+  9 classes, sha 6b5df5bfc433, format ultralytics
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 0 reusable, 170 to infer
+  10/170 smears  (21.3/min, ~7.5 min left)
+  20/170 smears  (24.6/min, ~6.1 min left)
+  30/170 smears  (25.3/min, ~5.5 min left)
+  40/170 smears  (21.5/min, ~6.0 min left)
+  50/170 smears  (21.5/min, ~5.6 min left)
+  60/170 smears  (22.1/min, ~5.0 min left)
+  70/170 smears  (21.8/min, ~4.6 min left)
+  80/170 smears  (21.5/min, ~4.2 min left)
+  90/170 smears  (21.5/min, ~3.7 min left)
+  100/170 smears  (21.0/min, ~3.3 min left)
+  110/170 smears  (20.5/min, ~2.9 min left)
+  120/170 smears  (20.3/min, ~2.5 min left)
+  130/170 smears  (20.1/min, ~2.0 min left)
+  140/170 smears  (20.4/min, ~1.5 min left)
+  150/170 smears  (20.3/min, ~1.0 min left)
+  160/170 smears  (20.0/min, ~0.5 min left)
+  170/170 smears  (20.1/min, ~0.0 min left)
+  cached 1,352,400 detections; 4,508 of 4,508 fields produced at least one box, across 170 smears
+
+=== yolov5x ===
+  9 classes, sha 1810d0797ed0, format yolov5-repo
+  ! format guard: yolov5 declares 'ultralytics' but its pickled model class is 'yolov5-repo'.
+    Using the class. mag decides the format by whether an unpickle
+    raises, and something earlier in this process already imported
+    the yolov5 modules, which prevents the raise. Loading a v5
+    pickle through ultralytics' YOLO returns garbage.
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 0 reusable, 170 to infer
+YOLOv5  2026-8-25 Python-3.9.13 torch-2.7.1+cu118 CUDA:0 (NVIDIA GeForce RTX 4050 Laptop GPU, 6140MiB)
+
+Fusing layers... 
+Model summary: 567 layers, 86271646 parameters, 0 gradients, 204.8 GFLOPs
+Adding AutoShape... 
+  10/170 smears  (33.8/min, ~4.7 min left)
+  20/170 smears  (36.2/min, ~4.1 min left)
+  30/170 smears  (34.8/min, ~4.0 min left)
+  40/170 smears  (29.9/min, ~4.3 min left)
+  50/170 smears  (29.4/min, ~4.1 min left)
+  60/170 smears  (30.1/min, ~3.7 min left)
+  70/170 smears  (29.8/min, ~3.4 min left)
+  80/170 smears  (30.2/min, ~3.0 min left)
+  90/170 smears  (30.8/min, ~2.6 min left)
+  100/170 smears  (30.8/min, ~2.3 min left)
+  110/170 smears  (30.3/min, ~2.0 min left)
+  120/170 smears  (30.1/min, ~1.7 min left)
+  130/170 smears  (29.9/min, ~1.3 min left)
+  140/170 smears  (30.5/min, ~1.0 min left)
+  150/170 smears  (30.5/min, ~0.7 min left)
+  160/170 smears  (30.1/min, ~0.3 min left)
+  170/170 smears  (30.5/min, ~0.0 min left)
+  (recorded in results\stage_failures.json)
+
+  BadInput: 3,968 detections have a non-positive width or height
+
+--- recovery -----------------------------------------------------------------
+  mag refused the cache AS IT WAS WRITTEN, which means the
+  inference already happened: every shard is on disk under
+  data\test\_shards.
+  Filtering the shards and re-assembling from them recovers
+  the pass without spending the GPU again.
+
+  ! yolov5x: 3,968 of 9,528,723 boxes have w <= 0 or h <= 0 (0.042%),
+    over 1,846 fields. By class: RBC 3,954, platelet 12, WBC 2
+    their scores run 0.001 to 0.0445 (median 0.001907); 0 above 0.25.
+    A zero-area box is invisible to suppression and would survive the
+    matched condition unchallenged, so it cannot enter the factorial.
+    Excluded, and written to excluded_geometry_yolov5x.parquet with this
+    accounting, so the exclusion is reported rather than silent.
+  [still working, 16 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 17 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+    re-assembled yolov5x: 9,524,755 detections over 4,508 fields
+
+  repaired. Calling mag again: assembled checkpoints are
+  skipped by resume, and any checkpoint it never reached runs now.
+
+  EXPECT A LONG SILENCE HERE. mag re-assembles EVERY checkpoint on
+  this call --- concatenating 10,877,155 rows, validating them, writing
+  the table and hashing what it wrote --- and prints nothing while it
+  does. On a cache this size that is minutes of pure disk and memory
+  work with no progress line. It is not hung. run_all.py prints a
+  heartbeat every minute so the difference is visible.
+mag 3.0.0  build 8d3140ff57  from D:\malariaaggregation\malaria_venv\Lib\site-packages\mag
+
+=== rtdetr ===
+  9 classes, sha 6b5df5bfc433, format ultralytics
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 170 reusable, 0 to infer
+  cached 1,352,400 detections; 4,508 of 4,508 fields produced at least one box, across 170 smears
+
+=== yolov5x ===
+  ! format guard: yolov5 declares 'ultralytics' but its pickled model class is 'yolov5-repo'.
+    Using the class. mag decides the format by whether an unpickle
+    raises, and something earlier in this process already imported
+    the yolov5 modules, which prevents the raise. Loading a v5
+    pickle through ultralytics' YOLO returns garbage.
+  9 classes, sha 1810d0797ed0, format yolov5-repo
+  ! format guard: yolov5 declares 'ultralytics' but its pickled model class is 'yolov5-repo'.
+    Using the class. mag decides the format by whether an unpickle
+    raises, and something earlier in this process already imported
+    the yolov5 modules, which prevents the raise. Loading a v5
+    pickle through ultralytics' YOLO returns garbage.
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 170 reusable, 0 to infer
+  [still working, 18 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  cached 9,524,755 detections; 4,508 of 4,508 fields produced at least one box, across 170 smears
+
+=== yolov8x ===
+  9 classes, sha 8f014a52219f, format ultralytics
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 0 reusable, 170 to infer
+  10/170 smears  (23.5/min, ~6.8 min left)
+  20/170 smears  (26.8/min, ~5.6 min left)
+  30/170 smears  (26.7/min, ~5.2 min left)
+  40/170 smears  (22.7/min, ~5.7 min left)
+  50/170 smears  (22.6/min, ~5.3 min left)
+  60/170 smears  (23.2/min, ~4.7 min left)
+  70/170 smears  (22.9/min, ~4.4 min left)
+  80/170 smears  (23.3/min, ~3.9 min left)
+  90/170 smears  (23.6/min, ~3.4 min left)
+  100/170 smears  (23.4/min, ~3.0 min left)
+  110/170 smears  (23.0/min, ~2.6 min left)
+  120/170 smears  (22.9/min, ~2.2 min left)
+  130/170 smears  (22.8/min, ~1.8 min left)
+  140/170 smears  (23.3/min, ~1.3 min left)
+  150/170 smears  (23.3/min, ~0.9 min left)
+  160/170 smears  (22.9/min, ~0.4 min left)
+  170/170 smears  (23.1/min, ~0.0 min left)
+  (recorded in results\stage_failures.json)
+
+  BadInput: 2,330 detections have a non-positive width or height
+
+--- recovery -----------------------------------------------------------------
+  mag refused the cache AS IT WAS WRITTEN, which means the
+  inference already happened: every shard is on disk under
+  data\test\_shards.
+  Filtering the shards and re-assembling from them recovers
+  the pass without spending the GPU again.
+
+  ! yolov8x: 2,330 of 3,829,416 boxes have w <= 0 or h <= 0 (0.061%),
+    over 2,002 fields. By class: RBC 2,329, platelet 1
+    their scores run 0.001004 to 0.02696 (median 0.00407); 0 above 0.25.
+    A zero-area box is invisible to suppression and would survive the
+    matched condition unchallenged, so it cannot enter the factorial.
+    Excluded, and written to excluded_geometry_yolov8x.parquet with this
+    accounting, so the exclusion is reported rather than silent.
+    re-assembled yolov8x: 3,827,086 detections over 4,507 fields
+
+  repaired. Calling mag again: assembled checkpoints are
+  skipped by resume, and any checkpoint it never reached runs now.
+
+  EXPECT A LONG SILENCE HERE. mag re-assembles EVERY checkpoint on
+  this call --- concatenating 14,704,241 rows, validating them, writing
+  the table and hashing what it wrote --- and prints nothing while it
+  does. On a cache this size that is minutes of pure disk and memory
+  work with no progress line. It is not hung. run_all.py prints a
+  heartbeat every minute so the difference is visible.
+mag 3.0.0  build 8d3140ff57  from D:\malariaaggregation\malaria_venv\Lib\site-packages\mag
+
+=== rtdetr ===
+  9 classes, sha 6b5df5bfc433, format ultralytics
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 170 reusable, 0 to infer
+  cached 1,352,400 detections; 4,508 of 4,508 fields produced at least one box, across 170 smears
+
+=== yolov5x ===
+  ! format guard: yolov5 declares 'ultralytics' but its pickled model class is 'yolov5-repo'.
+    Using the class. mag decides the format by whether an unpickle
+    raises, and something earlier in this process already imported
+    the yolov5 modules, which prevents the raise. Loading a v5
+    pickle through ultralytics' YOLO returns garbage.
+  9 classes, sha 1810d0797ed0, format yolov5-repo
+  ! format guard: yolov5 declares 'ultralytics' but its pickled model class is 'yolov5-repo'.
+    Using the class. mag decides the format by whether an unpickle
+    raises, and something earlier in this process already imported
+    the yolov5 modules, which prevents the raise. Loading a v5
+    pickle through ultralytics' YOLO returns garbage.
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 170 reusable, 0 to infer
+  [still working, 28 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  cached 9,524,755 detections; 4,508 of 4,508 fields produced at least one box, across 170 smears
+
+=== yolov8x ===
+  9 classes, sha 8f014a52219f, format ultralytics
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 170 reusable, 0 to infer
+  cached 3,827,086 detections; 4,507 of 4,508 fields produced at least one box, across 170 smears
+
+copied the patient table beside the cache
+
+--- geometry -----------------------------------------------------------------
+  no box has a non-positive width or height
+
+--- analyse ------------------------------------------------------------------
+  [still working, 31 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 32 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 33 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 34 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 35 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 36 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 37 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 38 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 39 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 40 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 41 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 42 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 43 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 44 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 45 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 46 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 47 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 48 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 49 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 50 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 51 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 52 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 53 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 54 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 55 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 56 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 57 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 58 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 59 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 60 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 61 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 62 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 63 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 64 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 65 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 66 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 67 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 68 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 69 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 70 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 71 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+
+analysed   rtdetr, yolov5x, yolov8x   condition matched   depth full
+reconstruct 105/170 against a published 135  (NOT reconstructible)
+selection  rtdetr by declared; max-discordance would choose rtdetr
+confirmatory  rtdetr:R4 vs R0
+  specificity 0.000 -> 0.870   exact McNemar b=47 c=0 p=7.11e-15 (greater)
+  sensitivity -3.4 pp, one-sided lower -7.5, margin 5.0  -> NOT shown non-inferior
+  intersection-union: no
+  detectable: with 47 discordant pairs among 54 uninfected patients, a one-sided exact test rejects only if at least 30 of them favour the candidate
+calibration  raw ECE 0.3047 (null 0.0159), slope 3.361; best cross-fitted map isotonic at ECE 0.0468
+errors      119, 43% many_low_confidence, median fragility 150.5
+attribution Within the levels surviving the yield gate and under matched post-processing, the marginal effect of the aggregation rule on patient-level accuracy ex...
+stress      Diluting each infected patient's fields with parasite-free fields down to a positive-field rate of 0.1, holding the field count and the detector cache...
+sweep       across 276 configurations spanning 9 rules, 3 post-processing conditions and the declared threshold grid, 0 landed within 5 of the published 135/170; the closest was R2 at theta=0.1 under matched, scoring 119/170; this is a post hoc sweep and the configurations it names were selected by their scores, so none of these accuracies estimates out-of-sample performance
+
+wrote 14 result files, 8 figures and 298 macros
+
+--- macros this script adds --------------------------------------------------
+  jackknifeRange           18.7 to 37.6 percentage points
+  errOvaleVivaxShare       5.0\%
+  riskConfCov90            40.5\% with 17 patients referred
+  aurcConf                 0.3191
+  nArmsAnalysed            3
+  reconstructionShortfall  30 patients below
+  capMaxDet                6,580
+  capBinding               no field reached the cap
+  capDensityBias           +2.0\%
+  capDiscarded             3.6\%
+  enrichmentShare          96.7\%
+  thinSpeciesList          Babesia_divergens (3), T_brucei (3)
+  uninfectedCentreList     Montpellier
+  cropModelGap             other +6.7\%; parasite -2.3\%
+
+  A macro the analysis never computed renders red rather than blank,
+  so an unfilled slot cannot pass silently.
+
+provenance: cache test/test, mag 3.0.0 build 8d3140ff57, post-processing matched, 3 checkpoints (rtdetr, yolov5x, yolov8x) [e170b0be+6e6f8574+0c5b8ff2], 170 patients [7026a3f0]
+
+--- sensitivity --------------------------------------------------------------
+  saturating checkpoint(s): yolov5x
+  arm A  max_det = 6,580   (the main pass, already cached)
+  arm B  max_det = 3,000   (the cap that bound)
+  arm B reuses the cap-independent caches for: rtdetr, yolov8x
+  (their observed per-field maxima never reached the low cap, so
+  their output is identical under either arm)
+
+  forking the arm A cache -> data\test_cap3000
+  detection cap for arm B: 6,580 -> 3,000
+mag 3.0.0  build 8d3140ff57  from D:\malariaaggregation\malaria_venv\Lib\site-packages\mag
+
+=== yolov5x ===
+  ! format guard: yolov5 declares 'ultralytics' but its pickled model class is 'yolov5-repo'.
+    Using the class. mag decides the format by whether an unpickle
+    raises, and something earlier in this process already imported
+    the yolov5 modules, which prevents the raise. Loading a v5
+    pickle through ultralytics' YOLO returns garbage.
+  9 classes, sha 1810d0797ed0, format yolov5-repo
+  ! format guard: yolov5 declares 'ultralytics' but its pickled model class is 'yolov5-repo'.
+    Using the class. mag decides the format by whether an unpickle
+    raises, and something earlier in this process already imported
+    the yolov5 modules, which prevents the raise. Loading a v5
+    pickle through ultralytics' YOLO returns garbage.
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 0 reusable, 170 to infer
+YOLOv5  2026-8-25 Python-3.9.13 torch-2.7.1+cu118 CUDA:0 (NVIDIA GeForce RTX 4050 Laptop GPU, 6140MiB)
+
+Fusing layers... 
+Model summary: 567 layers, 86271646 parameters, 0 gradients, 204.8 GFLOPs
+Adding AutoShape... 
+  10/170 smears  (39.0/min, ~4.1 min left)
+  20/170 smears  (41.6/min, ~3.6 min left)
+  30/170 smears  (40.3/min, ~3.5 min left)
+  40/170 smears  (35.1/min, ~3.7 min left)
+  50/170 smears  (34.8/min, ~3.4 min left)
+  60/170 smears  (35.7/min, ~3.1 min left)
+  70/170 smears  (35.3/min, ~2.8 min left)
+  80/170 smears  (35.3/min, ~2.6 min left)
+  90/170 smears  (35.6/min, ~2.2 min left)
+  100/170 smears  (35.4/min, ~2.0 min left)
+  110/170 smears  (34.4/min, ~1.7 min left)
+  120/170 smears  (33.8/min, ~1.5 min left)
+  130/170 smears  (33.3/min, ~1.2 min left)
+  140/170 smears  (33.8/min, ~0.9 min left)
+  150/170 smears  (33.5/min, ~0.6 min left)
+  160/170 smears  (32.9/min, ~0.3 min left)
+  170/170 smears  (33.1/min, ~0.0 min left)
+  (recorded in results\stage_failures.json)
+
+  BadInput: 3,540 detections have a non-positive width or height
+
+--- recovery -----------------------------------------------------------------
+  mag refused the cache AS IT WAS WRITTEN, which means the
+  inference already happened: every shard is on disk under
+  data\test_cap3000\_shards.
+  Filtering the shards and re-assembling from them recovers
+  the pass without spending the GPU again.
+
+  ! yolov5x: 3,540 of 8,579,544 boxes have w <= 0 or h <= 0 (0.041%),
+    over 1,641 fields. By class: RBC 3,526, platelet 12, WBC 2
+    their scores run 0.001 to 0.0221 (median 0.001868); 0 above 0.25.
+    A zero-area box is invisible to suppression and would survive the
+    matched condition unchallenged, so it cannot enter the factorial.
+    Excluded, and written to excluded_geometry_yolov5x.parquet with this
+    accounting, so the exclusion is reported rather than silent.
+  [still working, 78 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+    re-assembled yolov5x: 8,576,004 detections over 4,508 fields
+
+  repaired. Calling mag again: assembled checkpoints are
+  skipped by resume, and any checkpoint it never reached runs now.
+
+  EXPECT A LONG SILENCE HERE. mag re-assembles EVERY checkpoint on
+  this call --- concatenating 13,755,490 rows, validating them, writing
+  the table and hashing what it wrote --- and prints nothing while it
+  does. On a cache this size that is minutes of pure disk and memory
+  work with no progress line. It is not hung. run_all.py prints a
+  heartbeat every minute so the difference is visible.
+mag 3.0.0  build 8d3140ff57  from D:\malariaaggregation\malaria_venv\Lib\site-packages\mag
+
+=== yolov5x ===
+  ! format guard: yolov5 declares 'ultralytics' but its pickled model class is 'yolov5-repo'.
+    Using the class. mag decides the format by whether an unpickle
+    raises, and something earlier in this process already imported
+    the yolov5 modules, which prevents the raise. Loading a v5
+    pickle through ultralytics' YOLO returns garbage.
+  9 classes, sha 1810d0797ed0, format yolov5-repo
+  ! format guard: yolov5 declares 'ultralytics' but its pickled model class is 'yolov5-repo'.
+    Using the class. mag decides the format by whether an unpickle
+    raises, and something earlier in this process already imported
+    the yolov5 modules, which prevents the raise. Loading a v5
+    pickle through ultralytics' YOLO returns garbage.
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 170 reusable, 0 to infer
+  [still working, 80 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  cached 8,576,004 detections; 4,508 of 4,508 fields produced at least one box, across 170 smears
+
+copied the patient table beside the cache
+
+  analysing arm B (full factorial, same code path as arm A) ...
+  [still working, 81 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 82 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 83 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 84 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 85 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 86 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 87 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 88 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 89 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 90 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 91 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 92 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 93 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 94 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 95 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 96 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 97 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 98 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 99 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 100 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 101 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 102 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 103 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 104 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 105 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 106 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 107 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 108 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 109 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 110 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 111 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 112 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 113 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 114 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 115 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+
+--- cap sensitivity: patients whose label moved ------------------------------
+  17 of 2,720 patient-rule cells changed between max_det 6,580 and 3,000
+    R2       13 of  170
+    R6b       2 of  170  <-- density rule, no score filter
+    R5        1 of  170
+    B1        1 of  170
+
+  The cap changed reported calls. It is a property of the detector
+  under test and must be declared with its value, not left to a
+  default.
+
+  results\cap_sensitivity.json
+
+--- audit --------------------------------------------------------------------
+  build audit: 1 of 7 checks FAILED
+  [fail] declarations: 10 declaration(s) still hold a placeholder: ethics_source_study, ethics_present_study, consent_for_publication, funding, author_contributions, ai_use, repository_url, osf_registration, code_archive_doi, data_availability
+
+  results\audit_report.json
+
+  audit failed (rc=5); continuing so the manuscript stage can record it.
+
+--- manuscript ---------------------------------------------------------------
+
+--- what the manuscript owes the reader --------------------------------------
+  [BLOCK] Methods / detection
+      yolov5x 5/20 fields at max_det=3000
+      -> State mag.detect.MAX_DET as a declared property of the detection stage, give its value, and report that the pass ran at a cap no field reached. If any field did reach it, the cache for that checkpoint is censored and the counting and density rules read a truncated numerator.
+
+  [BLOCK] Methods / estimands; Limitations
+      all 54 uninfected smears come from Montpellier; specificity and site are perfectly collinear
+      -> State plainly that every uninfected smear comes from a single centre, so specificity and site are perfectly collinear. This is RANK DEFICIENCY, not low power: no sample size fixes it and no estimator recovers the separated effects. Report no domain-stratified specificity, in any rotation of the design.
+
+  [BLOCK] Results / speciation; Limitations
+      Babesia_divergens 3 smears, T_brucei 3 smears
+      -> Name the classes with fewer smears than the pre-specified minimum and report no per-class sensitivity for them. A rate over three patients is not a rate; presenting one invites a reader to compare it with the others as though it were.
+
+  [DECLARE] Data / transform
+      parasite: crop predicts 89.4%, measured 87.2% (-2.3%); blood: crop predicts 69.7%, measured 76.5% (+6.7%)  --- OPPOSITE SIGNS: clipping cannot explain both
+      -> The geometry predicts retention under a 4:3 -> 16:9 crop; the label trees give the retention that actually occurred. Report both and the gap per kind. State the clipping caveat --- the margin test is on box centres, so a box straddling the boundary may be clipped and kept, which inflates measured retention on its own. That effect runs in ONE direction, so a single positive gap settles nothing. Gaps of opposite sign do: clipping cannot simultaneously keep boxes the crop would remove and remove boxes it would keep. Where they are opposite, say so --- it is the conclusion the rising class forces, reached independently, from the whole annotation set rather than one species.
+
+  [DECLARE] Results / sensitivity
+      yolov5x: R6/R6b density +2.0% on capped fields (555 RBC lost from the denominator, 2 parasite from the numerator)  --- material
+      -> Report the measured density bias and the sensitivity analysis that re-ran the saturating checkpoint at a non-binding cap. Density is parasite boxes over RBC boxes with no score filter on either, so a score-ranked truncation moves the ratio rather than scaling it.
+
+  [DECLARE] Limitations; Results / stress
+      96.7% of an infected patient's fields carry a parasite box
+      -> State the share of infected patients' fields carrying a parasite box and that every accuracy reported here is therefore an optimistic upper bound. The bias is UNEVEN across the rule grid --- counting and density rules see an inflated, low-variance signal that would sit near zero under random field sampling --- so the RANKING of rules is at risk, not only the levels. Cite the dilution stress analysis.
+
+  [DECLARE] Methods / detectors; Results / box census
+      rtdetr exactly 300 boxes on all 20 fields (the PRE-REGISTERED primary)
+      -> Report that this checkpoint returns the same number of boxes on a parasite-dense field and a clean one, because a detection transformer's decoder emits a fixed query budget. Any statistic that counts, averages or thresholds boxes measures that output convention before it measures the detector. Where the pre-registered primary checkpoint is the one with the fixed budget, say so.
+
+  [DECLARE] Data / transform
+      Babesia_divergens 221->250 (1.131x)
+      -> A crop removes boxes; it cannot add one. Report that these smears were RE-ANNOTATED rather than merely re-cropped, and state it as a property of the released label trees --- not as a discrepancy between the source publication and its data.
+
+  [DECLARE] Methods / conditions; Results / calibration
+      median confidence differs by 10.2x across checkpoints: rtdetr 0.0939, yolov5x 0.9528, yolov8x 0.9559
+      -> Report the median confidence per checkpoint. Rules that read raw scores as evidence are reading a calibration convention; this is the argument for the fitted rule family and for restricting checkpoint comparisons to the matched condition.
+
+  [CAVEAT] Data / transform
+      parasites sit nearer the field centre: median radius 0.2481 vs 0.4273; 10.6% vs 30.3% in the crop margin
+      -> Report the radial distributions. They support the manuscript's explanation for differential retention under the crop directly, rather than leaving it inferred from two totals.
+
+  [CAVEAT] Data / annotations
+      5,048.3:1 (RBC 343,287 to T_brucei 68)
+      -> Report the imbalance ratio. It bounds what a per-class metric can resolve and motivates reporting patient-level rather than box-level performance.
+
+  [CAVEAT] Data / transform
+      2 distinct aspect ratios: 16:9 (231), 4:3 (169)
+      -> Report the distinct image dimensions found. A single geometric transform is unlikely to describe all contributing centres, which bounds how far the crop analysis generalises.
+
+  results\findings.csv
+  results\manuscript_values.json
+  results\RESULTS.md
+
+--- done ---------------------------------------------------------------------
+  preflight    rc=0  0.0s
+  ingest       rc=0  3.4s
+  detect       rc=0  1780.1s
+  analyse      rc=0  2498.8s
+  sensitivity  rc=0  2694.8s
+  audit        rc=5  0.0s
+  manuscript   rc=0  0.0s
+
+  [experiment finished in 6980s, rc=5]
+
+=== manuscript ===============================================================
+  $ make_archive_macros.py --eda eda --verify verify --out archive.tex
+
+  wrote 104 archive macros -> archive.tex
+    eda      eda\eda.json
+    verify   verify\verify.json
+  $ make_result_tables.py --results results --out tables.tex
+
+  wrote 22 table macros -> tables.tex
+    checkpoints  RT-DETR, YOLOv5x, YOLOv8x
+    rules        R0, R1, R4, R5, R6, B1
+    arithmetic   every rate matches its own counts (49 cells checked)
+
+  no manuscript at main.tex; archive.tex was still written.
+  Pass --manuscript to also refresh the outstanding-results register.
+
+  [manuscript finished in 2s, rc=0]
+
+=== bundle ===================================================================
+  results\handback_20260901-000309.zip  (1.8 MB, 604 files)
+
+  [bundle finished in 4s, rc=0]
+
+================= PASTE-BACK SUMMARY (share this block) =================
+generated   2026-08-31T23:03:13+00:00
+provenance  cache test/test, mag 3.0.0 build 8d3140ff57, post-processing matched, 3 checkpoints (rtdetr, yolov5x, yolov8x) [e170b0be+6e6f8574+0c5b8ff2], 170 patients [7026a3f0]
+max_det     6580   capBinding: no field reached the cap
+
+reconstruction  105/170 vs published 135 (delta -30, tolerance 5)
+  gate passed: False   forced past: True   checkpoint: rtdetr
+
+confirmatory [rtdetr]  R4 vs R0
+  specificity 0.0 -> 0.8703703703703703  delta 0.8703703703703703  CI [0.7777777777777778, 0.9444444444444444]
+  sensitivity 1.0 -> 0.9655172413793104  (n_pos 116, n_neg 54)
+  McNemar b=47 c=0 p=7.105427357601002e-15 (greater)  valid=True
+  non-inferiority: non_inferior=False  diff=-0.03448275862068961  tango_lower=-0.07461244005532133  margin=-0.05
+  intersection-union reject: False  components: {'specificity_superior': True, 'sensitivity_non_inferior': False}
+  primaryVerdict macro: superiority on specificity was demonstrated (exact $p$ = $<$0.0001) and non-inferiority of sensitivity was not demonstrated, so the intersection--union primary endpoint was not established
+
+cap sensitivity  17 of 2720 patient-rule cells changed (6580 vs 3000)
+  R2       13 of 170
+  R6b      2 of 170
+  R5       1 of 170
+  B1       1 of 170
+
+findings fired  12: cap_saturation:BLOCK, identifiability:BLOCK, rare_classes:BLOCK, crop_model:DECLARE, density_bias:DECLARE, enrichment:DECLARE, fixed_budget:DECLARE, rising_class:DECLARE, score_convention:DECLARE, geometry:CAVEAT, imbalance:CAVEAT, mixed_aspect:CAVEAT
+audit           7 checks, 1 failed (declarations supplied: True)
+verify verdict  1 of 3 checkpoint(s) failed: yolov5x
+stage timings   preflight:0.0s  ingest:3.4s  detect:1780.1s  analyse:2498.8s  sensitivity:2694.8s  audit:0.0s  manuscript:0.0s
+==========================================================================
+##############################################################################
+# malaria experiment suite v3.0
+# run_all.py  2026-09-01T18:33:51+00:00
+# from     D:\malariaaggregation\malaria_v6_analysis_repo\analysis
+# phases   env eda verify experiment manuscript bundle
+# files    exp_schema:a35434ec  eda_dataset:36ad654d  verify_models:c6e461f4  experiment_findings:5ee4fe44  run_experiment:ec958e77  make_archive_macros:bdad4487  make_result_tables:96c36f6e  missing_results:247d4519  verify_offline:47e1ab3e  run_all:21166e0d
+##############################################################################
+
+=== env ======================================================================
+  python      3.9.13
+  executable  D:\malariaaggregation\malaria_venv\Scripts\python.exe
+  platform    Windows-10-10.0.26200-SP0
+  started_utc 2026-09-01T18:33:51+00:00
+  mag         3.0.0 build 8d3140ff57
+  cuda        True
+  gpu         NVIDIA GeForce RTX 4050 Laptop GPU
+    PIL           11.3.0
+    matplotlib    3.9.4
+    numpy         2.0.2
+    openpyxl      3.1.5
+    pandas        2.3.3
+    pyarrow       21.0.0
+    statsmodels   0.14.6
+    torch         2.7.1+cu118
+    ultralytics   8.4.127
+    yolov5        7.0.14 (present; not imported)
+
+  [env finished in 14s, rc=0]
+
+=== eda ======================================================================
+  $ eda_dataset.py --root D:\malariaaggregation\malaria_france_data_set --out eda
+
+==============================================================================
+ eda_dataset.py --- what the archive says, before any model runs
+==============================================================================
+  mag       3.0.0  build 8d3140ff57
+  archive   D:\malariaaggregation\malaria_france_data_set\Plasmodium-v1.zip\Plasmodium-v1
+  manifest  D:\malariaaggregation\malaria_france_data_set\Plasmodium-v1.zip\Plasmodium-v1\image_list.xlsx
+  rows      29,228   columns: set_name, origin, species, smear_name, image_name, image_path
+
+--- class map ----------------------------------------------------------------
+  0  WBC                      -> WBC
+  1  RBC                      -> RBC
+  2  Platelets                -> platelet
+  3  P. falciparum            -> P_falciparum
+  4  P. ovale                 -> P_ovale
+  5  P. malariae              -> P_malariae
+  6  P. vivax                 -> P_vivax
+  7  Babesia                  -> Babesia_divergens
+  8  Trypanosoma brucei       -> T_brucei
+  9 classes, matching the protocol index for index (after the archive-to-protocol name mapping)
+
+--- partitions ---------------------------------------------------------------
+  train         403 smears   20,830 images   fields 1-317, median 40
+  validation     72 smears    3,890 images   fields 1-337, median 36
+  test          170 smears    4,508 images   fields 2-60, median 25
+
+--- cohort --- test ----------------------------------------------------------
+truth        uninfected  P_falciparum  P_ovale  P_malariae  P_vivax  Babesia_divergens  T_brucei  Total
+centre                                                                                                 
+Montpellier          54            11        0           0        0                  0         0     65
+Toulouse              0             5        5           5        5                  1         1     22
+Lille                 0             9        1           1        2                  1         1     15
+Nantes                0             1        0           0        0                  0         0      1
+Rouen                 0            12       12          11       10                  0         0     45
+Saint-Louis           0             5        5           5        5                  1         1     22
+Total                54            43       23          22       22                  3         3    170
+
+--- identifiability (Proposition 5) ------------------------------------------
+  170 patients: 116 infected, 54 uninfected  (prevalence 68.2%)
+  uninfected come from: Montpellier
+
+  ! SPECIFICITY IS NOT SEPARABLE FROM CENTRE.
+    Every uninfected smear comes from one site, so specificity and
+    site are perfectly collinear. This is RANK DEFICIENCY, not low
+    power: no sample size fixes it and no estimator recovers the
+    separated effects. No domain-stratified specificity can be
+    reported from this archive, in any rotation.
+
+--- annotations --- test -----------------------------------------------------
+    359,259 boxes over 4,502 fields (79.80/field)
+      RBC                    343,287    95.6%
+      platelet                10,384     2.9%
+      P_falciparum             2,965     0.8%
+      P_vivax                    706     0.2%
+      P_ovale                    696     0.2%
+      P_malariae                 514     0.1%
+      WBC                        418     0.1%
+      Babesia_divergens          221     0.1%
+      T_brucei                    68     0.0%
+  imbalance   5,048.3:1 (RBC to T_brucei)
+
+--- geometry: are parasites nearer the field centre? -------------------------
+  median radial distance from field centre (normalised):
+      parasite classes   0.2481
+      blood classes      0.4273
+  share in the margin a 4:3 -> 16:9 crop removes:
+      parasite classes   10.6%
+      blood classes      30.3%
+
+  -> parasites DO sit nearer the field centre. The manuscript's
+     explanation for differential retention is supported by the
+     geometry, not only inferred from the two totals.
+  under a pure crop, retention would be 89.4% parasite / 69.7% blood.
+  Those are PREDICTIONS. transform_retention below measures what
+  actually happened, and the two can be compared.
+
+--- parasite enrichment ------------------------------------------------------
+  96.7% of an infected patient's fields carry a parasite box
+  parasite boxes per infected smear: median 26, range 2-495  (over 116 annotated smears)
+
+  ! FIELDS ARE PARASITE-ENRICHED.
+    Real screening is dominated by parasite-free fields. Every
+    accuracy computed here is an optimistic upper bound, and the
+    bias is UNEVEN: counting and density rules see an inflated,
+    low-variance signal that would sit near zero under random
+    field sampling. The RANKING of rules is at risk, not only the
+    levels.
+
+--- annotations --- test-zoom (after the transform) --------------------------
+    275,240 boxes over 4,502 fields (61.14/field)
+      RBC                    261,789    95.1%
+      platelet                 8,581     3.1%
+      P_falciparum             2,488     0.9%
+      P_vivax                    672     0.2%
+      P_ovale                    530     0.2%
+      P_malariae                 500     0.2%
+      WBC                        363     0.1%
+      Babesia_divergens          250     0.1%
+      T_brucei                    67     0.0%
+  imbalance   3,907.3:1 (RBC to T_brucei)
+
+--- transform retention ------------------------------------------------------
+  parasite boxes kept 87.2%, other 76.5%, all 76.6%
+  mag's verdict: consistent with a 4:3 to 16:9 crop of the field margins: all-box retention sits at the 75% a uniform crop preserves, while parasite boxes survive preferentially, as expected when parasites are centred by the operator
+
+  ! CLASSES THAT GAIN BOXES AFTER THE TRANSFORM:
+      Babesia_divergens         221 ->    250  (1.131x)
+    A crop removes boxes; it cannot add one. These classes are
+    not related to their base by any subtractive transform, so
+    those smears were RE-ANNOTATED rather than merely re-cropped.
+    This is a property of the released label trees, not a
+    discrepancy between a paper and its data, and should be
+    stated that way.
+
+  crop model, predicted vs measured retention:
+      parasite   89.4% predicted, 87.2% measured  (-2.3%)
+      blood      69.7% predicted, 76.5% measured  (+6.7%)
+
+  ! THE GAPS HAVE OPPOSITE SIGNS.
+    The margin test is on box CENTRES, so a box straddling the new
+    boundary may be clipped and kept rather than dropped. That
+    effect can only push measured retention ABOVE the prediction,
+    never below --- so one positive gap proves nothing. Gaps of
+    opposite sign cannot both be clipping: something removed boxes
+    the crop would keep AND something kept boxes it would remove.
+
+--- image dimensions ---------------------------------------------------------
+      3840x2160     231 images   ratio 16:9
+      2560x1920     152 images   ratio 4:3
+      1920x1440      17 images   ratio 4:3
+  ! 2 distinct aspect ratios in the sample (16:9, 4:3).
+    A single geometric transform is unlikely to describe all contributing centres.
+
+--- figures ------------------------------------------------------------------
+  7 figures -> eda\figures
+
+--- schema -------------------------------------------------------------------
+  51 declared keys, all conforming
+
+--- written ------------------------------------------------------------------
+  eda\EDA.md
+  eda\eda.json
+  eda\figures/
+
+  [eda finished in 119s, rc=0]
+
+=== verify ===================================================================
+  $ verify_models.py --root D:\malariaaggregation\malaria_france_data_set --out verify --device 0
+
+==============================================================================
+ verify_models.py --- can these checkpoints detect?
+==============================================================================
+  mag       3.0.0  build 8d3140ff57
+  archive   D:\malariaaggregation\malaria_france_data_set\Plasmodium-v1.zip\Plasmodium-v1
+  weights   rtdetr, yolov5x, yolov8x
+  MAX_DET   3,000  (mag's own; the pass will use it)
+
+--- device -------------------------------------------------------------------
+  device        0
+  cuda          True
+  total_gb      6.4
+  batch         2
+  half          True
+  name          NVIDIA GeForce RTX 4050 Laptop GPU
+
+--- rtdetr -------------------------------------------------------------------
+  file      model.pt  135.4 MB
+  sha256    6b5df5bfc433b6faa1cba32cb35589321ccf4fff1e9d5293366bedde23c428c8
+  format    ultralytics
+  epoch     -1
+  date      2023-09-09T18:27:42.318024
+  version   8.0.157
+  classes   9, matching the protocol index for index
+
+--- yolov5x ------------------------------------------------------------------
+  file      model.pt  173.2 MB
+  sha256    1810d0797ed0884905bf50377e6a299994fb2e93d8f9358ea2b7370f650b86b8
+  format    yolov5-repo
+  epoch     -1
+  date      2023-09-07T23:28:26.020165
+  classes   9, matching the protocol index for index
+
+--- yolov8x ------------------------------------------------------------------
+  file      model.pt  136.7 MB
+  sha256    8f014a52219f3efb9ca2ac1e525c28c7f3e30a784cec397337711860e01727c7
+  format    ultralytics
+  epoch     -1
+  date      2023-08-29T23:14:15.411193
+  version   8.0.157
+  classes   9, matching the protocol index for index
+
+--- inference on 20 real fields ----------------------------------------------
+  from D:\malariaaggregation\malaria_france_data_set\Plasmodium-v1.zip\Plasmodium-v1\images\test
+
+  rtdetr
+  loader    RTDETR  (0.2s)
+  detections   6,000 over 20 fields   300.0/field  (range 300-300)
+  fields with at least one box: 20/20
+  scores    median 0.0939, max 0.9839, 2,325 above 0.25
+  speed     0.206s/field
+
+  yolov5x
+YOLOv5  2026-8-25 Python-3.9.13 torch-2.7.1+cu118 CUDA:0 (NVIDIA GeForce RTX 4050 Laptop GPU, 6140MiB)
+
+Fusing layers... 
+Model summary: 567 layers, 86271646 parameters, 0 gradients, 204.8 GFLOPs
+Adding AutoShape... 
+  loader    yolov5-repo  (0.6s)
+  detections  54,487 over 20 fields   2724.3/field  (range 1978-3000)
+  fields with at least one box: 20/20
+  scores    median 0.9528, max 0.9856, 38,690 above 0.25
+  speed     0.066s/field
+
+  ! 5 OF 20 FIELDS HIT THE DETECTION CAP (3,000).
+    Those fields are truncated. Ultralytics keeps the highest-scoring
+    max_det boxes and discards the rest, so the cache holds a censored
+    sample of the field, not the field. mag's yield gate checks the
+    floor, never the ceiling --- a cache like this passes every gate.
+
+    Lowest score still standing on a capped field: 0.002.
+    Above theta = 0.002 the truncation provably changed nothing:
+    everything cut was below it. At or below it, counts are censored
+    --- and the density rules apply no score filter at all.
+
+    probing 5 capped field(s) at max_det=30,000 ...
+    uncapped: 15,565 boxes over 5 field(s), 3113.0/field (max 3,290)
+    the cap keeps 15,000 and DISCARDS 565 (3.6% of the true output)
+    discarded tail by class: RBC 555, platelet 7, P_vivax 2, WBC 1
+
+    density on these fields: 0.00775 capped vs 0.00760 true
+    -> the cap moves R6/R6b density by +2.0% (555 RBC lost from the denominator, 2 parasite from the numerator)
+    That is material. R6 is one of the six MAIN_RULES.
+
+    true maximum over these 5 field(s): 3,290. Over a full
+    pass it will be higher --- this is a SAMPLE maximum. MAX_DET = 6,580
+    would clear it with margin.
+
+  yolov8x
+  loader    YOLO  (0.1s)
+  detections  22,834 over 20 fields   1141.7/field  (range 819-1348)
+  fields with at least one box: 20/20
+  scores    median 0.9559, max 0.9759, 21,630 above 0.25
+  speed     0.114s/field
+
+--- agreement on identical fields --------------------------------------------
+  - yolov5x left out of the comparison: 5 field(s) at the detection cap
+  boxes per field: rtdetr 300.0, yolov8x 1141.7
+  max:min ratio  3.81
+  ! rtdetr returned exactly 300 boxes on every field
+    That is a query budget, not a detection count. Any statistic
+    that counts, averages or thresholds boxes measures the
+    decoder's output convention before it measures the detector.
+
+--- projected full pass ------------------------------------------------------
+  rtdetr        15.5 min over 4,508 fields
+  yolov5x        5.0 min over 4,508 fields
+  yolov8x        8.6 min over 4,508 fields
+  total         29.0 min (0.5 h)
+
+--- verdict ------------------------------------------------------------------
+  1 of 3 checkpoint(s) failed: yolov5x
+
+  yolov5x: the opposite problem. A capped pass produces a
+  cache every gate ACCEPTS --- complete, well-formed, correctly
+  hashed, and censored at the top. Settle the cap before spending
+  the pass.
+
+--- schema -------------------------------------------------------------------
+  60 declared keys, all conforming
+
+  verify\VERIFY.md
+  verify\verify.json
+
+  verify reported failures, and every one is the known cap
+  saturation. The experiment corrects exactly this by raising
+  the cap, so the run continues.
+
+  [verify finished in 33s, rc=0]
+
+=== experiment ===============================================================
+  max_det   6,580  (the cap probe's measurement: 2x the true per-field
+            maximum yolov5x reached with the cap lifted)
+  using the existing declarations.json
+  $ run_experiment.py --root D:\malariaaggregation\malaria_france_data_set --out data --results results --eda eda --verify verify --max-det 6580 --device 0 --depth full --seed 0 --declarations declarations.json --force-reconstruction
+
+==============================================================================
+ run_experiment.py --- the experiment, start to finish
+==============================================================================
+  mag       3.0.0  build 8d3140ff57
+  stages    preflight ingest detect analyse sensitivity audit manuscript
+  max_det   6,580
+  archive   D:\malariaaggregation\malaria_france_data_set\Plasmodium-v1.zip\Plasmodium-v1
+
+--- preflight ----------------------------------------------------------------
+
+--- findings ledger ----------------------------------------------------------
+  [FIRED] BLOCK   cap_saturation     a checkpoint saturates the detection cap
+            yolov5x 5/20 fields at max_det=3000
+  [FIRED] BLOCK   identifiability    specificity is not separable from centre (Proposition 5)
+            all 54 uninfected smears come from Montpellier; specificity and site are perfectly collinear
+  [FIRED] BLOCK   rare_classes       some species are carried by too few smears for a per-class claim
+            Babesia_divergens 3 smears, T_brucei 3 smears
+  [FIRED] DECLARE crop_model         a pure crop does not account for the measured retention
+            parasite: crop predicts 89.4%, measured 87.2% (-2.3%); blood: crop predicts 69.7%, measured 76.5% (+6.7%)  --- OPPOSITE SIGNS: clipping cannot explain both
+  [FIRED] DECLARE density_bias       the cap moves R6/R6b density
+            yolov5x: R6/R6b density +2.0% on capped fields (555 RBC lost from the denominator, 2 parasite from the numerator)  --- material
+  [FIRED] DECLARE enrichment         fields are parasite-enriched
+            96.7% of an infected patient's fields carry a parasite box
+  [FIRED] DECLARE fixed_budget       a checkpoint emits a query budget, not a detection count
+            rtdetr exactly 300 boxes on all 20 fields (the PRE-REGISTERED primary)
+  [FIRED] DECLARE rising_class       a class gains boxes after the transform
+            Babesia_divergens 221->250 (1.131x)
+  [FIRED] DECLARE score_convention   confidence distributions are not comparable across checkpoints
+            median confidence differs by 10.2x across checkpoints: rtdetr 0.0939, yolov5x 0.9528, yolov8x 0.9559
+  [FIRED] CAVEAT  geometry           parasites sit nearer the field centre
+            parasites sit nearer the field centre: median radius 0.2481 vs 0.4273; 10.6% vs 30.3% in the crop margin
+  [FIRED] CAVEAT  imbalance          extreme class imbalance in the annotations
+            5,048.3:1 (RBC 343,287 to T_brucei 68)
+  [FIRED] CAVEAT  mixed_aspect       the archive carries more than one aspect ratio
+            2 distinct aspect ratios: 16:9 (231), 4:3 (169)
+  [clear] BLOCK   operating_point    verification did not run at mag's operating point
+            every checkpoint was driven at iou=1.0, max_det=3,000, matching mag
+  [clear] BLOCK   partition_overlap  a smear appears in two partitions
+            every partition pair is disjoint at the smear level
+
+  12 of 14 findings fired, 3 at BLOCK severity.
+
+  None of these stops the run. They are limits on what the cohort and
+  the released artefacts can support, and the manuscript must state
+  them --- results/findings.csv carries each one with the sentence it
+  owes and the section it belongs in.
+
+--- detection cap ------------------------------------------------------------
+  yolov5x needs >= 6,580  (true max 3,290 over 5 sampled fields)
+  configured --max-det 6,580
+  6,580 clears it. No field should reach the cap.
+
+--- ingest -------------------------------------------------------------------
+mag 3.0.0  build 8d3140ff57  from D:\malariaaggregation\malaria_venv\Lib\site-packages\mag
+image list  29,228 rows, 645 smears across 3 partitions
+classes.txt matches the expected order
+patients    170 rows, 4,508 fields -> data\patients.csv
+
+truth        uninfected  P_falciparum  P_ovale  P_malariae  P_vivax  Babesia_divergens  T_brucei  Total
+centre                                                                                                 
+Montpellier          54            11        0           0        0                  0         0     65
+Toulouse              0             5        5           5        5                  1         1     22
+Lille                 0             9        1           1        2                  1         1     15
+Nantes                0             1        0           0        0                  0         0      1
+Rouen                 0            12       12          11       10                  0         0     45
+Saint-Louis           0             5        5           5        5                  1         1     22
+Total                54            43       23          22       22                  3         3    170
+
+87 patients carry 25+ fields
+layout      4,508 images on disk against 4,508 listed; 4,508 label files
+
+transform   test -> test-zoom: 87.2% of parasite boxes kept, 76.6% of all boxes
+            consistent with a 4:3 to 16:9 crop of the field margins: all-box retention sits at the 75% a uniform crop preserves, while parasite boxes survive preferentially, as expected when parasites are centred by the operator
+            written to data\transform.json
+
+--- detect -------------------------------------------------------------------
+  detection cap: mag.detect.MAX_DET 3,000 -> 6,580
+  A declared property of the detection stage. A cache built at one cap
+  is not interchangeable with a cache built at another, and the
+  manifest's content hash does not record it --- so it is recorded in
+  run_state.json and in the capMaxDet macro.
+mag 3.0.0  build 8d3140ff57  from D:\malariaaggregation\malaria_venv\Lib\site-packages\mag
+
+=== rtdetr ===
+  9 classes, sha 6b5df5bfc433, format ultralytics
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 170 reusable, 0 to infer
+  cached 1,352,400 detections; 4,508 of 4,508 fields produced at least one box, across 170 smears
+
+=== yolov5x ===
+  9 classes, sha 1810d0797ed0, format yolov5-repo
+  ! format guard: yolov5 declares 'ultralytics' but its pickled model class is 'yolov5-repo'.
+    Using the class. mag decides the format by whether an unpickle
+    raises, and something earlier in this process already imported
+    the yolov5 modules, which prevents the raise. Loading a v5
+    pickle through ultralytics' YOLO returns garbage.
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 170 reusable, 0 to infer
+  [still working, 2 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 3 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  cached 9,524,755 detections; 4,508 of 4,508 fields produced at least one box, across 170 smears
+
+=== yolov8x ===
+  9 classes, sha 8f014a52219f, format ultralytics
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 170 reusable, 0 to infer
+  cached 3,827,086 detections; 4,507 of 4,508 fields produced at least one box, across 170 smears
+
+copied the patient table beside the cache
+
+--- geometry -----------------------------------------------------------------
+  no box has a non-positive width or height
+
+--- analyse ------------------------------------------------------------------
+  [still working, 5 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 6 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 7 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 43 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 44 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 45 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 46 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 47 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 48 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 49 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 50 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 51 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 52 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 53 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 54 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 55 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 56 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 57 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 58 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 59 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 60 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 61 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 62 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 63 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 64 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 65 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 66 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 67 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 68 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 69 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 70 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 71 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 72 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 73 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 74 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 75 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 76 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 77 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 78 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 79 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 80 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 81 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 82 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 83 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 84 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 85 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 86 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 87 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 88 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 89 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 90 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 91 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 92 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 93 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 94 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 95 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 96 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 97 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+
+analysed   rtdetr, yolov5x, yolov8x   condition matched   depth full
+reconstruct 105/170 against a published 135  (NOT reconstructible)
+selection  rtdetr by declared; max-discordance would choose rtdetr
+confirmatory  rtdetr:R4 vs R0
+  specificity 0.000 -> 0.870   exact McNemar b=47 c=0 p=7.11e-15 (greater)
+  sensitivity -3.4 pp, one-sided lower -7.5, margin 5.0  -> NOT shown non-inferior
+  intersection-union: no
+  detectable: with 47 discordant pairs among 54 uninfected patients, a one-sided exact test rejects only if at least 30 of them favour the candidate
+calibration  raw ECE 0.3047 (null 0.0159), slope 3.361; best cross-fitted map isotonic at ECE 0.0468
+errors      119, 43% many_low_confidence, median fragility 150.5
+attribution Within the levels surviving the yield gate and under matched post-processing, the marginal effect of the aggregation rule on patient-level accuracy ex...
+stress      Diluting each infected patient's fields with parasite-free fields down to a positive-field rate of 0.1, holding the field count and the detector cache...
+sweep       across 276 configurations spanning 9 rules, 3 post-processing conditions and the declared threshold grid, 0 landed within 5 of the published 135/170; the closest was R2 at theta=0.1 under matched, scoring 119/170; this is a post hoc sweep and the configurations it names were selected by their scores, so none of these accuracies estimates out-of-sample performance
+
+wrote 14 result files, 8 figures and 298 macros
+
+--- macros this script adds --------------------------------------------------
+  jackknifeRange           18.7 to 37.6 percentage points
+  errOvaleVivaxShare       5.0\%
+  riskConfCov90            40.5\% with 17 patients referred
+  aurcConf                 0.3191
+  nArmsAnalysed            3
+  reconstructionShortfall  30 patients below
+  capMaxDet                6,580
+  capBinding               no field reached the cap
+  capDensityBias           +2.0\%
+  capDiscarded             3.6\%
+  enrichmentShare          96.7\%
+  thinSpeciesList          Babesia_divergens (3), T_brucei (3)
+  uninfectedCentreList     Montpellier
+  cropModelGap             other +6.7\%; parasite -2.3\%
+
+  A macro the analysis never computed renders red rather than blank,
+  so an unfilled slot cannot pass silently.
+
+provenance: cache test/test, mag 3.0.0 build 8d3140ff57, post-processing matched, 3 checkpoints (rtdetr, yolov5x, yolov8x) [e170b0be+6e6f8574+0c5b8ff2], 170 patients [7026a3f0]
+
+--- sensitivity --------------------------------------------------------------
+  saturating checkpoint(s): yolov5x
+  arm A  max_det = 6,580   (the main pass, already cached)
+  arm B  max_det = 3,000   (the cap that bound)
+  arm B reuses the cap-independent caches for: rtdetr, yolov8x
+  (their observed per-field maxima never reached the low cap, so
+  their output is identical under either arm)
+
+  forking the arm A cache -> data\test_cap3000
+  detection cap for arm B: 6,580 -> 3,000
+mag 3.0.0  build 8d3140ff57  from D:\malariaaggregation\malaria_venv\Lib\site-packages\mag
+
+=== yolov5x ===
+  ! format guard: yolov5 declares 'ultralytics' but its pickled model class is 'yolov5-repo'.
+    Using the class. mag decides the format by whether an unpickle
+    raises, and something earlier in this process already imported
+    the yolov5 modules, which prevents the raise. Loading a v5
+    pickle through ultralytics' YOLO returns garbage.
+  9 classes, sha 1810d0797ed0, format yolov5-repo
+  ! format guard: yolov5 declares 'ultralytics' but its pickled model class is 'yolov5-repo'.
+    Using the class. mag decides the format by whether an unpickle
+    raises, and something earlier in this process already imported
+    the yolov5 modules, which prevents the raise. Loading a v5
+    pickle through ultralytics' YOLO returns garbage.
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 0 reusable, 170 to infer
+YOLOv5  2026-8-25 Python-3.9.13 torch-2.7.1+cu118 CUDA:0 (NVIDIA GeForce RTX 4050 Laptop GPU, 6140MiB)
+
+Fusing layers... 
+Model summary: 567 layers, 86271646 parameters, 0 gradients, 204.8 GFLOPs
+Adding AutoShape... 
+  10/170 smears  (23.4/min, ~6.8 min left)
+  20/170 smears  (27.4/min, ~5.5 min left)
+  30/170 smears  (26.8/min, ~5.2 min left)
+  40/170 smears  (23.7/min, ~5.5 min left)
+  50/170 smears  (23.7/min, ~5.1 min left)
+  60/170 smears  (24.4/min, ~4.5 min left)
+  70/170 smears  (24.2/min, ~4.1 min left)
+  80/170 smears  (24.3/min, ~3.7 min left)
+  90/170 smears  (24.7/min, ~3.2 min left)
+  100/170 smears  (24.6/min, ~2.8 min left)
+  110/170 smears  (24.1/min, ~2.5 min left)
+  120/170 smears  (23.0/min, ~2.2 min left)
+  130/170 smears  (22.1/min, ~1.8 min left)
+  140/170 smears  (22.6/min, ~1.3 min left)
+  150/170 smears  (22.6/min, ~0.9 min left)
+  160/170 smears  (22.4/min, ~0.4 min left)
+  170/170 smears  (22.7/min, ~0.0 min left)
+  (recorded in results\stage_failures.json)
+
+  BadInput: 3,540 detections have a non-positive width or height
+
+--- recovery -----------------------------------------------------------------
+  mag refused the cache AS IT WAS WRITTEN, which means the
+  inference already happened: every shard is on disk under
+  data\test_cap3000\_shards.
+  Filtering the shards and re-assembling from them recovers
+  the pass without spending the GPU again.
+
+  ! yolov5x: 3,540 of 8,579,544 boxes have w <= 0 or h <= 0 (0.041%),
+    over 1,641 fields. By class: RBC 3,526, platelet 12, WBC 2
+    their scores run 0.001 to 0.0221 (median 0.001868); 0 above 0.25.
+    A zero-area box is invisible to suppression and would survive the
+    matched condition unchallenged, so it cannot enter the factorial.
+    Excluded, and written to excluded_geometry_yolov5x.parquet with this
+    accounting, so the exclusion is reported rather than silent.
+  [still working, 106 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 107 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+    re-assembled yolov5x: 8,576,004 detections over 4,508 fields
+
+  repaired. Calling mag again: assembled checkpoints are
+  skipped by resume, and any checkpoint it never reached runs now.
+
+  EXPECT A LONG SILENCE HERE. mag re-assembles EVERY checkpoint on
+  this call --- concatenating 13,755,490 rows, validating them, writing
+  the table and hashing what it wrote --- and prints nothing while it
+  does. On a cache this size that is minutes of pure disk and memory
+  work with no progress line. It is not hung. run_all.py prints a
+  heartbeat every minute so the difference is visible.
+mag 3.0.0  build 8d3140ff57  from D:\malariaaggregation\malaria_venv\Lib\site-packages\mag
+
+=== yolov5x ===
+  ! format guard: yolov5 declares 'ultralytics' but its pickled model class is 'yolov5-repo'.
+    Using the class. mag decides the format by whether an unpickle
+    raises, and something earlier in this process already imported
+    the yolov5 modules, which prevents the raise. Loading a v5
+    pickle through ultralytics' YOLO returns garbage.
+  9 classes, sha 1810d0797ed0, format yolov5-repo
+  ! format guard: yolov5 declares 'ultralytics' but its pickled model class is 'yolov5-repo'.
+    Using the class. mag decides the format by whether an unpickle
+    raises, and something earlier in this process already imported
+    the yolov5 modules, which prevents the raise. Loading a v5
+    pickle through ultralytics' YOLO returns garbage.
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 170 reusable, 0 to infer
+  [still working, 109 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 110 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  cached 8,576,004 detections; 4,508 of 4,508 fields produced at least one box, across 170 smears
+
+copied the patient table beside the cache
+
+  analysing arm B (full factorial, same code path as arm A) ...
+  [still working, 112 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 113 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 114 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 115 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 116 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 117 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 118 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 119 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 120 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 121 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 122 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 123 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 124 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 125 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 126 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 127 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 128 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 129 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 130 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 131 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 132 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 133 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 134 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 135 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 136 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 137 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 138 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 139 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 140 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 141 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 142 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 143 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 144 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 145 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 146 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 147 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 148 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 149 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 150 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 151 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 152 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 153 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 154 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 155 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 156 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 157 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 158 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 159 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 160 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 161 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 162 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 163 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 164 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 165 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 166 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 167 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 168 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 169 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 170 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 171 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 172 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 173 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+  [still working, 174 min elapsed, no output from this stage yet --- this is normal during cache assembly]
+
+--- cap sensitivity: patients whose label moved ------------------------------
+  17 of 2,720 patient-rule cells changed between max_det 6,580 and 3,000
+    R2       13 of  170
+    R6b       2 of  170  <-- density rule, no score filter
+    R5        1 of  170
+    B1        1 of  170
+
+  The cap changed reported calls. It is a property of the detector
+  under test and must be declared with its value, not left to a
+  default.
+
+  results\cap_sensitivity.json
+
+--- audit --------------------------------------------------------------------
+  build audit: 1 of 7 checks FAILED
+  [fail] declarations: 10 declaration(s) still hold a placeholder: ethics_source_study, ethics_present_study, consent_for_publication, funding, author_contributions, ai_use, repository_url, osf_registration, code_archive_doi, data_availability
+
+  results\audit_report.json
+
+  audit failed (rc=5); continuing so the manuscript stage can record it.
+
+--- manuscript ---------------------------------------------------------------
+
+--- what the manuscript owes the reader --------------------------------------
+  [BLOCK] Methods / detection
+      yolov5x 5/20 fields at max_det=3000
+      -> State mag.detect.MAX_DET as a declared property of the detection stage, give its value, and report that the pass ran at a cap no field reached. If any field did reach it, the cache for that checkpoint is censored and the counting and density rules read a truncated numerator.
+
+  [BLOCK] Methods / estimands; Limitations
+      all 54 uninfected smears come from Montpellier; specificity and site are perfectly collinear
+      -> State plainly that every uninfected smear comes from a single centre, so specificity and site are perfectly collinear. This is RANK DEFICIENCY, not low power: no sample size fixes it and no estimator recovers the separated effects. Report no domain-stratified specificity, in any rotation of the design.
+
+  [BLOCK] Results / speciation; Limitations
+      Babesia_divergens 3 smears, T_brucei 3 smears
+      -> Name the classes with fewer smears than the pre-specified minimum and report no per-class sensitivity for them. A rate over three patients is not a rate; presenting one invites a reader to compare it with the others as though it were.
+
+  [DECLARE] Data / transform
+      parasite: crop predicts 89.4%, measured 87.2% (-2.3%); blood: crop predicts 69.7%, measured 76.5% (+6.7%)  --- OPPOSITE SIGNS: clipping cannot explain both
+      -> The geometry predicts retention under a 4:3 -> 16:9 crop; the label trees give the retention that actually occurred. Report both and the gap per kind. State the clipping caveat --- the margin test is on box centres, so a box straddling the boundary may be clipped and kept, which inflates measured retention on its own. That effect runs in ONE direction, so a single positive gap settles nothing. Gaps of opposite sign do: clipping cannot simultaneously keep boxes the crop would remove and remove boxes it would keep. Where they are opposite, say so --- it is the conclusion the rising class forces, reached independently, from the whole annotation set rather than one species.
+
+  [DECLARE] Results / sensitivity
+      yolov5x: R6/R6b density +2.0% on capped fields (555 RBC lost from the denominator, 2 parasite from the numerator)  --- material
+      -> Report the measured density bias and the sensitivity analysis that re-ran the saturating checkpoint at a non-binding cap. Density is parasite boxes over RBC boxes with no score filter on either, so a score-ranked truncation moves the ratio rather than scaling it.
+
+  [DECLARE] Limitations; Results / stress
+      96.7% of an infected patient's fields carry a parasite box
+      -> State the share of infected patients' fields carrying a parasite box and that every accuracy reported here is therefore an optimistic upper bound. The bias is UNEVEN across the rule grid --- counting and density rules see an inflated, low-variance signal that would sit near zero under random field sampling --- so the RANKING of rules is at risk, not only the levels. Cite the dilution stress analysis.
+
+  [DECLARE] Methods / detectors; Results / box census
+      rtdetr exactly 300 boxes on all 20 fields (the PRE-REGISTERED primary)
+      -> Report that this checkpoint returns the same number of boxes on a parasite-dense field and a clean one, because a detection transformer's decoder emits a fixed query budget. Any statistic that counts, averages or thresholds boxes measures that output convention before it measures the detector. Where the pre-registered primary checkpoint is the one with the fixed budget, say so.
+
+  [DECLARE] Data / transform
+      Babesia_divergens 221->250 (1.131x)
+      -> A crop removes boxes; it cannot add one. Report that these smears were RE-ANNOTATED rather than merely re-cropped, and state it as a property of the released label trees --- not as a discrepancy between the source publication and its data.
+
+  [DECLARE] Methods / conditions; Results / calibration
+      median confidence differs by 10.2x across checkpoints: rtdetr 0.0939, yolov5x 0.9528, yolov8x 0.9559
+      -> Report the median confidence per checkpoint. Rules that read raw scores as evidence are reading a calibration convention; this is the argument for the fitted rule family and for restricting checkpoint comparisons to the matched condition.
+
+  [CAVEAT] Data / transform
+      parasites sit nearer the field centre: median radius 0.2481 vs 0.4273; 10.6% vs 30.3% in the crop margin
+      -> Report the radial distributions. They support the manuscript's explanation for differential retention under the crop directly, rather than leaving it inferred from two totals.
+
+  [CAVEAT] Data / annotations
+      5,048.3:1 (RBC 343,287 to T_brucei 68)
+      -> Report the imbalance ratio. It bounds what a per-class metric can resolve and motivates reporting patient-level rather than box-level performance.
+
+  [CAVEAT] Data / transform
+      2 distinct aspect ratios: 16:9 (231), 4:3 (169)
+      -> Report the distinct image dimensions found. A single geometric transform is unlikely to describe all contributing centres, which bounds how far the crop analysis generalises.
+
+  results\findings.csv
+  results\manuscript_values.json
+  results\RESULTS.md
+
+--- done ---------------------------------------------------------------------
+  preflight    rc=0  0.0s
+  ingest       rc=0  4.6s
+  detect       rc=0  205.5s
+  analyse      rc=0  5644.9s
+  sensitivity  rc=0  4611.9s
+  audit        rc=5  0.0s
+  manuscript   rc=0  0.0s
+
+  [experiment finished in 10469s, rc=5]
+
+=== manuscript ===============================================================
+  $ make_archive_macros.py --eda eda --verify verify --out archive.tex
+
+  wrote 104 archive macros -> archive.tex
+    eda      eda\eda.json
+    verify   verify\verify.json
+  $ make_result_tables.py --results results --out tables.tex
+
+  wrote 22 table macros -> tables.tex
+    checkpoints  RT-DETR, YOLOv5x, YOLOv8x
+    rules        R0, R1, R4, R5, R6, B1
+    arithmetic   every rate matches its own counts (49 cells checked)
+
+  no manuscript at main.tex; archive.tex was still written.
+  Pass --manuscript to also refresh the outstanding-results register.
+
+  [manuscript finished in 2s, rc=0]
+
+=== bundle ===================================================================
+  results\handback_20260901-223108.zip  (1.8 MB, 604 files)
+
+  [bundle finished in 1s, rc=0]
+
+================= PASTE-BACK SUMMARY (share this block) =================
+generated   2026-09-01T21:31:09+00:00
+provenance  cache test/test, mag 3.0.0 build 8d3140ff57, post-processing matched, 3 checkpoints (rtdetr, yolov5x, yolov8x) [e170b0be+6e6f8574+0c5b8ff2], 170 patients [7026a3f0]
+max_det     6580   capBinding: no field reached the cap
+
+reconstruction  105/170 vs published 135 (delta -30, tolerance 5)
+  gate passed: False   forced past: True   checkpoint: rtdetr
+
+confirmatory [rtdetr]  R4 vs R0
+  specificity 0.0 -> 0.8703703703703703  delta 0.8703703703703703  CI [0.7777777777777778, 0.9444444444444444]
+  sensitivity 1.0 -> 0.9655172413793104  (n_pos 116, n_neg 54)
+  McNemar b=47 c=0 p=7.105427357601002e-15 (greater)  valid=True
+  non-inferiority: non_inferior=False  diff=-0.03448275862068961  tango_lower=-0.07461244005532133  margin=-0.05
+  intersection-union reject: False  components: {'specificity_superior': True, 'sensitivity_non_inferior': False}
+  primaryVerdict macro: superiority on specificity was demonstrated (exact $p$ = $<$0.0001) and non-inferiority of sensitivity was not demonstrated, so the intersection--union primary endpoint was not established
+
+cap sensitivity  17 of 2720 patient-rule cells changed (6580 vs 3000)
+  R2       13 of 170
+  R6b      2 of 170
+  R5       1 of 170
+  B1       1 of 170
+
+findings fired  12: cap_saturation:BLOCK, identifiability:BLOCK, rare_classes:BLOCK, crop_model:DECLARE, density_bias:DECLARE, enrichment:DECLARE, fixed_budget:DECLARE, rising_class:DECLARE, score_convention:DECLARE, geometry:CAVEAT, imbalance:CAVEAT, mixed_aspect:CAVEAT
+audit           7 checks, 1 failed (declarations supplied: True)
+verify verdict  1 of 3 checkpoint(s) failed: yolov5x
+stage timings   preflight:0.0s  ingest:4.6s  detect:205.5s  analyse:5644.9s  sensitivity:4611.9s  audit:0.0s  manuscript:0.0s
+==========================================================================

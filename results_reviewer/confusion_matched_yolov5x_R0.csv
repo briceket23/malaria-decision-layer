@@ -1,0 +1,8 @@
+reference,P_falciparum,P_malariae,P_ovale,P_vivax,Babesia_divergens,T_brucei,uninfected
+P_falciparum,36,0,5,0,2,0,0
+P_malariae,7,11,4,0,0,0,0
+P_ovale,2,0,16,5,0,0,0
+P_vivax,3,0,12,7,0,0,0
+Babesia_divergens,2,0,1,0,0,0,0
+T_brucei,0,0,0,0,0,3,0
+uninfected,10,1,4,4,0,13,22

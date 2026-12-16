@@ -1,0 +1,48 @@
+# commands:  register, compare, check_overrides, localrun regeneration check, manuscript
+# date:      2026-12-16T05:56:29Z
+# git HEAD:  5b43f17de350a7876c7a70823b9a3e84231e9bce, plus the working-tree changes listed below (integration of the incoming R1 audit)
+# python:    Python 3.9.25 (virtual environment with the requirements.txt pins)
+# platform:  Linux 6.18.44-fc-v2641 x86_64
+# git status --short (before these commands):
+#    M README.md
+#    M analysis/baseline_comparison.json
+#    M analysis/make_localrun_macros.py
+#    M manuscript/MISSING_RESULTS.md
+#    M manuscript/additional_file_1.pdf
+#    M manuscript/additional_file_1.tex
+#    M manuscript/localrun.tex
+#    M manuscript/main_sn.pdf
+#    M manuscript/main_sn.tex
+#    M manuscript/outstanding.tex
+#   ?? verify/logs_v3.2/audit_incoming_r1.log
+# ---------------------------------------------------------------
+$ python orchestrate.py register
+  manuscript   ./manuscript/main_sn.tex
+  macros called 193
+    resolved    193
+    outstanding 0
+  LaTeX hazards         2 (0 unhandled)
+    handled   specBrierFormula: 1 bare '^'
+    handled   specCalSentence: 1 bare '^'
+  wrote ./manuscript/MISSING_RESULTS.md and ./manuscript/outstanding.tex
+exit code: 0
+
+$ python orchestrate.py compare
+identical 10212   tolerance 0   approved 0   unexpected 0   CONSEQUENTIAL 0   added 13   removed 0
+VERDICT: current build reproduces the frozen completed results within tolerance.
+exit code: 0
+
+$ python analysis/check_overrides.py --dir manuscript
+35 overrides checked, 0 changing a numeral
+VERDICT: no override changes a number.
+exit code: 0
+
+$ python analysis/make_localrun_macros.py --root . --out <tmp>; cmp <tmp> manuscript/localrun.tex
+identical (373 macros)
+
+$ python orchestrate.py manuscript
+built ./manuscript/main_sn.pdf
+built ./manuscript/additional_file_1.pdf
+exit code: 0
+  main_sn: LaTeX errors 0; undefined references/citations 0; pages 45
+  additional_file_1: LaTeX errors 0; undefined references/citations 0; pages 35

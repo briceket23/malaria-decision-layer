@@ -1,0 +1,27 @@
+{
+ "compared_at": "2026-12-16T07:03:22+00:00",
+ "baseline_version": "f2bb184603a8905c09c37e505d4fd9a1ee610c838ee5bb67c005558a749d8568",
+ "current_version": "d262aa7a57c4c386720b6454ba0c505dc0e6580232e4a9e454ad181f2a4a0397",
+ "changed_inputs": [],
+ "identical": 10212,
+ "tolerance": 0,
+ "approved": [],
+ "unexpected": [],
+ "CONSEQUENTIAL": [],
+ "added": [
+  "macro.srcCompanionSentence",
+  "macro.srcSensB",
+  "macro.srcSensC",
+  "macro.srcSensN",
+  "macro.srcSensP",
+  "macro.srcSensTangoLower",
+  "macro.srcSpecB",
+  "macro.srcSpecC",
+  "macro.srcSpecN",
+  "macro.srcSpecP",
+  "macro.srcSpecTangoLower",
+  "macro.r0Threshold",
+  "macro.r0ThresholdSource"
+ ],
+ "removed": []
+}

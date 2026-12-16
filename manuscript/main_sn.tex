@@ -1,0 +1,1560 @@
+%% Springer Nature journal article template (sn-jnl.cls, December 2024
+%% package) -- BMC Medical Informatics and Decision Making, Research article.
+%% Options: sn-vancouver-num = Vancouver numbered references (BMC style);
+%% lineno = line numbers for review; referee = double line spacing.
+\documentclass[pdflatex,sn-vancouver-num,lineno,referee]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage[title]{appendix}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{manyfoot}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,decorations.pathreplacing,calc}
+
+\providecommand{\doi}[1]{doi:\,\texttt{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\ind}{\mathbf{1}}
+\definecolor{pipeIO}{HTML}{6B7280}
+\definecolor{pipeDet}{HTML}{0F766E}
+\definecolor{pipePP}{HTML}{6D28D9}
+\definecolor{pipeAgg}{HTML}{1D4ED8}
+\definecolor{pipeThr}{HTML}{B91C1C}
+\definecolor{stepA}{HTML}{4338CA}
+
+%% Every numerical value is an \R{} macro resolved from the generated result
+%% layers of the completed analysis run; no number is typed into the prose.
+\input{resultmacros.tex}
+\input{bmc_extra_macros.tex}
+\input{revision_prose.tex}
+
+\raggedbottom
+
+\begin{document}
+
+\title[Inference configuration and reproducibility in automated malaria microscopy]{From Detector Checkpoints to Patient-Level Calls: Inference Configuration and Reproducibility in Automated Malaria Microscopy}
+
+\author*[1]{\fnm{Cyrille Brice} \sur{Fomazou Tchinda}}\email{fomazou\_tchinda@enspd-udo.cm}
+\author[2]{\fnm{Florence} \sur{Offole}}
+\author[2]{\fnm{Dieudonn\'e} \sur{Essola}}
+\author[3]{\fnm{Fran\c{c}ois Anicet} \sur{Onana Akoa}}
+
+\affil*[1]{\orgdiv{Laboratory of Methods, National Higher Polytechnic School of Douala}, \orgname{University of Douala}, \orgaddress{\city{Douala}, \country{Cameroon}}}
+\affil[2]{\orgdiv{Laboratory of Mechanics and Materials (LaMM), National Higher Polytechnic School of Douala}, \orgname{University of Douala}, \orgaddress{\city{Douala}, \country{Cameroon}}}
+\affil[3]{\orgdiv{Faculty of Health Sciences}, \orgname{Catholic University of Central Africa}, \orgaddress{\city{Yaound\'e}, \country{Cameroon}}}
+
+\abstract{\textbf{Background:} Automated malaria microscopy is judged on
+patients, but what is released is a field-level object detector; turning its
+detections into a patient call requires a downstream inference configuration
+(confidence floor, suppression, detection limit, aggregation rule, threshold)
+that is seldom reported. We asked how far patient-level calls move with
+detector output fixed, and whether a published result can be rebuilt from
+the release.
+
+\par\noindent\textbf{Methods:} Secondary analysis of the public
+Plasmodium-v1 archive (\R{arcNPatients} test smears, \R{arcNInfected}
+positive and \R{arcNUninfected} negative, all negatives from one centre) and its three
+released checkpoints. Every condition of a rule-by-checkpoint factorial read
+one cached detection pass per checkpoint, under a written, unregistered plan.
+One pre-specified comparison (counting rule R4
+vs documented summed-confidence rule R0, RT-DETR) had an
+intersection--union co-primary endpoint: specificity superiority (exact
+McNemar) and sensitivity non-inferiority (Tango bound, \R{niMargin}-point
+margin).
+
+\par\noindent\textbf{Results:} Changing only the confidence floor and
+suppression moved R0 from \R{reconWhere} to \R{specConfBase}
+specificity. The co-primary endpoint was not established: sensitivity
+non-inferiority was not demonstrated (difference \mbox{\R{niDiff}} points; lower
+bound \mbox{\R{niLower}} by Tango's method and \mbox{\R{niBootLower}} by the
+plan's bootstrap), and the specificity gain was
+uninformative because R0 called every patient infected. On the test images, R0 matched the published binary total
+within one patient (\R{lrTestSourceRtdetrR0Two} vs \R{reconPublishedTwo} of
+\R{reconTotal}) but not the six-class total (\R{reconNSix} vs
+\R{reconPublishedSix}). Once the zoom-corrected images, which the source
+Methods and label totals indicate, were used (post hoc), the published RT-DETR figures
+were reconstructed within one patient; the one-patient difference is consistent
+with the source's own denominator discrepancy (\R{srcTabOnePf} vs
+\R{srcTabThreePf} \emph{P.\,falciparum}, \R{srcTabOnePv} vs \R{srcTabThreePv}
+\emph{P.\,vivax} between its Tables~1 and~3). In a post hoc repetition on the
+zoom-corrected images the non-inferiority criterion was met (lower bound
+\mbox{\R{lrZoomMatchedPrimarySensTango}}~pp); the pre-specified verdict, on the
+original test images, stands.
+
+\par\noindent\textbf{Conclusions:} With the weights fixed, patient-level calls
+changed with the inference configuration and the evaluated image set, an
+input choice the source release left unspecified. We derive a minimum release
+specification. Negatives come from one centre and infected fields are
+parasite-enriched, so no estimate transfers to routine practice.
+
+\vspace{0.5em}}
+
+\keywords{malaria microscopy; object detection; aggregation rules;
+patient-level aggregation; reproducibility; spectrum bias; diagnostic
+accuracy; medical artificial intelligence; model release reporting}
+
+\maketitle
+
+\section{Background}
+\label{sec:intro}
+Malaria remains among the largest infectious causes of illness and death
+worldwide \cite{who2025wmr}, and light microscopy of a stained blood film is
+still the reference method for species identification in most endemic
+settings \cite{who2016microscopy,wongsrichanalai2007}. Its limiting resource
+is the reader: reading takes time, trained readers are scarce, and skill
+varies enough that research microscopists are certified at graded competence
+levels \cite{whotdr2015}. Automated readers built on object detectors are
+therefore repeatedly proposed \cite{poostchi2018,das2022easyscan,horning2021easyscan},
+and some are now released with weights and data \cite{guemas2024rtdetr,guemas2023data}.
+
+Such a system is judged on patients: is this person infected, and by which
+species? What is trained, benchmarked and released, however, is a field-level
+detector emitting boxes with scores on individual microscope fields
+\cite{zhao2024rtdetr,jocher2022yolov5,jocher2023yolov8}. Turning boxes into a
+patient-level call requires a further, separable object: a confidence floor, a
+suppression rule and a detection limit, an aggregation rule across boxes and
+fields, a threshold at which the aggregate becomes a call, and often a
+calibration map (Fig.~\ref{fig:pipeline}). Each stage has free parameters,
+and setting them is a modelling decision in its own right.
+
+\begin{figure}[!htbp]
+
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+   node distance=3.2mm,
+   base/.style={draw,rounded corners=2.5pt,inner sep=3pt,align=center,
+                font=\scriptsize,text width=18.5mm,minimum height=16mm},
+   to/.style={-{Stealth[length=1.8mm]},draw=black!50,line width=0.5pt}]
+  \node[base,draw=pipeIO!70,fill=pipeIO!6] (a)
+    {\textbf{Image}\\[2pt]field $x_{ij}$};
+  \node[base,draw=pipeDet!80,fill=pipeDet!7,right=of a] (b)
+    {\textbf{Detector}\\[2pt]$\mathcal{D}_\theta$\\[2pt]released\\checkpoint};
+  \node[base,draw=black!55,fill=black!8,right=of b] (c)
+    {\textbf{Detector\\output}\\[2pt]$D_i$\\[2pt]boxes, scores,\\labels};
+  \node[base,draw=pipePP!80,fill=pipePP!7,right=of c] (d)
+    {\textbf{Post-\\processing}\\[2pt]$P_\phi$\\[2pt]floor,\\suppression,\\limit};
+  \node[base,draw=pipeAgg!80,fill=pipeAgg!7,right=of d] (e)
+    {\textbf{Aggregation}\\[2pt]$A_\psi$\\[2pt]per-patient\\statistic};
+  \node[base,draw=pipeThr!80,fill=pipeThr!6,right=of e] (f)
+    {\textbf{Threshold}\\[2pt]$T_\tau$\\[2pt]after\\$C_\gamma$};
+  \node[base,draw=pipeIO!70,fill=pipeIO!6,right=of f] (g)
+    {\textbf{Patient call}\\[2pt]$\hat{y}_i$\\[2pt]infected /\\uninfected};
+  \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/g} \draw[to] (\x.east) -- (\y.west);
+  \coordinate (y1) at ($(d.south)+(0,-1.2mm)$);
+  \draw[decorate,decoration={brace,amplitude=3pt,mirror},draw=pipePP!80]
+     (d.south west |- y1) -- (d.south east |- y1)
+     node[midway,below=3pt,font=\scriptsize\itshape,align=center,
+          text width=26mm] (ppl) {post-processing};
+  \draw[decorate,decoration={brace,amplitude=3pt,mirror},draw=pipeAgg!80]
+     (e.south west |- y1) -- (f.south east |- y1)
+     node[midway,below=3pt,font=\scriptsize\itshape,align=center]
+     (dll) {decision layer};
+  \coordinate (y2) at ($(ppl.south)+(0,-1.8mm)$);
+  \draw[decorate,decoration={brace,amplitude=4.5pt,mirror},draw=black!55]
+     (d.south west |- y2) -- (f.south east |- y2);
+  \coordinate (mid) at ($(a.west |- y2)!0.5!(g.east |- y2)$);
+  \node[below=5pt of mid,font=\scriptsize,align=center]
+     {\emph{downstream inference configuration} $g=(\phi,\psi,\tau,\gamma)$\\[3pt]
+      $\hat{y}_i = \bigl(T_\tau \circ A_\psi \circ P_\phi \circ
+       \mathcal{D}_\theta\bigr)(X_i)$};
+\end{tikzpicture}}
+\caption{\textbf{The inference pipeline.} A field-level detector emits boxes
+with confidence scores and class labels; three further stages convert them
+into one call per patient, and it is that call whose sensitivity and
+specificity are reported. Only $\mathcal{D}_\theta$ is released as a
+checkpoint. $P_\phi$ carries the confidence floor, the suppression rule and
+its IoU threshold, and the per-field detection limit; $A_\psi$ reduces the
+surviving detections to one patient-level statistic; $T_\tau$ applies a
+threshold, optionally after a calibration map $C_\gamma$. This study holds
+$\mathcal{D}_\theta(X_i)$ fixed and varies $g$. The braces name the two terms
+the paper keeps apart: the \emph{decision layer} is $A_\psi$ and $T_\tau$
+alone.}
+\label{fig:pipeline}
+\end{figure}
+
+
+Computational pathology already treats the analogous step, from patch-level
+evidence to a slide-level call, as a model that is specified, learned and
+evaluated separately from the encoder that feeds it
+\cite{campanella2019,ilse2018mil,lu2021clam,shao2021transmil,li2021dsmil}.
+Benchmarks that hold the encoder constant while varying the slide-level
+aggregator report material differences and no universally superior rule
+\cite{xu2025mil,innani2026aggregation,chen2024aggregation,ghaffarilaleh2022}.
+Automated malaria microscopy has recorded the same phenomenon without
+isolating it. One smartphone-based reader was reported at 74.1\% and then at
+91.8\% patient-level accuracy on the same patients once patient-level results
+were computed by a different method \cite{yu2023patientlevel}; an automated
+microscope's specificity moved from 66.7\% in its fully automated mode to
+96.2\% once an operator reviewed suspected results
+\cite{abdelhamid2024milab}; and a field comparison of another device traced
+a twenty-point sensitivity difference between sites to a slide-preparation
+precondition of the pipeline rather than to the model
+\cite{torres2018autoscope,manescu2020expert,delahunt2019patientlevel}. In none
+of these was the downstream configuration the object of study; the
+alternative rule appeared as a secondary observation, without
+pre-specification, a factorial or a stated estimand. This fits a wider
+literature: the decisive failures of machine learning in medicine lie
+outside the model, in the split, the metric, the population and the reporting
+\cite{roberts2021pitfalls,varoquaux2022,kapoor2023leakage,maierhein2024metrics};
+released weights and data do not suffice for a third party to
+reproduce a published result \cite{haibekains2020,mcdermott2021,fell2022};
+and analysis-pipeline choices move conclusions even when the data are
+held fixed \cite{botviniknezer2020,musgrave2020,li2019nas}.
+
+The gap addressed here is narrower. In the literature reviewed for this
+analysis we identified no study in automated malaria microscopy that held a
+released detector's cached output fixed and varied only the downstream
+inference configuration on identical patients, with a complete paired
+factorial and a pre-specified comparison. Nor did we identify one that attempted
+to rebuild a specific published patient-level figure from a malaria release's own
+artefacts. Public releases now make both possible
+\cite{guemas2023data,guemas2024rtdetr}.
+
+\subsection{Objectives}
+ A written analysis plan, completed before the reported
+analyses were run, set four objectives: (1) to quantify how patient-level
+binary (infected versus uninfected) and species calls move across
+pre-specified aggregation rules and post-processing conditions when detector
+output is held fixed, and to identify the mechanisms; (2) to determine
+whether the released artefacts suffice to reconstruct the published
+patient-level result; (3) to characterise how the released checkpoints differ
+after identical downstream processing and what their raw output conventions
+contribute; and (4) to evaluate one pre-specified counting rule (R4) against
+the reconstructed comparator (R0) with a co-primary endpoint on the binary call
+and a checkpoint fixed before any outcome was computed. Objective 4 was planned as the study's only
+confirmatory comparison. It could not serve that role, because the comparator
+became constant-positive under the primary condition; its outcome is reported
+as specified, as not established, and not as an advantage over a functioning
+comparator. The study addresses technical validity against the labels of one
+curated archive; it makes no statement about clinical use \cite{vickers2006}.
+
+% --------------------------------------------------------------------------- %
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Study design and analysis plan}
+\label{sec:design}
+Three objects recur. The \emph{source study} is Gu\'emas and colleagues'
+report of patient-level performance \cite{guemas2024rtdetr}; the
+\emph{source archive} is the Plasmodium-v1 deposit of images, labels and
+checkpoints \cite{guemas2023data}; the \emph{present analysis} is this
+secondary reanalysis. Three senses of repeatability are kept apart.
+\emph{Computational reproducibility} is whether a third party running our
+code on our cached outputs obtains our numbers; \emph{reconstruction} is
+whether a third party using the source archive can rebuild the source
+study's published number; \emph{independent replication} is whether a new
+dataset and implementation would support the same conclusion. This study
+addresses the first two only.
+
+The authors specified an analysis plan before running the reported analyses;
+it was not deposited in a public registry, so the separation between
+pre-specified and post hoc analyses rests on the authors' documentation
+rather than on an independent timestamp \cite{nosek2018preregistration}.
+Analyses are labelled throughout as pre-specified or post hoc; Additional
+file~1, S1 lists the deviations from the plan, their timing, and the status
+and role of every analysis. Fig.~\ref{fig:design} shows the order in which
+the analyses were specified and run. Reporting follows STARD-AI
+\cite{sounderajah2025stardai} on the STARD 2015 base \cite{bossuyt2015stard},
+with CLAIM 2024 \cite{mongan2020claim,tejani2024claim} and, where
+prediction-model items apply, TRIPOD+AI \cite{collins2024tripod} (checklists
+in Additional file~1, S14).
+
+\begin{figure}[!htbp]
+
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  sbox/.style={draw=stepA!70,fill=stepA!5,rounded corners=2.5pt,inner sep=4pt,
+               align=left,font=\scriptsize,text width=42mm,minimum height=33mm,
+               anchor=north west},
+  to/.style={-{Stealth[length=2mm]},draw=stepA!65,line width=0.6pt}]
+ \node[sbox] (s1) at (0,0)
+   {\textbf{1. Condition contrast}\\[2pt]
+    Published operating point vs matched post-processing, on one cached
+    detection pass.\\[2pt]
+    \emph{Moves $P_\phi$; $A_\psi,T_\tau$ fixed.}};
+ \node[sbox] (s2) at (47mm,0)
+   {\textbf{2. Decision-layer rules}\\[2pt]
+    R0 (comparator), R1, R4, R5 and R6, each a formula over the cached
+    output.\\[2pt]
+    \emph{Moves $A_\psi,T_\tau$; $P_\phi$ fixed.}};
+ \node[sbox] (s3) at (94mm,0)
+   {\textbf{3. Factorial}\\[2pt]
+    Every rule on every released checkpoint, paired within patient.\\[2pt]
+    \emph{The best cell is reported as observed here, not as a validated
+    optimum.}};
+ \node[sbox,minimum height=46mm] (s4) at (0,-49mm)
+   {\textbf{4. Secondary analyses}\\[2pt]
+    Calibration of the infection score; synthetic field dilution;
+    detection limit; thin classes; selective prediction. Post hoc: ROC
+    analysis.};
+ \node[sbox,minimum height=46mm] (s5) at (47mm,-49mm)
+   {\textbf{5. Reproducibility}\\[2pt]
+    Rebuild the published patient-level result from the released
+    artefacts, six-class ontology, pre-set tolerance. Post hoc: sweep;
+    zoom-corrected image set.};
+ \node[sbox,minimum height=46mm] (s6) at (94mm,-49mm)
+   {\textbf{6. Statistical analysis}\\[2pt]
+    Pre-specified co-primary: R4 vs R0, RT-DETR, matched (exact McNemar;
+    Tango bound and checkpoint criterion post hoc, fixed before
+    outcomes).\\[2pt]
+    Wilson intervals on every cell; exact paired tests; symmetric
+    permutation nulls.\\[2pt]
+    \emph{GEE interaction: pre-specified, withdrawn, reinstated post hoc
+    as exploratory.}};
+ \draw[to] (s1.east) -- (s2.west);
+ \draw[to] (s2.east) -- (s3.west);
+ \draw[to,rounded corners=3pt]
+     (s3.south) -- ($(s3.south)+(0,-7mm)$)
+                -- ($(s4.north)+(0,7mm)$) -- (s4.north);
+ \draw[to] ($(s4.north east)+(0,-16.5mm)$) -- ($(s5.north west)+(0,-16.5mm)$);
+ \draw[to] ($(s5.north east)+(0,-16.5mm)$) -- ($(s6.north west)+(0,-16.5mm)$);
+\end{tikzpicture}}
+\caption{\textbf{Study design.} The order in which the analyses were specified
+and run. Steps 1 and 2 move different stages of the same pipeline
+(Fig.~\ref{fig:pipeline}) and are reported separately throughout; step 3
+crosses them. Every step not marked post hoc was fixed in a written analysis
+plan before the reported analyses were run; that plan was not publicly
+registered, and deviations from it, with their timing, are listed in
+Additional file~1, S1.}
+\label{fig:design}
+\end{figure}
+
+
+\subsection{Dataset and reference standard}
+\label{sec:dataset}
+The archive supplies \R{arcManifestRows} annotated fields over three
+partitions (\R{arcSmearsTrain} training, \R{arcSmearsValidation} validation
+and \R{arcSmearsTest} test smears; \R{arcImagesTest} test fields). The smears
+are thin blood films \cite{guemas2024rtdetr}. Thin films are the preparation
+for species identification, whereas routine detection relies on thick films
+\cite{who2016microscopy}, so the binary call studied here is a thin-film call,
+not a routine detection result. One smear
+is one patient. Participants are the smears the archive assigns to its test
+partition. We applied no eligibility criterion of our own, because the
+release carries no clinical variable (its columns are partition, centre,
+species, smear identifier and image path); there are therefore no demographic
+characteristics to tabulate and no record of whether the source series was
+consecutive. Centre and reference species come from the manifest through a
+fixed mapping that refuses an unmapped value, a smear with two centres or two
+species, and a listed image the archive does not hold. Every rule returns a
+call on every patient, so indeterminate results do not arise. The test
+partition is a two-gate series: uninfected smears, all from one centre, and
+infected smears, selected by species, were assembled separately
+(Table~\ref{tab:cohort}; flow in Fig.~\ref{fig:flow}). Its \R{arcPrevalence}
+infected proportion reflects that assembly, not a prevalence, and every
+estimate is exposed to spectrum bias~\cite{ransohoff1978spectrum}.
+
+The archive ships the test fields twice: \texttt{images/test} as acquired, in
+two aspect ratios, 16:9 and 4:3 (\R{arcImageSizes} of the sampled fields), and
+\texttt{images/test-zoom}, the same \R{tfFieldsZoom} fields cropped to 16:9
+with a zoom correction and a partly re-annotated label tree (\R{annAfterTf}
+against \R{annBase} boxes; S13). The source study states that ``the test data
+set images were resized at 16:9, and a zoom correction was applied to fit the
+images of the train/validation data set'' \cite{guemas2024rtdetr}; the
+release does not say which folder produced the published patient-level
+results. Every pre-specified analysis used \texttt{images/test}.
+
+The patient-level reference standard is the species recorded against each
+smear in the manifest. The source publication states that the species
+diagnosis was made by a senior parasitologist and, for recent smears,
+confirmed by species-specific PCR performed locally or at the French
+National Reference Centre for malaria \cite{guemas2024rtdetr}; the release
+itself does not record which smears were PCR-confirmed, the number of
+readers, any adjudication, or any inter-reader agreement. Every accuracy
+reported here is therefore measured against the archive's labels, and
+``infected'' and ``uninfected'' denote reference-positive and
+reference-negative against those labels. The test partition carries
+\R{arcLabelBoxes} annotated boxes over \R{arcLabelFields} of the
+\R{arcImagesTest} test fields, \R{arcRbcShare} of them erythrocytes.
+\R{arcThinSpeciesSentenceText}
+
+\subsection{Detector checkpoints and the cached output}
+\label{sec:checkpoints}
+Three checkpoints are released with the archive (\R{arcCheckpoints}): a
+real-time detection transformer \cite{zhao2024rtdetr} and two single-stage
+convolutional detectors \cite{jocher2022yolov5,jocher2023yolov8}. All three
+were opened, hashed and run on \R{arcSmokeFields} real fields on an
+\R{arcGpu} before the production pass (checkpoint hashes and output
+characteristics in S13). No checkpoint was retrained, fine-tuned or modified.
+RT-DETR and YOLOv8x were loaded through Ultralytics (\R{arcLoaderRtdetr} and
+\R{arcLoaderYolov8X} loaders), YOLOv5x through the \R{arcLoaderYolov5X}
+loader, under \R{envDetect}, in half precision (FP16) with a batch of
+two fields, the engine's settings for this GPU (run log, S15); class indices
+matched the analysis vocabulary index for index. The probe found one checkpoint
+(\R{arcSaturatingArms}) truncating its output at the analysis engine's initial
+detection limit (\R{capArmLow}; a setting of the engine, not a package default),
+so the limit was raised for the production pass.
+
+Detection then ran once per checkpoint over every test field at a confidence
+floor of 0.001 with suppression disabled and the detection limit raised to
+\R{capMaxDet}, twice the maximum observed on the probe (S7). Every
+condition and threshold was thus computed from the same measured pass; at that
+pass, \R{capBinding}. All rules, conditions and thresholds for one checkpoint
+and image set therefore read byte-identical cached boxes: post-processing
+filters or suppresses the cache, aggregation operates on the result, and
+neither regenerates boxes; no image is missing (completeness checks and the
+removal of boxes with non-positive area in S13 and S16).
+
+The floor, the suppression rule and the detection limit are choices of this
+analysis; none was tuned against an endpoint or differs between
+checkpoints. The factorial was
+repeated at that initial limit as a pre-specified arm, re-running
+inference for the saturating checkpoint only, and is reported as a
+sensitivity analysis. Everything downstream of the cache is deterministic apart from the seeded
+stochastic procedures.
+
+\subsection{The inference pipeline, formally}
+\label{sec:formal}
+For patient $i$ with field images $X_i = \{x_{i1},\dots,x_{in_i}\}$, write
+the released detector with weights $\theta$ as $\mathcal{D}_\theta$, so that
+$D_i = \mathcal{D}_\theta(X_i)$ is the raw detection set. Three further maps
+stand between $D_i$ and a patient call: post-processing $P_\phi$ (confidence
+floor, suppression rule and its IoU, per-field detection limit);
+aggregation $A_\psi$, which reduces the surviving detections to one
+patient-level statistic; and the decision map $T_\tau$, which applies a
+threshold, optionally after a calibration map $C_\gamma$. The patient-level
+call is their composition,
+\begin{equation}
+\hat{y}_i \;=\; \bigl(T_\tau \circ A_\psi \circ P_\phi \circ
+\mathcal{D}_\theta\bigr)(X_i).
+\label{eq:pipeline}
+\end{equation}
+We call $g = (\phi,\psi,\tau,\gamma)$ the \emph{downstream inference
+configuration} and reserve \emph{decision layer} for $A_\psi$ and $T_\tau$
+alone. The distinction is kept throughout: the contrast of
+Fig.~\ref{fig:contrast} varies $P_\phi$ at fixed $A_\psi$ and $T_\tau$,
+whereas the factorial varies $A_\psi$ and $T_\tau$ at fixed $P_\phi$, and no
+result attributes a $P_\phi$ effect to the decision layer. That a release
+publishing $\theta$ fixes $D_i$ but leaves $g$ free is an identifiability
+observation, not a finding; the empirical question is by how much the calls
+move, through which stage, and with what consequence for rebuilding a
+published number. Because $g$ is varied over a declared grid, the results
+bound the variation attributable to that grid, not to all admissible
+configurations.
+
+\subsection{Decision-layer rules}
+\label{sec:rules}
+Five rules are reported in the main text, chosen to span decision principles
+(Table~\ref{tab:rules}); the others are computed for the factorial, and every
+rule is stated in S2 as a formula over $D_i^{(c)}$ with its threshold, the
+threshold's provenance and its pre-specification status. Each rule first
+computes its evidence per parasite class (R0 sums confidences, R4 counts
+detections at or above $\tau$, R5 counts the fields voting for the class, R6
+divides a class's box count by the number of RBC boxes) and then reduces
+that vector to one patient-level statistic, which is compared with the
+threshold. R0's statistic is the total evidence pooled over classes and
+R5's is the share of fields voting, pooled over classes; every other rule
+(R1, R2, R3, R4, R6, R6b, R7, R8) takes the largest per-class value. For
+every rule the species call is the class with the largest per-class
+evidence, ties broken by a declared class order. The submitted rule table
+described several of the max-over-classes rules as pooling all parasite
+classes; every reported number comes from the form stated here (S18). The comparator R0 implements the source
+study's documented rule: it sums parasite-class confidences per class over a
+patient's fields, calls the patient infected when the total over classes is
+positive, and assigns the species with the largest per-class sum \cite{guemas2024rtdetr}. The plan fixed no
+explicit floor for R0: it calls on any positive total, \R{r0ThresholdSource}. No rule parameter was fitted to
+these data.
+
+The threshold $\tau$ of R1, R4 and R5 is an aggregate-rule threshold chosen by
+the authors in the plan (value in S2), not the source study's operating
+point: the only confidence value the source states, 0.25, is a detector
+confidence floor reported for its label-level confusion matrix
+\cite{guemas2024rtdetr}, and it enters here only as the floor of the
+\texttt{source} condition. R6's denominator is the number of detector-defined
+RBC boxes surviving the condition, not an erythrocyte count, so R6 is a box
+ratio and not a parasitaemia; with no surviving RBC box it falls back to a
+per-field denominator, and RBC boxes cut by a decoder budget or detection
+limit are missing from it (S2, S7). The quantity reported in the submission as
+an oracle bound, B1, is correct by construction for every reference-negative
+patient and for every infected patient whose cache holds one box of the true
+class; it is not an attainable bound, is reported in S3 only as a descriptive
+true-class emission rate, and is not compared with the rules (S18).
+
+\begin{table}[!htbp]
+
+\caption{\textbf{The five rules of the main analysis.} Thresholds are on
+different scales and depend on different quantities: this is a comparison of
+fixed operational rules at pre-specified parameters, not of rule families at
+their best, and no range over these rules is a measure of importance.
+``Fields'': normalised by fields examined; ``duplicates'': counts repeated
+detections of one object; ``RBC'': depends on detector-defined RBC boxes.
+Evidence is computed per parasite class. The patient-level statistic pools
+over classes for R0 (total evidence) and R5 (share of fields voting) and is
+the largest per-class value for R1, R4 and R6; for every rule the species
+call is the class with the largest per-class evidence.}
+\label{tab:rules}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llp{0.42\linewidth}ccc}
+\toprule
+id & principle & input quantity, and what its threshold means & fields
+& duplicates & RBC \\
+\midrule
+R0 & summed confidence & per-class sum of confidence, totalled over
+  classes; infected on any positive total. The implementation of the documented rule, and the
+  comparator of every paired test & no & yes & no \\
+R1 & extremal & max confidence; the score of one detection & no & no & no \\
+R4 & counting & largest per-class number of detections at or above $\tau$;
+  infected when it reaches two. The pre-specified candidate & no & yes & no \\
+R5 & field voting & share of fields voting, pooled over classes; the only rule
+  normalised by fields examined & yes & no & no \\
+R6 & box ratio & largest per-class count of parasite boxes per
+  detector-defined RBC box; a
+  ratio of two detection outputs, not a parasitaemia & no & yes & yes \\
+\botrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Post-processing conditions}
+\label{sec:postproc}
+Three conditions are defined on the cached detections: \texttt{raw}, as
+cached (already floored at 0.001); \texttt{matched}, per-class non-maximum
+suppression at IoU 0.45 applied identically to every checkpoint; and
+\texttt{source}, the published operating point, a 0.25 floor with
+class-agnostic suppression at IoU 0.45 across all nine detector classes. The
+source study reports these parameters for its label-level confusion matrix
+\cite{guemas2024rtdetr}; that they also governed its patient-level
+aggregation is our interpretation, and the condition is our emulation on the
+cache, not the detector's native behaviour. For condition $c$,
+$D_i^{(c)} = P_{\phi_c}(D_i)$ denotes the detections of patient $i$ surviving
+its floor and suppression. Each rule's binary call and species call are both
+computed from $D_i^{(c)}$ alone, so no arm assigns species from detections its
+own filter removed, and under the unfloored conditions $D_i^{(c)}$ includes
+the tail down to the cache floor. Matched is the primary condition and the
+only one in which a comparison between checkpoints is interpretable, because
+one checkpoint emits a fixed number of boxes per field. It equalises the
+suppression rule and IoU but not score distributions, calibration or class
+semantics, and applies no decision-stage confidence threshold. Rules that
+accumulate unbounded evidence (R0, R6) therefore read the entire low-confidence tail,
+whereas score-thresholding rules (R1, R4, R5) do not; a constant-positive
+call from an unbounded-sum rule under this condition is a property of the
+rule--condition pair, not a discovery about the detector.
+
+\subsection{Estimands}
+\label{sec:estimands}
+Three tasks are kept apart. The \emph{binary call} is infected or uninfected
+against the archive label; the \emph{species call} is the species assigned to
+an infected patient; \emph{six-class accuracy} requires both to be right
+(six parasite classes plus uninfected). Sensitivity and specificity belong to
+the binary call; the accuracy quoted in the factorial is six-class accuracy;
+species recall is reported over the infected as a fixed denominator.
+Two features of the archive are parts of the estimands rather than
+limitations disclosed afterwards (Table~\ref{tab:estimands}).
+\emph{Specificity is a cohort quantity:} \R{arcIdentifiabilitySentence}
+\emph{Sensitivity is conditioned on enriched fields:} \R{arcEnrichmentSentence}
+Accuracy over all \R{arcNPatients} patients, \R{arcPrevalence} of them
+infected by the archive's assembly, with a non-representative species mix, is a
+design-dependent summary, retained because it is the one quantity defined in
+every factorial cell, and is never used as a headline.
+
+\begin{table}[!htbp]
+
+\caption{\textbf{Estimands.} The two archive constraints, negatives from one
+centre and parasite-enriched infected fields, are parts of the estimands and
+not limitations disclosed afterwards.}
+\label{tab:estimands}
+\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{L{0.143\linewidth}L{0.168\linewidth}L{0.123\linewidth}L{0.148\linewidth}L{0.143\linewidth}L{0.193\linewidth}}
+\toprule
+endpoint & population & varied & summary & uncertainty & scope \\
+\midrule
+binary sensitivity & \R{arcNInfected} infected patients; fields
+  parasite-enriched (\R{arcEnrichment}) & rule; checkpoint & proportion
+  called infected & Wilson per cell; Tango for paired differences & this
+  cohort, enriched-field sampling; not a routine-reading sensitivity \\
+binary specificity & \R{arcNUninfected} uninfected patients, all one
+  centre & rule; checkpoint & proportion called uninfected & Wilson;
+  score-type for paired differences & \R{arcSpecificityScope} \\
+six-class accuracy & all \R{arcNPatients} patients & rule $\times$
+  checkpoint & correct six-class call & Wilson & design-dependent
+  (\R{arcPrevalence} infected by assembly) \\
+pre-specified co-primary & the two binary rows & R4 vs R0, RT-DETR,
+  matched & paired $\Delta$spec (superiority), $\Delta$sens
+  (non-inferiority, \R{niMargin}-point margin) & exact McNemar; Tango
+  one-sided 95\% & this cohort; comparator behaviour stated wherever quoted \\
+rule $\times$ checkpoint interaction & all patients $\times$ 30 cells &
+  six-class & Wald $\chi^2$ & cluster-robust sandwich &
+  pre-specified, withdrawn, reinstated post hoc as exploratory (S4) \\
+calibration & all patients & map, cross-fitted & Brier, ECE vs null, slope &
+  simulated nulls & infection score only (S6) \\
+\botrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Pre-specified primary comparison}
+\label{sec:confmethods}
+The pre-specified comparison tested one candidate (R4) against the comparator
+(R0) on RT-DETR under matched post-processing, as an intersection--union
+co-primary endpoint \cite{berger1982iut}: specificity by one-sided exact McNemar test
+\cite{mcnemar1947} for superiority, and sensitivity for non-inferiority at a
+\R{niMargin} percentage-point margin by Tango's one-sided 95\% score bound
+\cite{tango1998}, both at $\alpha = 0.05$. An intersection--union test needs
+no multiplicity correction and inherits the level of its worst component.
+Two elements were settled after the plan was written but before any outcome
+was computed, and are labelled post hoc accordingly (Additional file~1, S1,
+rows 1 and 2). First, the checkpoint was fixed on an architectural criterion
+(the architecture the source study reports) rather than selected by baseline
+headroom. Headroom selection is not guaranteed to preserve the level, because headroom
+contains the count the test statistic is built from; in the engine's size
+simulation at these arms, however, every criterion, headroom included, held its level
+(S5). RT-DETR is also the checkpoint on which the comparator leaves maximal
+headroom (\R{headroomList}), which was not the criterion. Second, Tango's score bound replaced the plan's percentile
+bootstrap \cite{efron1993bootstrap}, because the bootstrap did not hold its
+level at this endpoint's parameters in simulation (0.063 to 0.076 against a
+nominal 0.05), and the score family is the standard remedy
+\cite{nam1997,liu2002,lubean1995}; the plan's bootstrap bound is reported
+beside Tango's. The specificity difference is likewise governed by a
+score-type interval, with the plan's bootstrap interval retained and labelled.
+The design
+gate refuses a candidate whose binary calls equal the comparator's or a
+comparator with no headroom; it does not test for a comparator whose output
+is constant, and on this archive the comparator was constant under the primary
+condition. Against a constant-positive comparator both components reduce to
+one-sample statements about the candidate: specificity superiority to R4's
+specificity exceeding zero, and sensitivity non-inferiority to R4's own
+sensitivity lying within the margin of 100\%. Observed power is not reported,
+and the design statements of the submission, which rested on this degenerate
+discordance, were removed (S18).
+
+\subsection{Statistical analysis}
+\label{sec:stats}
+Wilson intervals accompany every factorial cell, every rate is recomputed
+from its own confusion counts (S3), and exact (Clopper--Pearson) intervals~\cite{clopper1934binomial}
+are given in S3 and S16. In the per-species table (S3) every species carries
+its exact interval, including the two carried by three patients, whose
+intervals span most of the unit interval and support no per-species claim;
+the one centre stratum with a single patient is reported as a count only. Every interval reflects resampling of patients only, conditional
+on this archive and its selected fields, the three checkpoints, the cached
+detections and the configuration; none reflects new images, centres, label
+noise or retraining, and none is external validation. Each statistic names its
+rule family: the main factorial, the rules of Table~\ref{tab:rules}; the
+attribution model, the \R{geeNRules} fixed rules (the oracle excluded); the
+sweep, the \R{sweepNRules} rules of the sweep family; the selection null, the
+\R{selNullNCells} cells it maximises over.
+
+Because a fixed threshold says nothing about how well a rule's statistic
+ranks patients, each fixed rule's continuous statistic was recomputed post hoc
+from the caches and summarised by the area under the receiver-operating
+characteristic curve (AUROC) with DeLong comparisons~\cite{delong1988roc},
+over all patients and within Montpellier, the only centre with both infected
+and uninfected patients; no threshold was selected from these curves (S17).
+A threshold could not be validly selected. The archive's validation
+partition (\R{arcSmearsValidation} smears, all from Montpellier) was used
+during training of the released checkpoints (the source study's
+training/validation split, with early stopping)~\cite{guemas2024rtdetr}, so
+no untouched partition exists. Nested resampling within the
+\R{arcNPatients} test patients was not performed: it would estimate the
+performance of a threshold-tuning procedure inside this one assembled
+archive, not validate an operating point. No threshold selected on untouched
+data or by nested resampling is therefore reported.
+Only the co-primary endpoint is confirmatory. Post hoc $p$-values are
+unadjusted and descriptive, and S1 lists every analysis with its status and
+family. The sweep configurations that match the published total and the best
+factorial cell were selected by their own scores and are not validated
+optima. The best cell's selection stability was examined post hoc by a
+patient-level bootstrap that repeats the whole selection in each resample
+(S5); the sweep's could not be examined, because per-patient calls are not
+stored for all its configurations (S12).
+
+The plan specified a rule $\times$ checkpoint interaction test (Wald
+$\chi^2$ in a patient-clustered marginal logistic model fitted by generalised
+estimating equations \cite{liang1986gee}); the submitted version withdrew it after
+an implementation-agreement check failed; that check was then found to have
+compared different estimators. The test is therefore reported as
+pre-specified, withdrawn, reinstated post hoc as exploratory, with a
+bias-reduced sandwich \cite{mancl2001gee} beside the robust one. No principal
+finding depends on it; the model, the diagnosis and the spans with their
+symmetric permutation nulls are in Additional file~1, S4. The engine's stochastic
+procedures used seed 0 (S15); the post hoc selection bootstrap used
+seed \R{sbSeed} (S5). Calibration of the infection score is cross-fitted over
+\R{calFolds} patient-level folds
+\cite{guo2017calibration,zadrozny2002,vancalster2019}, with the Brier score
+\cite{brier1950} and the expected calibration error each against its own
+reference (S6); selection inside the factorial is quantified against a null
+(S5). The computational environment and provenance hashes are in S15.
+
+\subsection{Reproducibility analysis}
+\label{sec:reprometh}
+The reconstruction gate implements the documented rule on the released
+checkpoints under the \texttt{source} condition on \texttt{images/test}, and
+refuses when its patient-level total falls outside \R{reconToleranceN}
+patients (about \R{reconTolerancePct} of the cohort; a pragmatic allowance
+fixed in the plan, not an equivalence margin) of the published figure.
+Binary, five-class and six-class totals are reported separately, because two
+pipelines can reach one total through different errors. The like-for-like
+target is the source's six-class total (\R{reconPublishedSix} of
+\R{reconTotal}; six parasite classes plus uninfected); its five-class total
+(\R{reconPublishedFive}) merges \emph{P.\,ovale} with \emph{P.\,vivax}, and its
+binary total is \R{reconPublishedTwo}. The engine's gate had pooled
+\emph{B.\,divergens} with \emph{T.\,brucei} for its five-class target, which is
+not the source's ontology (S18). A post hoc sweep over the \R{sweepNRules} rules of the sweep family, the
+three conditions and the declared threshold grid asked whether any
+configuration reached the published total; raw and matched rows often yield
+identical calls, so it is reported by distinct call sets (S12). It is a
+descriptive enumeration of a bounded space; it names no winning
+configuration.
+
+Post hoc, after the gate had refused, all three checkpoints were run on
+\texttt{images/test-zoom} with the settings of the main pass, and the
+documented rule was scored under the \texttt{source} condition in the three
+ontologies and per species against the source's patient-level table (its
+Table~3) \cite{guemas2024rtdetr}. The source's label-level total equals the
+annotation count of the zoom-corrected tree (\R{annAfterTf}). The source's
+per-patient predictions were not released or otherwise available to us, so
+the comparison is aggregate, by class; the questions it leaves open for the
+source authors are listed in S16.
+[AUTHORS: either state the date the source authors were contacted and the
+reply, or state that no request was sent]
+
+Reproducibility of this analysis from its released artefacts is checked
+separately and without the detector, the source images or a GPU (Additional
+file~1, S15): re-running the released code on the cached detector outputs reproduced
+every reported output without difference.
+
+\subsection{Sensitivity analyses}
+\label{sec:sensmeth}
+The pre-specified sensitivity analyses (synthetic field dilution, a
+field-count curve, leave-one-centre-out and internal/external contrasts,
+thin-class exclusion, a fitted rule family, calibration, the detection-limit
+arm, leave-one-checkpoint-out, the alternative checkpoint-selection rule and
+the selection null) and the post hoc additions are listed with their status
+in Additional file~1, S1.1; the field-sampling analyses are specified in S8
+and the detection-limit arm in S7.
+
+\section{Results}
+\label{sec:results}
+The results are organised around one controlled comparison
+(Fig.~\ref{fig:contrast}): the same cached detector output, passed through two
+post-processing conditions, changed the patient-level binary call from
+discriminating to constant-positive. The cohort, the reproducibility finding
+(objective 2) and the detector-output heterogeneity (objective 3) are
+reported first because they bound how that comparison may be read; the
+comparison itself (objective 1), the factorial, the pre-specified endpoint
+(objective 4) and the robustness analyses follow.
+
+\begin{figure}[!htbp]
+
+\centering
+\resizebox{0.86\linewidth}{!}{%
+\begin{tikzpicture}[
+    node distance=7mm,
+    src/.style={draw=black!55,rounded corners=2pt,inner sep=6pt,
+                align=center,font=\small},
+    cond/.style={draw=black,line width=0.8pt,rounded corners=2pt,
+                 inner sep=6pt,align=center,font=\small,text width=4.6cm},
+    res/.style={draw=black,line width=1pt,fill=black!5,rounded corners=2pt,
+                inner sep=6pt,align=center,font=\small\bfseries,
+                text width=4.6cm},
+    to/.style={-{Stealth[length=2mm]},draw=black!55}]
+  \node[src] (cache) {RT-DETR checkpoint, used as released\\
+    one cached detection pass over \R{arcImagesTest} fields\\
+    of \R{arcNPatients} patients (floor 0.001, no suppression)\\
+    \textit{held fixed}};
+  \node[cond,below left=10mm and -14mm of cache] (a)
+    {\textbf{published operating point}\\confidence floor 0.25\\
+     class-agnostic suppression, IoU 0.45};
+  \node[cond,below right=10mm and -14mm of cache] (b)
+    {\textbf{matched post-processing}\\no confidence floor\\
+     per-class suppression, IoU 0.45};
+  \node[res,below=7mm of a] (ra) {rule R0 (summed confidence)\\
+    \R{reconWhere}};
+  \node[res,below=7mm of b] (rb) {rule R0 (summed confidence)\\
+    sensitivity \R{sensConfBase}; specificity \R{specConfBase}\\
+    \textit{every patient called infected}};
+  \draw[to] (cache) -- (a); \draw[to] (cache) -- (b);
+  \draw[to] (a) -- (ra); \draw[to] (b) -- (rb);
+\end{tikzpicture}}
+\caption{\textbf{The central controlled comparison.} One cached detector
+output, two post-processing conditions, one aggregation rule with an
+unchanged threshold. The detector is identical in both branches; the
+patient-level binary call is not. Specificity scope as in
+Table~\ref{tab:estimands}. Every value is read from the completed analysis.}
+\label{fig:contrast}
+\end{figure}
+
+
+\subsection{Cohort and archive verification}
+\label{sec:flow}
+The test partition holds \R{arcNPatients} patients (\R{arcNInfected}
+infected, \R{arcNUninfected} uninfected; Table~\ref{tab:cohort}) over
+\R{arcImagesTest} fields, none excluded (Fig.~\ref{fig:flow}); the three
+released partitions were checked pairwise at smear level and share no smear.
+All \R{arcNUninfected} uninfected patients come from
+\R{arcUninfectedCentres}, \R{arcEnrichment} of an infected patient's fields
+carry an annotated parasite, and species and centre are confounded
+(Table~\ref{tab:cohort}), which bounds every between-centre contrast on
+species calls. Binary specificity cannot be stratified by centre;
+per-centre and per-species results with exact intervals are in Additional
+file~1, S3 (Tables~S6 and~S7).
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{0.92\linewidth}{!}{%
+\begin{tikzpicture}[
+  fb/.style={draw=black!60,rounded corners=2pt,inner sep=4pt,align=center,
+             font=\scriptsize,text width=40mm},
+  to/.style={-{Stealth[length=1.8mm]},draw=black!55}]
+ \node[fb] (m) {Archive manifest\\\R{arcManifestRows} annotated fields, three
+   partitions};
+ \node[fb,below left=6mm and -6mm of m] (tr) {Training and validation
+   partitions\\\R{arcSmearsTrain} and \R{arcSmearsValidation} smears
+   (\R{arcImagesTrain} and \R{arcImagesValidation} fields)\\not used};
+ \node[fb,below right=6mm and -6mm of m] (te) {Test partition\\
+   \R{arcSmearsTest} smears, \R{arcImagesTest} fields\\no exclusions};
+ \node[fb,below=6mm of te] (ix) {Index tests: three released checkpoints on
+   every field; cached once per image set};
+ \node[fb,below left=6mm and -18mm of ix] (pos) {Reference positive\\
+   \R{arcNInfected} smears, \R{arcNCentres} centres, six parasite classes\\
+   R4, RT-DETR, matched: \R{lrTestMatchedRtdetrR4Sens} called infected};
+ \node[fb,below right=6mm and -18mm of ix] (neg) {Reference negative\\
+   \R{arcNUninfected} smears, \R{arcUninfectedCentres} only\\
+   R4, RT-DETR, matched: \R{lrTestMatchedRtdetrR4Spec} called uninfected};
+ \draw[to] (m) -- (tr); \draw[to] (m) -- (te); \draw[to] (te) -- (ix);
+ \draw[to] (ix) -- (pos); \draw[to] (ix) -- (neg);
+\end{tikzpicture}}
+\caption{\textbf{Archival flow of smears and fields} (STARD-AI style). This
+is the flow of a curated archive, not of participant enrolment: the archive
+records no eligibility, sampling or clinical variable. One smear is one
+patient. The binary calls shown are those of the pre-specified candidate on
+the test images; every rule is applied to every patient, so no result is
+indeterminate. Counts by centre and species are in Table~\ref{tab:cohort}.}
+\label{fig:flow}
+\end{figure}
+
+\begin{table}[!htbp]
+
+\caption{\textbf{Test cohort by centre and reference standard.} Counts of
+patients, where one smear is one patient. All uninfected patients come from
+one centre. \R{cohortDupCheckText}.}
+\label{tab:cohort}
+\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\Rrows{arcCohortTable}
+\botrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Reproduction of the published result}
+\label{sec:recon}
+The source study reports, for RT-DETR, \R{reconPublishedSix} of
+\R{reconTotal} patients correct in six classes, \R{reconPublishedFive} with
+\emph{P.\,ovale} and \emph{P.\,vivax} merged, and \R{reconPublishedTwo} on
+the binary call \cite{guemas2024rtdetr}. Table~\ref{tab:recon} compares the
+documented rule, under the published operating point, on both image sets
+with that report.
+
+\emph{Test images (pre-specified).} The binary call reproduced the publication
+to within one patient (\R{lrTestSourceRtdetrR0Two} against
+\R{reconPublishedTwo}; uninfected smears \R{reconNegExact} in both), but the
+five-class (\R{reconNFive}) and six-class (\R{reconNSix}) totals did not, and
+the gate refused (``\R{reconVerdict}''). Because the numbers called positive differ by at
+most one patient, all but at most one of the \R{reconGapSix} missing patients
+are species-call differences, almost all in \emph{P.\,malariae}
+(\R{lrTestSourceRtdetrRzeroClassPm} against \R{lrPubClassPm}); which stage
+caused each is not identifiable from aggregate published counts. The post hoc
+sweep reached the published six-class total only at other operating points
+(specificities of \R{sweepExactSpecRange} against the published
+\R{publishedSpec}; S12), and a total matched at a different operating point
+is a different result.
+
+\emph{Zoom-corrected images (post hoc).} The same rule gave
+\R{lrZoomSourceRtdetrR0Six} six-class, \R{lrZoomSourceRtdetrR0Five}
+five-class and \R{lrZoomSourceRtdetrR0Two} binary, and every class matched the
+source's Table~3 except \emph{P.\,falciparum}
+(\R{lrZoomSourceRtdetrRzeroClassPf} against \R{lrPubClassPf}; the
+\emph{P.\,vivax} denominators also differ, \R{srcTabOnePv} against
+\R{srcTabThreePv}). That difference coincides with the source's own Table~1/Table~3 denominator
+difference: if one smear that the archive labels \emph{P.\,falciparum}, and
+that this analysis calls correctly, was counted as \emph{P.\,vivax} in the
+source's Table~3, the rows become \R{lrPubClassPf} and \R{lrPubClassPv} and
+the six-class total \R{lrPubRtdetrSix}. This is consistent with the data, not
+proven: without the source's patient list the smear cannot be identified. The
+other checkpoints matched the published binary totals and came within one
+patient of the published six-class totals; in five classes YOLOv5x came
+within one patient (\R{lrZoomSourceYvfiveR0Five} against
+\R{lrPubYvfiveFive}) but YOLOv8x did not (\R{lrZoomSourceYveightR0Five}
+against \R{lrPubYveightFive}), a residual this analysis does not explain
+(S16). The uninfected smears, all from
+\R{arcUninfectedCentres}, are unaffected: their images are already 16:9, and
+every within-\R{arcUninfectedCentres} AUROC is identical on the two image sets
+(S17); the correction acts on the 4:3 centres, which contributed infected
+smears only.
+
+Once the zoom-corrected images, which the source Methods and label totals
+indicate, were used (post hoc), the published RT-DETR figures were reconstructed within
+one patient; the one-patient difference is consistent with the source's own
+denominator discrepancy (\R{srcTabOnePf} vs \R{srcTabThreePf}
+\emph{P.\,falciparum}, \R{srcTabOnePv} vs \R{srcTabThreePv} \emph{P.\,vivax}
+between its Tables~1 and~3). The release did not name the evaluated image
+set: the archive ships both folders, and the source's Methods state the
+transform in one sentence. The earlier failure reflects an input choice the
+source release left unspecified, not evidence that the published figures are
+wrong (S16).
+
+\begin{table}[!htbp]
+\caption{\textbf{Reconstruction against the published patient-level table.}
+Documented rule R0 under the published operating point (\texttt{source}
+condition), correct calls $k/n$ per reference class, then totals over
+\R{reconTotal} patients. Published: the source study's Table~3 (RT-DETR) and
+its reported totals for the other checkpoints \cite{guemas2024rtdetr}; its
+denominators for \emph{P.\,falciparum} and \emph{P.\,vivax} differ by one
+patient from the archive manifest (text). Six-class: six parasite classes
+plus uninfected; five-class: \emph{P.\,ovale} and \emph{P.\,vivax} merged;
+binary: infected versus uninfected. Classes carried by three patients are
+counts only and support no rate. Test: pre-specified image set;
+test-zoom: post hoc.}
+\label{tab:recon}
+\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llccc}
+\toprule
+checkpoint & reference class or total & test & test-zoom & published \\
+\midrule
+RT-DETR & \emph{P.\,falciparum} & \R{lrTestSourceRtdetrRzeroClassPf} &
+  \R{lrZoomSourceRtdetrRzeroClassPf} & \R{lrPubClassPf} \\
+ & \emph{P.\,malariae} & \R{lrTestSourceRtdetrRzeroClassPm} &
+  \R{lrZoomSourceRtdetrRzeroClassPm} & \R{lrPubClassPm} \\
+ & \emph{P.\,ovale} & \R{lrTestSourceRtdetrRzeroClassPo} &
+  \R{lrZoomSourceRtdetrRzeroClassPo} & \R{lrPubClassPo} \\
+ & \emph{P.\,vivax} & \R{lrTestSourceRtdetrRzeroClassPv} &
+  \R{lrZoomSourceRtdetrRzeroClassPv} & \R{lrPubClassPv} \\
+ & \emph{B.\,divergens} & \R{lrTestSourceRtdetrRzeroClassBd} &
+  \R{lrZoomSourceRtdetrRzeroClassBd} & \R{lrPubClassBd} \\
+ & \emph{T.\,brucei} & \R{lrTestSourceRtdetrRzeroClassTb} &
+  \R{lrZoomSourceRtdetrRzeroClassTb} & \R{lrPubClassTb} \\
+ & uninfected & \R{lrTestSourceRtdetrRzeroClassNeg} &
+  \R{lrZoomSourceRtdetrRzeroClassNeg} & \R{lrPubClassNeg} \\
+\cmidrule(lr){2-5}
+ & six-class total & \R{lrTestSourceRtdetrR0Six} &
+  \R{lrZoomSourceRtdetrR0Six} & \R{lrPubRtdetrSix} \\
+ & five-class total & \R{lrTestSourceRtdetrR0Five} &
+  \R{lrZoomSourceRtdetrR0Five} & \R{lrPubRtdetrFive} \\
+ & binary total & \R{lrTestSourceRtdetrR0Two} &
+  \R{lrZoomSourceRtdetrR0Two} & \R{lrPubRtdetrTwo} \\
+\midrule
+YOLOv5x & six / five-class / binary & \R{lrTestSourceYvfiveR0Six} /
+  \R{lrTestSourceYvfiveR0Five} / \R{lrTestSourceYvfiveR0Two} &
+  \R{lrZoomSourceYvfiveR0Six} / \R{lrZoomSourceYvfiveR0Five} /
+  \R{lrZoomSourceYvfiveR0Two} & \R{lrPubYvfiveSix} / \R{lrPubYvfiveFive} /
+  \R{lrPubYvfiveTwo} \\
+YOLOv8x & six / five-class / binary & \R{lrTestSourceYveightR0Six} /
+  \R{lrTestSourceYveightR0Five} / \R{lrTestSourceYveightR0Two} &
+  \R{lrZoomSourceYveightR0Six} / \R{lrZoomSourceYveightR0Five} /
+  \R{lrZoomSourceYveightR0Two} & \R{lrPubYveightSix} / \R{lrPubYveightFive} /
+  \R{lrPubYveightTwo} \\
+\botrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Detector-output heterogeneity}
+\label{sec:harmonisation}
+Before suppression the caches held \R{boxRawrtdetr}, \R{boxRawyolov5x} and
+\R{boxRawyolov8x} boxes per field for RT-DETR, YOLOv5x and YOLOv8x
+respectively, a ratio of \R{boxRawRatio}; after per-class suppression applied
+identically to all three they held \R{boxMatchedrtdetr},
+\R{boxMatchedyolov5x} and \R{boxMatchedyolov8x}, a ratio of
+\R{boxMatchedRatio}, and the ordering reversed. \R{arcFixedBudgetSentence}
+Emitting a fixed number of queries per field is normal behaviour for this
+architecture family, not a defect in the checkpoint; for this
+study it means that a statistic computed over unfiltered output counts queries, not
+parasites. Box distributions are in S13.
+
+\subsection{The downstream configuration changes the patient-level call}
+\label{sec:decision}
+No statistical model is needed for the central observation. On the declared
+checkpoint (RT-DETR; Methods 2.8), one set of cached detections was passed through two post-processing
+conditions. Under the published operating point (0.25 floor, class-agnostic
+suppression) the comparator rule reached \R{reconWhere}. Under matched
+post-processing (no floor, per-class suppression) the same rule, on the same
+detections of the same patients, reached a sensitivity of \R{sensConfBase} and
+a specificity of \R{specConfBase}: it called every patient infected
+(Fig.~\ref{fig:contrast}). The mechanism is the one declared in Methods: a
+rule that sums unbounded evidence, freed of a confidence floor, reads the
+entire low-confidence tail, and every patient clears its threshold. On RT-DETR
+the cache holds a fixed decoder budget of \R{arcPerFieldRtdetr} boxes on every
+field, parasite-dense or clean, of which \R{boxMatchedrtdetr} per field on
+average survive per-class suppression.
+
+A related mechanism inverts a second rule. R6, the
+ratio of parasite boxes to detector-defined RBC boxes, called every patient
+infected on RT-DETR and almost none on the other two checkpoints
+(Table~\ref{tab:factorial}); its threshold did not move, but its RBC
+denominator is itself detector output, bounded by RT-DETR's fixed per-field
+budget and an order of magnitude larger on the other two. The two
+observations sit at different stages: the first is a post-processing effect
+($P_\phi$ moved, $A_\psi$ and $T_\tau$ fixed); the second is a decision-layer
+effect conditional on the detector's output convention. Neither is visible
+in any field-level detector metric.
+
+\begin{table}[!htbp]
+
+\caption{\textbf{Key patient-level results.} The five main rules on each
+released checkpoint under matched post-processing, test images; all values
+are percentages. Sensitivity (sens) and specificity (spec) belong to the
+\emph{binary} call, infected versus uninfected, the latter with the scope of
+Table~\ref{tab:estimands}. Accuracy (acc) is \emph{six-class} accuracy: a
+patient counts as correct only if the six-class call is right, so a rule can
+be perfect on the binary call and still score poorly here, and the accuracy
+column cannot be recomputed from the two beside it; it is also
+design-dependent. Wilson and exact intervals, the complete factorial and the
+per-cell confusion counts are in Additional file~1, S3.}
+\label{tab:factorial}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llccccccccc}
+\toprule
+& & \R{mainFactorialHeadRow} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+rule & principle & acc & sens & spec & acc & sens & spec & acc & sens & spec \\
+\midrule
+\Rrows{mainFactorialRulesTable}
+\botrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Factorial rule \texorpdfstring{$\times$}{x} checkpoint analysis}
+\label{sec:factorial}
+Table~\ref{tab:factorial} gives the five main rules on each checkpoint under
+matched post-processing and Fig.~\ref{fig:factorial} every cell of the full
+surface; S3 carries the complete factorial with Wilson intervals and the
+confusion counts behind every rate. The effect of the aggregation rule varied
+across checkpoints: no rule orders the checkpoints the same way, and the
+spread between rules differs by checkpoint. Three patterns hold. The same
+rule can occupy both extremes (R6, above). A rule can be perfectly specific
+and still lose patients: R5, the only rule normalised by fields examined,
+reached the highest specificity of the main rules on all three checkpoints
+(tied with R6 on two) and was the least sensitive of the score-thresholding
+rules (R1, R4, R5) on each. And a rule's ranking of patients differs from its
+operating point (below). The best cell was \R{bestCell} at \R{bestCellAcc}, against a
+majority-class baseline of \R{trivial}. Because it was selected by its own
+score, its value after removing the optimism that a null of this design
+generates is reported beside it (\R{wcShrunkBest}, a null-calibrated
+reference, not an unbiased correction; S5). It is an observation on this surface, not a
+validated optimum. In a post hoc, exploratory patient-level bootstrap that
+repeated the whole selection over the \R{sbNCells} fixed-rule cells
+(\R{sbB} resamples), the same cell was selected in \R{sbBestFreq} of
+resamples, and the bootstrap optimism-corrected accuracy was \R{sbCorrected}
+(optimism \R{sbOptimism} percentage points; S5).
+
+\emph{Exploratory ROC analysis (post hoc).} The continuous statistics behind
+the fixed rules ranked patients well (AUROC \R{lrTestAucMin} to
+\R{lrTestAucMax} across rules, checkpoints and conditions, most near the top;
+S17). On RT-DETR under matched post-processing, R0's statistic reached
+\R{lrTestAucMatchedRtdetrR0} against \R{lrTestAucMatchedRtdetrR4} for R4
+(DeLong $p$~=~\R{lrTestDelongMatchedRtdetrP}), and within
+\R{arcUninfectedCentres}, which removes centre,
+\R{lrTestAucMatchedRtdetrR0Mtp} against \R{lrTestAucMatchedRtdetrR4Mtp}
+($p$~=~\R{lrTestDelongMatchedRtdetrMtpP}). R0 therefore still orders
+patients; its degeneracy lies in its operating point, any positive evidence,
+which every patient clears once the floor is removed.
+
+\begin{figure}[!htbp]
+
+\centering
+\includegraphics[width=0.8\linewidth]{results/figures/factorial_screening.pdf}
+\caption{\textbf{Every cell of the factorial.} Six-class accuracy for each
+aggregation rule on each checkpoint under matched post-processing, test
+images (cell values in per cent; colour scale at right as a proportion).
+The fitted rules (R9iso, R10platt, R11temp, R13staged) are cross-fitted and
+no exact test is valid against them. Accuracy pools sensitivity and specificity across the cohort; specificity
+scope as in Table~\ref{tab:estimands}.}
+\label{fig:factorial}
+\end{figure}
+
+
+This design does not rank the two factors. Marginal mean accuracy spanned
+\R{spreadRule} across \R{attrNRules} rules and \R{attrCkptSpread} across
+\R{attrNCheckpoints} checkpoints, but a range grows with the number of levels
+compared; the rule span is dominated by the box-ratio rule
+(\R{spreadRuleComposition}; excluding R6 and R6b, \R{spreadRuleExR6}). The
+level-robust median absolute pairwise difference, \R{pairwiseRule} between
+two rules against \R{pairwiseCkpt} between two checkpoints, orders the
+factors the other way. The interaction test (pre-specified, withdrawn,
+reinstated post hoc as exploratory) gave $p$~\R{geeMatchedIntPMain} under
+matched post-processing; under the \texttt{source} condition its result
+depends on the class ontology. Its exact values, the difference of spans and
+the permutation nulls are in Additional file~1, S4, as descriptions of this
+surface, not as a decomposition of importance.
+
+\subsection{The pre-specified comparison under comparator degeneracy}
+\label{sec:confirmatory}
+The pre-specified co-primary endpoint was not established: sensitivity
+non-inferiority was not demonstrated (difference \mbox{\R{niDiff}} percentage
+points, one-sided lower bound \mbox{\R{niLower}} against the \R{niMargin}-point
+margin). The specificity difference (\R{specConfBase} against
+\R{specConfNew}) is uninformative, because on RT-DETR
+under matched post-processing the comparator called every patient infected
+(sensitivity \R{sensConfBase}). The specificity component is therefore a
+comparison against a constant-positive rule: $c = 0$ is forced by the
+comparator's behaviour rather than observed, $b = \R{primaryB}$ is the
+candidate's true-negative count, and the exact test establishes only that the
+candidate's specificity exceeds zero. The endpoint is reported exactly as
+pre-specified (Table~\ref{tab:primary}), and its specificity component is not
+read as evidence of an advantage over a functioning comparator.
+
+\begin{table}[!htbp]
+
+\caption{\textbf{Pre-specified co-primary endpoint}, candidate R4 against
+comparator R0 on \R{confCheckpoint} under matched post-processing. The
+comparator is constant under this condition (specificity \R{specConfBase},
+sensitivity \R{sensConfBase}). Interval methods: [S] score-type, which
+governs; [B] percentile bootstrap over patients, computed under the analysis
+plan and retained (the plan's original method; reported beside the score
+bound). Discordant pairs on the specificity endpoint:
+$b = \R{primaryB}$ in favour of the candidate and $c = \R{primaryC}$ against;
+$c$ is structurally zero given the comparator's behaviour. Non-inferiority
+margin \R{niMargin} percentage points; for sensitivity, [S] is Tango's
+one-sided 95\% score limit and [B] the plan's one-sided percentile-bootstrap
+limit; both lie beyond the margin.}
+\label{tab:primary}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.20\linewidth}ccc p{0.26\linewidth} c@{}}
+\toprule
+endpoint & comparator & candidate & difference & interval & exact $p$ \\
+\midrule
+specificity (superiority) & \R{specConfBase} & \R{specConfNew} &
+  \R{specDelta} & \R{specDeltaCiScore}\,[S]\newline \R{specDeltaCi}\,[B] &
+  \R{primaryP} \\
+sensitivity (non-inferiority) & \R{sensConfBase} & \R{sensConfNew} &
+  \mbox{\R{niDiff}} & $\geq$ \mbox{\R{niLower}} (one-sided)\,[S]\newline
+  $\geq$ \mbox{\R{niBootLower}} (one-sided)\,[B] & -- \\
+\botrule
+\end{tabular}
+\end{table}
+
+
+For sensitivity ($b = \R{lrTestMatchedPrimarySensB}$,
+$c = \R{lrTestMatchedPrimarySensC}$ among \R{arcNInfected} infected patients)
+the observed difference lies inside the margin, but Tango's lower limit and
+the plan's percentile-bootstrap limit (\mbox{\R{niBootLower}}) both lie
+outside it. Failing to exclude a loss larger than the margin is not a
+demonstration of inferiority. The checkpoint, fixed before any outcome was
+computed, was not the one that favours the candidate (R4 reached its lowest accuracy of the three on
+RT-DETR).
+
+Two post hoc analyses, neither carrying a decision, bear on this verdict.
+First, under the \texttt{source} condition, where the comparator separates
+\R{reconNegSplit} uninfected patients, the paired companion gave specificity
+$b = \R{srcSpecB}$, $c = \R{srcSpecC}$ (exact one-sided $p = \R{srcSpecP}$)
+and sensitivity $b = \R{srcSensB}$, $c = \R{srcSensC}$, lower bound
+\mbox{\R{srcSensTangoLower}} percentage points: non-inferiority again not met
+(S12). Second, in an analysis decided after the outcomes were known, the pre-specified
+comparison was repeated unchanged on the zoom-corrected images (S16): the
+sensitivity difference was \R{lrZoomMatchedPrimarySensDiff}
+($b = \R{lrZoomMatchedPrimarySensB}$, $c = \R{lrZoomMatchedPrimarySensC}$),
+with the specificity discordance unchanged and the comparator still
+constant-positive. In a post hoc repetition on the zoom-corrected images the
+non-inferiority criterion was met (lower bound
+\mbox{\R{lrZoomMatchedPrimarySensTango}}~pp); the pre-specified verdict, on
+the original test images, stands. Under the \texttt{source} condition on those
+images it was \R{lrZoomSourcePrimaryNIMet} (lower bound
+\mbox{\R{lrZoomSourcePrimarySensTango}}~pp). The two image sets differ by an
+input choice the source release left unspecified.
+
+\subsection{Robustness and supplementary analyses}
+\label{sec:sensitivity}
+Each robustness analysis is reported in full in Additional file~1; the main
+points are these. \emph{Field count} (S8, Fig.~S4): over
+the \R{fieldCurveN} patients contributing at least \R{fieldCurveMin} fields,
+\R{fieldCurveNUninfected} (\R{fieldCurveUninfectedShare}) of them uninfected,
+R4's six-class accuracy fell slightly as more fields were read (by about
+four of the \R{fieldCurveN} patients over the range examined); R0's curve shows
+six-class accuracy with every uninfected patient wrong, and
+carries no binary information. \emph{Synthetic field dilution} (S8), which
+does not simulate slide reading: R5 fell from \R{stressSensRFiveText}, R4 lost
+sensitivity, and R0 and R6, already constant-positive, were unmoved.
+\emph{Detection limit} (S7): repeating the factorial at the engine's initial limit
+(\R{capArmLow}) changed \R{capCellsChanged} of \R{capCellsCompared} YOLOv5x
+patient-by-rule cells (\R{arcNPatients} patients $\times$ \R{capArmsN} rule
+arms, including the fitted rules, the majority-class baseline B0 and the
+descriptive B1;
+\R{lrCapChangedByRule}); the truncation removed high-scoring parasite boxes,
+so the submitted statement that only negligible-score boxes were removed was
+wrong (S18). \emph{Calibration} (S6): the raw infection score (Brier
+\R{brierRaw} against \R{brierNoSkill} for a constant predictor) should not be
+read as a probability without calibration. Predictive values depend on
+prevalence \cite{altman1994predictive}, which this archive does not
+represent, and are given in S9 as arithmetic illustration only; per-centre
+and per-species results are in S3, and leave-one-centre-out species calls,
+thin-class exclusion, the fitted rule family, selective prediction and the
+error census in S9 to S11.
+
+% --------------------------------------------------------------------------- %
+\section{Discussion}
+\label{sec:discussion}
+The study rests on three findings. First, with the cached detector output
+fixed, post-processing and aggregation still changed the patient-level
+calls: the documented rule separated \R{reconNegSplit} uninfected patients
+under the published operating point and none under matched post-processing,
+and a box-ratio rule inverted between checkpoints without its threshold being
+touched. Second, once the zoom-corrected images, which the source Methods
+and label totals indicate, were used (post hoc), the published RT-DETR figures were
+reconstructed within one patient; the one-patient difference is consistent with
+the source's own denominator discrepancy (\R{srcTabOnePf} vs \R{srcTabThreePf}
+\emph{P.\,falciparum}, \R{srcTabOnePv} vs \R{srcTabThreePv} \emph{P.\,vivax}
+between its Tables~1 and~3). On the test images they were not reproduced: the
+binary call agreed and the shortfall lay in species calls. That the
+release did not name the image set is a finding about what it specifies; the
+reconstruction is consistent with the published figures. Third, the released
+checkpoints do not emit comparable raw output, so a checkpoint comparison
+means nothing until post-processing is specified and harmonised. The
+study identifies the mechanisms (an unfloored sum reading a low-confidence
+tail, a ratio denominator bounded by a decoder budget, an input transform
+acting on some centres' images), which separates it from the general
+observation that aggregation matters.
+
+What the study does not establish matters as much. It does not rank the
+aggregation rule against the detector checkpoint as sources of variation: the
+two available summaries point in opposite directions, and the interaction
+test was pre-specified, withdrawn, and reinstated post hoc as exploratory. It does not establish that R4 is superior to a
+functioning comparator, since the pre-specified superiority component is
+arithmetically forced and both companions are post hoc; nor did R4 meet the
+sensitivity non-inferiority criterion. In a post hoc repetition on the
+zoom-corrected images the non-inferiority criterion was met (lower bound
+\mbox{\R{lrZoomMatchedPrimarySensTango}}~pp); the pre-specified verdict, on
+the original test images, stands, and that repetition establishes nothing
+about R4. It does not establish sensitivity under
+routine slide reading or specificity beyond one centre, and because checkpoint
+effects remained after harmonisation, nothing here shows detector quality to
+be unimportant. Table~\ref{tab:claims} sets out each claim against its
+evidence and scope.
+
+\subsection{Implications for evaluation and release}
+\label{sec:implications}
+A model release is not a system specification: a patient-level claim is a
+claim about a pipeline whose downstream stages carry free parameters, and here
+those parameters moved the claim with the model frozen. This is a
+medical-imaging case of patterns seen elsewhere: many
+defensible pipelines applied to one dataset reaching different conclusions
+\cite{botviniknezer2020}; apparent method differences that disappear once
+the surrounding pipeline is standardised \cite{musgrave2020,li2019nas}; and
+the reproducibility gap in digital pathology, where small undocumented
+details proved decisive \cite{fell2022,haibekains2020,mcdermott2021}.
+Evaluation practice should treat the inference configuration as an object of
+study, reporting it, varying it and releasing it, as the AI-specific
+reporting instruments now ask \cite{sounderajah2025stardai,tejani2024claim,collins2024tripod}.
+For automated malaria microscopy specifically, the field-count curve
+suggests, on this archive, that the number of fields read, long standardised
+for human microscopy \cite{dhorda2020harmonization,whotdr2015}, is a pipeline
+parameter for automated readers too. The image set belongs in the same list:
+a one-sentence description of an input transform, with both image folders
+shipped, left the input to the reconstruction unspecified.
+
+Table~\ref{tab:release} turns this into a minimum release specification: for
+each component of $g$ in Eq.~\ref{eq:pipeline}, what a release would have to
+state for the component to be recoverable, whether the source archive carried
+it, and how far patient-level behaviour moved when we varied it here. A
+release that fills every row is one whose patient-level claim a third party
+can rebuild.
+
+Two developments widen the specification. Fixed rules could give way to
+learned or uncertainty-aware aggregation, such as attention-based
+multiple-instance pooling \cite{ilse2018mil,lu2021clam,shao2021transmil,li2021dsmil}
+or soft learned fusion like fuzzy mixture-of-experts aggregation
+\cite{deng2026fuzzymoe}, which could weight fields by their evidence and its
+uncertainty. Nothing here shows that they would do better on this archive;
+they would have to be fitted outside the test partition and evaluated at
+patient level, and their architecture, training data, calibration and
+uncertainty model would become further components of $g$. Pipelines that
+pass detector output to a promptable foundation model, as in detector-guided
+prompting \cite{deng2026orgline}, add stages between detector and call. The
+specification extends to them row by row: prompt text and templates, the
+mapping from boxes or classes to prompts, model and version hashes for every
+stage, cross-stage thresholds and mask selection, post-processing,
+calibration and aggregation, and the linkage that traces each patient-level
+call to the prompts and regions that produced it.
+
+\begin{table}[!htbp]
+
+\caption{\textbf{The minimum release specification}: what a release must
+state for a patient-level claim to be checkable. ``Recoverable'' asks whether
+a third party could obtain the component from the source archive alone.
+``Movement observed here'' is the range in patient-level behaviour measured
+when that component was varied with the detector cache fixed, on this
+archive; it is an observation about this factorial, not a general effect
+size.}
+\label{tab:release}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.19\linewidth}p{0.32\linewidth}p{0.12\linewidth}p{0.29\linewidth}}
+\toprule
+component & what must be stated & in archive? & movement observed here \\
+\midrule
+detector weights & checkpoint file and hash; architecture; version &
+  yes & held fixed by design \\
+input image set & which images were evaluated, and any resize or zoom
+  transform & partial & both folders shipped, the evaluated one unnamed;
+  six-class total \R{lrTestSourceRtdetrR0Six} (test) against
+  \R{lrZoomSourceRtdetrR0Six} (test-zoom); non-inferiority criterion met in a
+  post hoc repetition; verdict stands \\
+inference software & package and version, loader, precision & no &
+  not varied here \\
+confidence floor & the exact value applied before aggregation & no &
+  the floor separates the two conditions of Fig.~\ref{fig:contrast} \\
+suppression & algorithm, class-agnostic or per-class, and IoU & no &
+  with the floor in place the comparator holds \R{publishedSpec}
+  specificity; without it, \R{specConfBase} \\
+detection limit & the per-field limit in force during inference & no &
+  \R{capCellsChanged} of \R{capCellsCompared} patient-rule cells changed at
+  the raised limit \\
+aggregation rule & the formula over the detection set & no &
+  the rule span across the factorial is \R{spreadRule} \\
+decision threshold & the exact value, on the rule's own scale & no &
+  varying the threshold alone moves patient-level totals across most
+  of the sweep's observed range \\
+class ontology & the label space and any merge, such as \emph{ovale} with
+  \emph{vivax} & partial & it changes the reconstruction target:
+  \R{reconPublishedSix} versus \R{reconPublishedFive} on the same
+  checkpoint \\
+patient partition & how fields map to patients, and field ordering &
+  yes & not varied here \\
+calibration & method, fitting data and cross-fitting scheme & no &
+  the infection score is poorly calibrated without it (S6) \\
+inference code & the implementation, container and exact command &
+  no & not separable: the components above are not independently
+  recoverable without it \\
+\botrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+
+\caption{\textbf{Claim, evidence and scope.} ``Not supported'' means the
+evidence available here does not establish the claim; it does not mean the
+converse was established.}
+\label{tab:claims}
+\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{L{0.28\linewidth}L{0.22\linewidth}L{0.22\linewidth}L{0.22\linewidth}}
+\toprule
+claim & evidence & scope & status \\
+\midrule
+the downstream inference configuration changes patient-level calls
+  with detector output fixed & same cache, two conditions (\R{reconWhere}
+  vs \R{specConfBase}); complete paired factorial & this archive, these
+  checkpoints & supported \\
+the published result is reproducible from the release as specified &
+  reconstruction on the test images (\R{reconNSix} vs \R{reconPublishedSix})
+  & released artefacts, six-class ontology & not supported: the evaluated
+  image set is not identified \\
+the published RT-DETR figures are reconstructed once the zoom-corrected
+  images are used & zoom-corrected images (\R{lrZoomSourceRtdetrR0Six} vs
+  \R{reconPublishedSix}; per-class table) & RT-DETR; post hoc &
+  supported within one patient; the difference is consistent with the
+  source's denominator discrepancy (YOLO checkpoints: six-class and binary
+  within one patient; YOLOv8x five-class not) \\
+the published result is wrong & -- & -- & not claimed; the reconstruction is
+  consistent with the published figures \\
+checkpoint differences reflect output convention & box census;
+  leave-one-checkpoint-out & the three released checkpoints, under this
+  pipeline & supported, scoped to them \\
+the comparator is constant under the primary condition & factorial table;
+  condition contrast & declared checkpoint, matched & supported \\
+R4 has higher specificity than R0 under the pre-specified comparison & paired
+  discordance, exact test & uninfected patients of one centre; comparator
+  constant & \R{specVerdictShort} \\
+R4 is non-inferior in sensitivity & Tango score bound & this cohort,
+  \R{arcNInfected} infected patients, test images & \R{niVerdictShort} \\
+R4 is superior overall & intersection--union verdict & -- & \R{iuVerdictShort} \\
+R4 is non-inferior in sensitivity on the zoom-corrected images & same
+  comparison repeated on those images & post hoc & criterion met in a post
+  hoc repetition; the pre-specified verdict stands \\
+R4 has higher specificity than a functioning comparator &
+  source-condition companion & this cohort; post hoc & descriptive only \\
+the aggregation rule is the more important factor in general & spans,
+  medians and symmetric nulls disagree & beyond this surface & not
+  supported \\
+a fixed rule's degeneracy reflects poor ranking of patients & exploratory
+  AUROC & post hoc; no threshold selected & not supported: R0 ranks
+  patients but its operating point is degenerate \\
+the downstream inference configuration was isolated here for the first
+  time & literature & not applicable & not claimed; prior observations cited \\
+\botrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Limitations}
+\label{sec:limitations}
+\emph{Structural.} The evidence comes from one public archive assembled as a
+two-gate, species-selected series, so every estimate is exposed to spectrum
+bias and the \R{arcPrevalence} infected proportion is a property of the
+assembly, not a prevalence. All \R{arcNUninfected} uninfected patients come
+from \R{arcUninfectedCentres}, so specificity and centre are perfectly
+collinear: rank deficiency, not low power. Infected fields are
+parasite-enriched (\R{arcEnrichment}), so every sensitivity is evaluated under
+sampling far more favourable than routine slide reading, and the bias is
+uneven across rules, which puts rankings and not only levels at risk. No
+analysis available here addresses field selection, and the synthetic dilution
+varies parasite density and centre provenance together. The release carries
+no clinical or demographic variable and no material for independent
+re-reading. The reference standard is a senior parasitologist's diagnosis,
+PCR-confirmed for an unstated subset of recent smears, and the per-smear
+confirmation status is not released, so the weakest labels may lie exactly
+where the commonest species confusion lies. The two thin species
+(\R{arcThinSpecies}) are carried by too few patients for a per-class rate, so
+no per-class claim is made for them. One label per patient puts co-infection
+outside the analysis, and species and centre are confounded.
+
+\emph{Analytical.} The analysis plan was not publicly registered, so the
+primary comparison should be weighed as that of any single-team secondary
+analysis. Its comparator is constant under the primary condition, and the
+companions that mitigate this are post hoc. The inference settings, including
+the unfloored primary condition, are investigator choices whose consequences
+this paper measures but cannot neutralise. The zoom-corrected analyses were
+added after the outcomes were known, and without the source's per-patient
+predictions the one-patient explanation remains unproven. Statements of the
+submitted version that the authors found to be wrong are corrected and listed
+in S18. There is no external validation; the transferable content is the
+decomposition and the design, not any performance figure, and nothing here
+bears on clinical use. A second archive with negatives from several centres,
+field sampling that reflects how a smear is read, and a release that carries
+the downstream inference configuration and names the evaluated image set
+would remove the three main constraints; the last requires no new data.
+
+% --------------------------------------------------------------------------- %
+\section{Conclusions}
+\label{sec:conclusion}
+On one fixed detector cache, the confidence floor and suppression rule alone
+took the documented aggregation rule from \R{reconWhere} to a specificity of
+\R{specConfBase}. The pre-specified co-primary endpoint was not established:
+sensitivity non-inferiority was not demonstrated (lower bound
+\mbox{\R{niLower}} points), and the specificity gain was against a comparator
+that called every patient infected. Once the zoom-corrected images, which the
+source Methods and label totals indicate, were used (post hoc), the published RT-DETR
+figures were reconstructed within one patient; the one-patient difference is
+consistent with the source's own denominator discrepancy (\R{srcTabOnePf} vs
+\R{srcTabThreePf} \emph{P.\,falciparum}, \R{srcTabOnePv} vs \R{srcTabThreePv}
+\emph{P.\,vivax} between its Tables~1 and~3). In a post hoc repetition on the
+zoom-corrected images the non-inferiority criterion was met (lower bound
+\mbox{\R{lrZoomMatchedPrimarySensTango}}~pp); the pre-specified verdict, on
+the original test images, stands. Patient-level calls are
+generated by the complete inference pipeline, input images included, and
+they changed with it while the weights were fixed. A patient-level claim
+therefore requires the release to carry that configuration, item by item, as
+Table~\ref{tab:release} sets out. These are estimates for one curated archive
+whose negatives come from one centre and whose infected fields are
+parasite-enriched.
+
+% --------------------------------------------------------------------------- %
+
+\backmatter
+
+\bmhead{Supplementary information}
+\noindent\textbf{Additional file 1.} PDF. \emph{Supplementary Material
+S1--S18}: deviations from the analysis plan and analysis status (S1); rule formulary and
+parameters (S2); complete factorial with Wilson intervals and per-cell
+confusion counts (S3); attribution: interaction, spans and the pre-specified
+contrast (S4); selection inside the factorial (S5); calibration (S6);
+detection limit (S7); field-sampling stress test and field-count curve (S8); domain, prevalence,
+thin classes and the fitted family (S9); selective prediction (S10); error
+census (S11); reconstruction sweep and source-condition companion (S12);
+archive geometry, checkpoint characteristics and box census (S13); reporting
+checklists, STARD 2015, STARD-AI, CLAIM 2024 and TRIPOD+AI (S14); results
+object, release contents, computational environment and verification (S15); test-zoom reconstruction and
+sensitivity analysis (S16); exploratory ROC analysis (S17); corrections found
+by the authors (S18).
+
+\noindent\textbf{Additional file 2.} ZIP. \emph{Analysis archive (release
+v3.2)}: code, per-patient calls, frozen results, verification logs and
+SHA-256 manifest.
+
+\bmhead{Abbreviations}
+AI: artificial intelligence; AUROC: area under the
+receiver-operating-characteristic curve; CLAIM: Checklist for Artificial
+Intelligence in Medical Imaging; ECE: expected calibration error; GEE:
+generalised estimating equations; GPU: graphics processing unit; IoU:
+intersection over union; PCR: polymerase chain reaction; pp: percentage
+points; RBC: red blood cell; ROC: receiver-operating characteristic; RT-DETR:
+real-time detection transformer; STARD: Standards for Reporting of Diagnostic
+Accuracy Studies; TRIPOD: Transparent Reporting of a multivariable prediction
+model for Individual Prognosis Or Diagnosis; YOLO: You Only Look Once
+(object-detector family).
+
+% --------------------------------------------------------------------------- %
+
+\section*{Declarations}
+
+
+\bmhead{Ethics approval and consent to participate}
+This study is a secondary analysis of the publicly available, de-identified
+Plasmodium-v1 archive, used under its CC~BY~4.0 licence \cite{guemas2023data};
+the images and reference labels were collected by the source study
+\cite{guemas2024rtdetr}. No new data were collected, no participant was
+contacted, no intervention was performed, and no identifiable or clinical data
+were accessed. [AUTHORS: name the committee or institutional office that
+confirmed no further approval was needed, or state that none was sought]
+Consent to participate was not applicable to this secondary analysis of
+de-identified public data.
+
+\bmhead{Consent for publication}
+Not applicable. The manuscript and Additional files~1 and~2 contain no
+images or identifying details of any individual person; the per-patient calls
+in Additional file~2 are keyed to anonymous smear identifiers.
+
+\bmhead{Availability of data and materials}
+The datasets analysed during the current study (Plasmodium-v1 images,
+annotations and the three released checkpoints) are available in the Zenodo
+repository, \url{https://doi.org/10.5281/zenodo.8358829} (version 1.0,
+CC~BY~4.0) \cite{guemas2023data}; this DOI identifies the source dataset
+only. The analysis code, the per-patient calls for every rule, condition and
+checkpoint on the test and test-zoom image sets, the frozen results, the
+verification logs and the SHA-256 manifests (of every file supplied and of the cached detector
+outputs for the test images) are provided with this
+article as Additional file~2 (release v3.2 of the analysis repository), which will be
+mirrored as release v3.2 of
+\url{https://github.com/briceket23/malaria-decision-layer}. With Additional
+file~2 alone, without the images, the cached detector outputs or a GPU
+(Tier~A), the stored results can be checked against the frozen results
+(\texttt{python orchestrate.py compare}), the per-patient tables of
+Additional file~1 rebuilt from the stored calls
+(\texttt{python orchestrate.py reviewer}) and the offline tests run
+(\texttt{python orchestrate.py test}). Regenerating the detections (Tier~B)
+requires the public Zenodo images and checkpoints, the released code and a
+CUDA GPU. The cached detector outputs themselves are not included because of
+their size; they will be deposited on Zenodo together with an archived copy of Additional file~2, and the DOI of that deposit will be added before publication; until then they are available from the corresponding author on request. The code is released under the
+MIT licence and the derived data under CC~BY~4.0; the source images,
+annotations and checkpoints are not redistributed. This secondary analysis was not
+registered in a public registry; the authors' analysis plan is described in
+the Methods and its deviations in Additional file~1, S1.
+
+\bmhead{Competing interests}
+The authors declare that they have no competing interests.
+
+\bmhead{Funding}
+This research received no specific grant from any funding agency in the
+public, commercial or not-for-profit sectors. No funder had any role in the
+study design, the analysis or interpretation of data, the writing of the
+report, or the decision to submit.
+
+\bmhead{Authors' contributions}
+CBFT conceived and designed the study, wrote the analysis plan, implemented
+the analysis code, ran the computational analyses, curated the cached
+results, prepared the figures and tables, and drafted and revised the
+manuscript. FO and DE provided academic supervision. [AUTHORS: confirm
+that the clinical verification is correctly attributed to DE] DE
+verified the clinical aspects of the study. FAOA [AUTHORS: state FAOA's
+contribution]. All authors critically revised the manuscript and read and
+approved the final version.
+
+\bmhead{Acknowledgements}
+Not applicable.
+
+\bmhead{Authors' information}
+Not applicable.
+
+% --------------------------------------------------------------------------- %
+
+\bibliography{refs_sn}
+
+\end{document}

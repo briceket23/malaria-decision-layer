@@ -1,0 +1,4 @@
+{
+ "_doc": "Declare a change BEFORE running compare. Each entry: {\"key\": \"<macro or calls.<arm>.<pid> or factorial.<rule>.<ckpt>.<col>>\", \"reason\": \"...\", \"approved_by\": \"...\", \"date\": \"YYYY-MM-DD\"}",
+ "approved": []
+}

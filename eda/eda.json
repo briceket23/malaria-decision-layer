@@ -1,0 +1,316 @@
+{
+ "archive": "D:\\malariaaggregation\\malaria_france_data_set\\Plasmodium-v1.zip\\Plasmodium-v1",
+ "mag": "3.0.0 build 8d3140ff57",
+ "generated_utc": "2026-09-01T18:34:06+00:00",
+ "sets": [
+  "train",
+  "validation",
+  "test"
+ ],
+ "manifest_rows": 29228,
+ "manifest_columns": [
+  "set_name",
+  "origin",
+  "species",
+  "smear_name",
+  "image_name",
+  "image_path"
+ ],
+ "classes": {
+  "declared": [
+   "WBC",
+   "RBC",
+   "Platelets",
+   "P. falciparum",
+   "P. ovale",
+   "P. malariae",
+   "P. vivax",
+   "Babesia",
+   "Trypanosoma brucei"
+  ],
+  "schema": [
+   "WBC",
+   "RBC",
+   "platelet",
+   "P_falciparum",
+   "P_ovale",
+   "P_malariae",
+   "P_vivax",
+   "Babesia_divergens",
+   "T_brucei"
+  ],
+  "match": true
+ },
+ "partitions": {
+  "by_set": {
+   "train": {
+    "smears": 403,
+    "images": 20830
+   },
+   "validation": {
+    "smears": 72,
+    "images": 3890
+   },
+   "test": {
+    "smears": 170,
+    "images": 4508
+   }
+  },
+  "problems": []
+ },
+ "cohort_table": {
+  "Montpellier": {
+   "uninfected": 54,
+   "P_falciparum": 11,
+   "P_ovale": 0,
+   "P_malariae": 0,
+   "P_vivax": 0,
+   "Babesia_divergens": 0,
+   "T_brucei": 0,
+   "Total": 65
+  },
+  "Toulouse": {
+   "uninfected": 0,
+   "P_falciparum": 5,
+   "P_ovale": 5,
+   "P_malariae": 5,
+   "P_vivax": 5,
+   "Babesia_divergens": 1,
+   "T_brucei": 1,
+   "Total": 22
+  },
+  "Lille": {
+   "uninfected": 0,
+   "P_falciparum": 9,
+   "P_ovale": 1,
+   "P_malariae": 1,
+   "P_vivax": 2,
+   "Babesia_divergens": 1,
+   "T_brucei": 1,
+   "Total": 15
+  },
+  "Nantes": {
+   "uninfected": 0,
+   "P_falciparum": 1,
+   "P_ovale": 0,
+   "P_malariae": 0,
+   "P_vivax": 0,
+   "Babesia_divergens": 0,
+   "T_brucei": 0,
+   "Total": 1
+  },
+  "Rouen": {
+   "uninfected": 0,
+   "P_falciparum": 12,
+   "P_ovale": 12,
+   "P_malariae": 11,
+   "P_vivax": 10,
+   "Babesia_divergens": 0,
+   "T_brucei": 0,
+   "Total": 45
+  },
+  "Saint-Louis": {
+   "uninfected": 0,
+   "P_falciparum": 5,
+   "P_ovale": 5,
+   "P_malariae": 5,
+   "P_vivax": 5,
+   "Babesia_divergens": 1,
+   "T_brucei": 1,
+   "Total": 22
+  },
+  "Total": {
+   "uninfected": 54,
+   "P_falciparum": 43,
+   "P_ovale": 23,
+   "P_malariae": 22,
+   "P_vivax": 22,
+   "Babesia_divergens": 3,
+   "T_brucei": 3,
+   "Total": 170
+  }
+ },
+ "cohort_markdown": "truth        uninfected  P_falciparum  P_ovale  P_malariae  P_vivax  Babesia_divergens  T_brucei  Total\ncentre                                                                                                 \nMontpellier          54            11        0           0        0                  0         0     65\nToulouse              0             5        5           5        5                  1         1     22\nLille                 0             9        1           1        2                  1         1     15\nNantes                0             1        0           0        0                  0         0      1\nRouen                 0            12       12          11       10                  0         0     45\nSaint-Louis           0             5        5           5        5                  1         1     22\nTotal                54            43       23          22       22                  3         3    170",
+ "identifiability": {
+  "n_patients": 170,
+  "n_uninfected": 54,
+  "n_infected": 116,
+  "prevalence": 0.6824,
+  "uninfected_centres": [
+   "Montpellier"
+  ],
+  "specificity_separable_from_centre": false
+ },
+ "labels_base": {
+  "set": "test",
+  "boxes": 359259,
+  "fields_with_boxes": 4502,
+  "boxes_per_field": 79.8,
+  "per_class": {
+   "RBC": 343287,
+   "platelet": 10384,
+   "P_falciparum": 2965,
+   "P_vivax": 706,
+   "P_ovale": 696,
+   "P_malariae": 514,
+   "WBC": 418,
+   "Babesia_divergens": 221,
+   "T_brucei": 68
+  }
+ },
+ "centre_distance": {
+  "per_class": {
+   "Babesia_divergens": {
+    "n": 221,
+    "median_radius": 0.284,
+    "mean_radius": 0.2904,
+    "share_in_crop_margin": 0.1176
+   },
+   "P_falciparum": {
+    "n": 2965,
+    "median_radius": 0.312,
+    "mean_radius": 0.31,
+    "share_in_crop_margin": 0.147
+   },
+   "P_malariae": {
+    "n": 514,
+    "median_radius": 0.1643,
+    "mean_radius": 0.1899,
+    "share_in_crop_margin": 0.0389
+   },
+   "P_ovale": {
+    "n": 696,
+    "median_radius": 0.1456,
+    "mean_radius": 0.1708,
+    "share_in_crop_margin": 0.0244
+   },
+   "P_vivax": {
+    "n": 706,
+    "median_radius": 0.2153,
+    "mean_radius": 0.2381,
+    "share_in_crop_margin": 0.0652
+   },
+   "RBC": {
+    "n": 343287,
+    "median_radius": 0.4281,
+    "mean_radius": 0.4038,
+    "share_in_crop_margin": 0.3042
+   },
+   "T_brucei": {
+    "n": 68,
+    "median_radius": 0.0833,
+    "mean_radius": 0.1105,
+    "share_in_crop_margin": 0.0147
+   },
+   "WBC": {
+    "n": 418,
+    "median_radius": 0.4087,
+    "mean_radius": 0.3928,
+    "share_in_crop_margin": 0.2871
+   },
+   "platelet": {
+    "n": 10384,
+    "median_radius": 0.4023,
+    "mean_radius": 0.3862,
+    "share_in_crop_margin": 0.2565
+   }
+  },
+  "parasite_median_radius": 0.2481,
+  "other_median_radius": 0.4273,
+  "parasite_margin_share": 0.1056,
+  "other_margin_share": 0.3028,
+  "parasites_nearer_centre": true,
+  "predicted_retention_parasite": 0.8944,
+  "predicted_retention_other": 0.6972
+ },
+ "parasite_load": {
+  "enrichment_among_infected": 0.9673,
+  "infected_smears_with_labels": 116,
+  "infected_smears_total": 116,
+  "parasite_boxes_per_infected_smear": {
+   "median": 26.0,
+   "min": 2.0,
+   "max": 495.0
+  }
+ },
+ "labels_zoom": {
+  "boxes": 275240,
+  "per_class": {
+   "RBC": 261789,
+   "platelet": 8581,
+   "P_falciparum": 2488,
+   "P_vivax": 672,
+   "P_ovale": 530,
+   "P_malariae": 500,
+   "WBC": 363,
+   "Babesia_divergens": 250,
+   "T_brucei": 67
+  }
+ },
+ "transform_retention": {
+  "parasite_kept": 0.8717601547388781,
+  "other_kept": 0.7645902583813674,
+  "all_kept": 0.7661325116420187,
+  "by_class": {
+   "P_falciparum": {
+    "base": 2965,
+    "zoom": 2488,
+    "kept": 0.839123102866779
+   },
+   "P_vivax": {
+    "base": 706,
+    "zoom": 672,
+    "kept": 0.9518413597733711
+   },
+   "P_ovale": {
+    "base": 696,
+    "zoom": 530,
+    "kept": 0.7614942528735632
+   },
+   "P_malariae": {
+    "base": 514,
+    "zoom": 500,
+    "kept": 0.9727626459143969
+   },
+   "Babesia_divergens": {
+    "base": 221,
+    "zoom": 250,
+    "kept": 1.1312217194570136
+   },
+   "T_brucei": {
+    "base": 68,
+    "zoom": 67,
+    "kept": 0.9852941176470589
+   }
+  },
+  "verdict": "consistent with a 4:3 to 16:9 crop of the field margins: all-box retention sits at the 75% a uniform crop preserves, while parasite boxes survive preferentially, as expected when parasites are centred by the operator"
+ },
+ "classes_rising_after_transform": {
+  "Babesia_divergens": {
+   "base": 221,
+   "zoom": 250,
+   "kept": 1.1312217194570136
+  }
+ },
+ "images": {
+  "sampled": 400,
+  "sizes": {
+   "3840x2160": 231,
+   "2560x1920": 152,
+   "1920x1440": 17
+  },
+  "aspect_ratios": {
+   "1.778": 231,
+   "1.333": 169
+  }
+ },
+ "figures": [
+  "fields_per_smear.png",
+  "class_balance.png",
+  "centre_distance_by_class.png",
+  "boxes_per_field.png",
+  "box_area_by_class.png",
+  "crop_model_fit.png",
+  "cohort_by_centre.png"
+ ]
+}

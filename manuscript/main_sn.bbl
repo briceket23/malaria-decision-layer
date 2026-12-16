@@ -1,0 +1,469 @@
+\begin{thebibliography}{10}
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\bibcommenthead
+
+\bibitem[\protect\citeauthoryear{{World Health
+  Organization}}{2025}]{who2025wmr}
+{World Health Organization}.
+\newblock World Malaria Report 2025.
+\newblock Geneva: World Health Organization; 2025.
+\newblock Available from:
+  \url{https://www.who.int/teams/global-malaria-programme/reports/world-malaria-report-2025}.
+
+\bibitem[\protect\citeauthoryear{{World Health
+  Organization}}{2016}]{who2016microscopy}
+{World Health Organization}.
+\newblock Malaria Microscopy Quality Assurance Manual, Version 2.
+\newblock Geneva: World Health Organization; 2016.
+\newblock Available from:
+  \url{https://www.who.int/publications/i/item/9789241549394}.
+
+\bibitem[\protect\citeauthoryear{Wongsrichanalai
+  et~al.}{2007}]{wongsrichanalai2007}
+Wongsrichanalai C, Barcus MJ, Muth S, Sutamihardja A, Wernsdorfer WH.
+\newblock A review of malaria diagnostic tools: microscopy and rapid diagnostic
+  test ({RDT}).
+\newblock The American Journal of Tropical Medicine and Hygiene. 2007;77(6
+  Suppl):119--127.
+
+\bibitem[\protect\citeauthoryear{{World Health Organization, on behalf of the
+  Special Programme for Research and Training in Tropical
+  Diseases}}{2015}]{whotdr2015}
+{World Health Organization, on behalf of the Special Programme for Research and
+  Training in Tropical Diseases}.
+\newblock Microscopy for the detection, identification and quantification of
+  malaria parasites on stained thick and thin blood films in research settings:
+  procedure --- methods manual.
+\newblock Geneva: World Health Organization; 2015.
+
+\bibitem[\protect\citeauthoryear{Poostchi et~al.}{2018}]{poostchi2018}
+Poostchi M, Silamut K, Maude RJ, Jaeger S, Thoma G.
+\newblock Image analysis and machine learning for detecting malaria.
+\newblock Translational Research. 2018;194:36--55.
+\newblock \doi{10.1016/j.trsl.2017.12.004}.
+
+\bibitem[\protect\citeauthoryear{Das et~al.}{2022}]{das2022easyscan}
+Das D, Vongpromek R, Assawariyathipat T, Srinamon K, Kennon K, Stepniewska K,
+  et~al.
+\newblock Field evaluation of the diagnostic performance of {EasyScan} {GO}: a
+  digital malaria microscopy device based on machine-learning.
+\newblock Malaria Journal. 2022;21(1):122.
+\newblock \doi{10.1186/s12936-022-04146-1}.
+
+\bibitem[\protect\citeauthoryear{Horning et~al.}{2021}]{horning2021easyscan}
+Horning MP, Delahunt CB, Bachman CM, Luchavez J, Luna C, Hu L, et~al.
+\newblock Performance of a fully-automated system on a {WHO} malaria microscopy
+  evaluation slide set.
+\newblock Malaria Journal. 2021;20(1):110.
+\newblock \doi{10.1186/s12936-021-03631-3}.
+
+\bibitem[\protect\citeauthoryear{Guemas et~al.}{2024}]{guemas2024rtdetr}
+Guemas E, Routier B, Ghelfenstein-Ferreira T, Cordier C, Hartuis S, Marion B,
+  et~al.
+\newblock Automatic patient-level recognition of four {Plasmodium} species on
+  thin blood smear by a real-time detection transformer ({RT-DETR}) object
+  detection algorithm: a proof-of-concept and evaluation.
+\newblock Microbiology Spectrum. 2024;12(2):e0144023.
+\newblock \doi{10.1128/spectrum.01440-23}.
+
+\bibitem[\protect\citeauthoryear{Guemas et~al.}{2023}]{guemas2023data}
+Guemas E, Routier B, Ghelfenstein-Ferreira T, Cordier C, Hartuis S, Marion B,
+  et~al.
+\newblock Data from: Automatic patient-level recognition of four {Plasmodium}
+  species on thin blood smear by a Real Time Detector Transformer ({RT-DETR})
+  object detection algorithm [dataset].
+\newblock Version 1.0, CC BY 4.0.
+\newblock Zenodo; 2023.
+\newblock \doi{10.5281/zenodo.8358829}.
+
+\bibitem[\protect\citeauthoryear{Zhao et~al.}{2024}]{zhao2024rtdetr}
+Zhao Y, Lv W, Xu S, Wei J, Wang G, Dang Q, et~al.
+\newblock {DETR}s Beat {YOLO}s on Real-time Object Detection.
+\newblock In: Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition (CVPR); 2024. p. 16965--16974.
+\newblock Preprint: arXiv:2304.08069, doi 10.48550/arXiv.2304.08069.
+\newblock Available from:
+  \url{https://openaccess.thecvf.com/content/CVPR2024/html/Zhao_DETRs_Beat_YOLOs_on_Real-time_Object_Detection_CVPR_2024_paper.html}.
+
+\bibitem[\protect\citeauthoryear{Jocher}{2022}]{jocher2022yolov5}
+Jocher G.
+\newblock {YOLOv5} by {Ultralytics} [computer software].
+\newblock Version 7.0.
+\newblock Zenodo; 2022.
+\newblock \doi{10.5281/zenodo.3908559}.
+
+\bibitem[\protect\citeauthoryear{Jocher et~al.}{2023}]{jocher2023yolov8}
+Jocher G, Qiu J, Chaurasia A.
+\newblock {Ultralytics} {YOLO} ({YOLOv8}) [computer software].
+\newblock Version 8.0.0.
+\newblock GitHub; 2023.
+\newblock Available from: \url{https://github.com/ultralytics/ultralytics}.
+
+\bibitem[\protect\citeauthoryear{Campanella et~al.}{2019}]{campanella2019}
+Campanella G, Hanna MG, Geneslaw L, Miraflor A, Werneck Krauss~Silva V, Busam
+  KJ, et~al.
+\newblock Clinical-grade computational pathology using weakly supervised deep
+  learning on whole slide images.
+\newblock Nature Medicine. 2019;25(8):1301--1309.
+\newblock \doi{10.1038/s41591-019-0508-1}.
+
+\bibitem[\protect\citeauthoryear{Ilse et~al.}{2018}]{ilse2018mil}
+Ilse M, Tomczak JM, Welling M.
+\newblock Attention-based Deep Multiple Instance Learning.
+\newblock In: Proceedings of the 35th International Conference on Machine
+  Learning. vol.~80 of Proceedings of Machine Learning Research. PMLR; 2018. p.
+  2127--2136.
+\newblock Available from: \url{https://proceedings.mlr.press/v80/ilse18a.html}.
+
+\bibitem[\protect\citeauthoryear{Lu et~al.}{2021}]{lu2021clam}
+Lu MY, Williamson DFK, Chen TY, Chen RJ, Barbieri M, Mahmood F.
+\newblock Data-efficient and weakly supervised computational pathology on
+  whole-slide images.
+\newblock Nature Biomedical Engineering. 2021;5(6):555--570.
+\newblock \doi{10.1038/s41551-020-00682-w}.
+
+\bibitem[\protect\citeauthoryear{Shao et~al.}{2021}]{shao2021transmil}
+Shao Z, Bian H, Chen Y, Wang Y, Zhang J, Ji X, et~al.
+\newblock {TransMIL}: transformer based correlated multiple instance learning
+  for whole slide image classification.
+\newblock In: Advances in Neural Information Processing Systems 34; 2021.
+\newblock ArXiv:2106.00908.
+
+\bibitem[\protect\citeauthoryear{Li et~al.}{2021}]{li2021dsmil}
+Li B, Li Y, Eliceiri KW.
+\newblock Dual-stream multiple instance learning network for whole slide image
+  classification with self-supervised contrastive learning.
+\newblock In: Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition (CVPR); 2021. p. 14318--14328.
+
+\bibitem[\protect\citeauthoryear{Xu et~al.}{2025}]{xu2025mil}
+Xu H, Wang M, Shi D, Qin H, Zhang Y, Liu Z, et~al.
+\newblock When multiple instance learning meets foundation models: Advancing
+  histological whole slide image analysis.
+\newblock Medical Image Analysis. 2025;101:103456.
+\newblock \doi{10.1016/j.media.2025.103456}.
+
+\bibitem[\protect\citeauthoryear{Innani et~al.}{2026}]{innani2026aggregation}
+Innani S, Bell WR, Nasrallah MP, Baheti B, Bakas S.
+\newblock {AI}-driven {WHO} 2021 classification of gliomas based only on
+  {H\&E}-stained slides.
+\newblock Neuro-Oncology. 2026;28(1):282--296.
+\newblock \doi{10.1093/neuonc/noaf189}.
+
+\bibitem[\protect\citeauthoryear{Chen et~al.}{2024}]{chen2024aggregation}
+Chen S, Campanella G, Elmas A, Stock A, Zeng J, Polydorides AD, et~al.
+\newblock Benchmarking embedding aggregation methods in computational
+  pathology: a clinical data perspective [preprint].
+\newblock arXiv; 2024.
+\newblock {arXiv}:2407.07841.
+
+\bibitem[\protect\citeauthoryear{Ghaffari~Laleh
+  et~al.}{2022}]{ghaffarilaleh2022}
+Ghaffari~Laleh N, Muti HS, Loeffler CML, Echle A, Saldanha OL, Mahmood F,
+  et~al.
+\newblock Benchmarking weakly-supervised deep learning pipelines for whole
+  slide classification in computational pathology.
+\newblock Medical Image Analysis. 2022;79:102474.
+\newblock \doi{10.1016/j.media.2022.102474}.
+
+\bibitem[\protect\citeauthoryear{Yu et~al.}{2023}]{yu2023patientlevel}
+Yu H, Mohammed FO, Abdel~Hamid M, Yang F, Kassim YM, Mohamed AO, et~al.
+\newblock Patient-level performance evaluation of a smartphone-based malaria
+  diagnostic application.
+\newblock Malaria Journal. 2023;22:33.
+\newblock \doi{10.1186/s12936-023-04446-0}.
+
+\bibitem[\protect\citeauthoryear{Abdel~Hamid
+  et~al.}{2024}]{abdelhamid2024milab}
+Abdel~Hamid MM, Mohamed AO, Mohammed FO, Elaagip A, Mustafa SA, Elfaki T,
+  et~al.
+\newblock Diagnostic accuracy of an automated microscope solution ({miLab}) in
+  detecting malaria parasites in symptomatic patients at point-of-care in
+  {Sudan}: a case-control study.
+\newblock Malaria Journal. 2024;23:200.
+\newblock \doi{10.1186/s12936-024-05029-3}.
+
+\bibitem[\protect\citeauthoryear{Torres et~al.}{2018}]{torres2018autoscope}
+Torres K, Bachman CM, Delahunt CB, Alarcon~Baldeon J, Alava F, Gamboa~Vilela D,
+  et~al.
+\newblock Automated microscopy for routine malaria diagnosis: a field
+  comparison on {Giemsa}-stained blood films in {Peru}.
+\newblock Malaria Journal. 2018;17:339.
+\newblock \doi{10.1186/s12936-018-2493-0}.
+
+\bibitem[\protect\citeauthoryear{Manescu et~al.}{2020}]{manescu2020expert}
+Manescu P, Shaw MJ, Elmi M, Neary-Zajiczek L, Claveau R, Pawar V, et~al.
+\newblock Expert-level automated malaria diagnosis on routine blood films with
+  deep neural networks.
+\newblock American Journal of Hematology. 2020;95(8):883--891.
+\newblock \doi{10.1002/ajh.25827}.
+
+\bibitem[\protect\citeauthoryear{Delahunt
+  et~al.}{2019}]{delahunt2019patientlevel}
+Delahunt CB, Jaiswal MS, Horning MP, Janko S, Thompson CM, Kulhare S, et~al.
+\newblock Fully-automated patient-level malaria assessment on field-prepared
+  thin blood film microscopy images.
+\newblock In: 2019 IEEE Global Humanitarian Technology Conference (GHTC); 2019.
+
+\bibitem[\protect\citeauthoryear{Roberts et~al.}{2021}]{roberts2021pitfalls}
+Roberts M, Driggs D, Thorpe M, Gilbey J, Yeung M, Ursprung S, et~al.
+\newblock Common pitfalls and recommendations for using machine learning to
+  detect and prognosticate for {COVID-19} using chest radiographs and {CT}
+  scans.
+\newblock Nature Machine Intelligence. 2021;3(3):199--217.
+\newblock \doi{10.1038/s42256-021-00307-0}.
+
+\bibitem[\protect\citeauthoryear{Varoquaux and
+  Cheplygina}{2022}]{varoquaux2022}
+Varoquaux G, Cheplygina V.
+\newblock Machine learning for medical imaging: methodological failures and
+  recommendations for the future.
+\newblock npj Digital Medicine. 2022;5(1):48.
+\newblock \doi{10.1038/s41746-022-00592-y}.
+
+\bibitem[\protect\citeauthoryear{Kapoor and
+  Narayanan}{2023}]{kapoor2023leakage}
+Kapoor S, Narayanan A.
+\newblock Leakage and the reproducibility crisis in machine-learning-based
+  science.
+\newblock Patterns. 2023;4(9):100804.
+\newblock \doi{10.1016/j.patter.2023.100804}.
+
+\bibitem[\protect\citeauthoryear{Maier-Hein
+  et~al.}{2024}]{maierhein2024metrics}
+Maier-Hein L, Reinke A, Godau P, Tizabi MD, Buettner F, Christodoulou E, et~al.
+\newblock Metrics reloaded: recommendations for image analysis validation.
+\newblock Nature Methods. 2024;21(2):195--212.
+\newblock \doi{10.1038/s41592-023-02151-z}.
+
+\bibitem[\protect\citeauthoryear{Haibe-Kains et~al.}{2020}]{haibekains2020}
+Haibe-Kains B, Adam GA, Hosny A, Khodakarami F, {Massive Analysis Quality
+  Control (MAQC) Society Board of Directors}, Waldron L, et~al.
+\newblock Transparency and reproducibility in artificial intelligence.
+\newblock Nature. 2020;586(7829):E14--E16.
+\newblock \doi{10.1038/s41586-020-2766-y}.
+
+\bibitem[\protect\citeauthoryear{McDermott et~al.}{2021}]{mcdermott2021}
+McDermott MBA, Wang S, Marinsek N, Ranganath R, Foschini L, Ghassemi M.
+\newblock Reproducibility in machine learning for health research: still a ways
+  to go.
+\newblock Science Translational Medicine. 2021;13(586):eabb1655.
+\newblock \doi{10.1126/scitranslmed.abb1655}.
+
+\bibitem[\protect\citeauthoryear{Fell et~al.}{2022}]{fell2022}
+Fell C, Mohammadi M, Morrison D, Arandjelovi{\'c} O, Caie P, Harris-Birtill D.
+\newblock Reproducibility of deep learning in digital pathology whole slide
+  image analysis.
+\newblock PLOS Digital Health. 2022;1(12):e0000145.
+\newblock \doi{10.1371/journal.pdig.0000145}.
+
+\bibitem[\protect\citeauthoryear{Botvinik-Nezer
+  et~al.}{2020}]{botviniknezer2020}
+Botvinik-Nezer R, Holzmeister F, Camerer CF, Dreber A, Huber J, Johannesson M,
+  et~al.
+\newblock Variability in the analysis of a single neuroimaging dataset by many
+  teams.
+\newblock Nature. 2020;582(7810):84--88.
+\newblock \doi{10.1038/s41586-020-2314-9}.
+
+\bibitem[\protect\citeauthoryear{Musgrave et~al.}{2020}]{musgrave2020}
+Musgrave K, Belongie S, Lim SN.
+\newblock A metric learning reality check.
+\newblock In: Computer Vision -- ECCV 2020; 2020.
+\newblock ArXiv:2003.08505.
+
+\bibitem[\protect\citeauthoryear{Li and Talwalkar}{2019}]{li2019nas}
+Li L, Talwalkar A.
+\newblock Random search and reproducibility for neural architecture search.
+\newblock In: Proceedings of the 35th Uncertainty in Artificial Intelligence
+  Conference. vol. 115 of Proceedings of Machine Learning Research; 2019. p.
+  367--377.
+
+\bibitem[\protect\citeauthoryear{Vickers and Elkin}{2006}]{vickers2006}
+Vickers AJ, Elkin EB.
+\newblock Decision curve analysis: a novel method for evaluating prediction
+  models.
+\newblock Medical Decision Making. 2006;26(6):565--574.
+\newblock \doi{10.1177/0272989X06295361}.
+
+\bibitem[\protect\citeauthoryear{Nosek et~al.}{2018}]{nosek2018preregistration}
+Nosek BA, Ebersole CR, DeHaven AC, Mellor DT.
+\newblock The preregistration revolution.
+\newblock Proceedings of the National Academy of Sciences of the United States
+  of America. 2018;115(11):2600--2606.
+\newblock \doi{10.1073/pnas.1708274114}.
+
+\bibitem[\protect\citeauthoryear{Sounderajah
+  et~al.}{2025}]{sounderajah2025stardai}
+Sounderajah V, Guni A, Liu X, Collins GS, Karthikesalingam A, Markar SR, et~al.
+\newblock The {STARD-AI} reporting guideline for diagnostic accuracy studies
+  using artificial intelligence.
+\newblock Nature Medicine. 2025;31(10):3283--3289.
+\newblock \doi{10.1038/s41591-025-03953-8}.
+
+\bibitem[\protect\citeauthoryear{Bossuyt et~al.}{2015}]{bossuyt2015stard}
+Bossuyt PM, Reitsma JB, Bruns DE, Gatsonis CA, Glasziou PP, Irwig L, et~al.
+\newblock {STARD} 2015: an updated list of essential items for reporting
+  diagnostic accuracy studies.
+\newblock BMJ. 2015;351:h5527.
+\newblock \doi{10.1136/bmj.h5527}.
+
+\bibitem[\protect\citeauthoryear{Mongan et~al.}{2020}]{mongan2020claim}
+Mongan J, Moy L, Kahn CE.
+\newblock Checklist for Artificial Intelligence in Medical Imaging ({CLAIM}): A
+  Guide for Authors and Reviewers.
+\newblock Radiology: Artificial Intelligence. 2020;2(2):e200029.
+\newblock \doi{10.1148/ryai.2020200029}.
+
+\bibitem[\protect\citeauthoryear{Tejani et~al.}{2024}]{tejani2024claim}
+Tejani AS, Klontzas ME, Gatti AA, Mongan JT, Moy L, Park SH, et~al.
+\newblock Checklist for Artificial Intelligence in Medical Imaging ({CLAIM}):
+  2024 Update.
+\newblock Radiology: Artificial Intelligence. 2024;6(4):e240300.
+\newblock \doi{10.1148/ryai.240300}.
+
+\bibitem[\protect\citeauthoryear{Collins et~al.}{2024}]{collins2024tripod}
+Collins GS, Moons KGM, Dhiman P, Riley RD, Beam AL, Van~Calster B, et~al.
+\newblock {TRIPOD+AI} statement: updated guidance for reporting clinical
+  prediction models that use regression or machine learning methods.
+\newblock BMJ. 2024;385:e078378.
+\newblock \doi{10.1136/bmj-2023-078378}.
+
+\bibitem[\protect\citeauthoryear{Ransohoff and
+  Feinstein}{1978}]{ransohoff1978spectrum}
+Ransohoff DF, Feinstein AR.
+\newblock Problems of spectrum and bias in evaluating the efficacy of
+  diagnostic tests.
+\newblock New England Journal of Medicine. 1978;299(17):926--930.
+\newblock \doi{10.1056/NEJM197810262991705}.
+
+\bibitem[\protect\citeauthoryear{Berger}{1982}]{berger1982iut}
+Berger RL.
+\newblock Multiparameter hypothesis testing and acceptance sampling.
+\newblock Technometrics. 1982;24(4):295--300.
+\newblock \doi{10.2307/1267823}.
+
+\bibitem[\protect\citeauthoryear{McNemar}{1947}]{mcnemar1947}
+McNemar Q.
+\newblock Note on the sampling error of the difference between correlated
+  proportions or percentages.
+\newblock Psychometrika. 1947;12(2):153--157.
+\newblock \doi{10.1007/BF02295996}.
+
+\bibitem[\protect\citeauthoryear{Tango}{1998}]{tango1998}
+Tango T.
+\newblock Equivalence test and confidence interval for the difference in
+  proportions for the paired-sample design.
+\newblock Statistics in Medicine. 1998;17(8):891--908.
+\newblock
+  \doi{10.1002/(SICI)1097-0258(19980430)17:8<891::AID-SIM780>3.0.CO;2-B}.
+
+\bibitem[\protect\citeauthoryear{Efron and
+  Tibshirani}{1993}]{efron1993bootstrap}
+Efron B, Tibshirani RJ.
+\newblock An Introduction to the Bootstrap.
+\newblock No.~57 in Monographs on Statistics and Applied Probability. New York:
+  Chapman \& Hall; 1993.
+
+\bibitem[\protect\citeauthoryear{Nam}{1997}]{nam1997}
+Nam JM.
+\newblock Establishing equivalence of two treatments and sample size
+  requirements in matched-pairs design.
+\newblock Biometrics. 1997;53(4):1422--1430.
+
+\bibitem[\protect\citeauthoryear{Liu et~al.}{2002}]{liu2002}
+Liu JP, Hsueh HM, Hsieh E, Chen JJ.
+\newblock Tests for equivalence or non-inferiority for paired binary data.
+\newblock Statistics in Medicine. 2002;21(2):231--245.
+\newblock \doi{10.1002/sim.1012}.
+
+\bibitem[\protect\citeauthoryear{Lu and Bean}{1995}]{lubean1995}
+Lu Y, Bean JA.
+\newblock On the sample size for one-sided equivalence of sensitivities based
+  upon {McNemar}'s test.
+\newblock Statistics in Medicine. 1995;14(16):1831--1839.
+\newblock \doi{10.1002/sim.4780141611}.
+
+\bibitem[\protect\citeauthoryear{Clopper and
+  Pearson}{1934}]{clopper1934binomial}
+Clopper CJ, Pearson ES.
+\newblock The use of confidence or fiducial limits illustrated in the case of
+  the binomial.
+\newblock Biometrika. 1934;26(4):404--413.
+\newblock \doi{10.1093/biomet/26.4.404}.
+
+\bibitem[\protect\citeauthoryear{DeLong et~al.}{1988}]{delong1988roc}
+DeLong ER, DeLong DM, Clarke-Pearson DL.
+\newblock Comparing the areas under two or more correlated receiver operating
+  characteristic curves: a nonparametric approach.
+\newblock Biometrics. 1988;44(3):837--845.
+
+\bibitem[\protect\citeauthoryear{Liang and Zeger}{1986}]{liang1986gee}
+Liang KY, Zeger SL.
+\newblock Longitudinal data analysis using generalized linear models.
+\newblock Biometrika. 1986;73(1):13--22.
+\newblock \doi{10.1093/biomet/73.1.13}.
+
+\bibitem[\protect\citeauthoryear{Mancl and DeRouen}{2001}]{mancl2001gee}
+Mancl LA, DeRouen TA.
+\newblock A covariance estimator for {GEE} with improved small-sample
+  properties.
+\newblock Biometrics. 2001;57(1):126--134.
+\newblock \doi{10.1111/j.0006-341x.2001.00126.x}.
+
+\bibitem[\protect\citeauthoryear{Guo et~al.}{2017}]{guo2017calibration}
+Guo C, Pleiss G, Sun Y, Weinberger KQ.
+\newblock On Calibration of Modern Neural Networks.
+\newblock In: Proceedings of the 34th International Conference on Machine
+  Learning. vol.~70 of Proceedings of Machine Learning Research. PMLR; 2017. p.
+  1321--1330.
+\newblock Available from: \url{https://proceedings.mlr.press/v70/guo17a.html}.
+
+\bibitem[\protect\citeauthoryear{Zadrozny and Elkan}{2002}]{zadrozny2002}
+Zadrozny B, Elkan C.
+\newblock Transforming classifier scores into accurate multiclass probability
+  estimates.
+\newblock In: Proceedings of the Eighth ACM SIGKDD International Conference on
+  Knowledge Discovery and Data Mining (KDD '02). New York, NY, USA: ACM; 2002.
+  p. 694--699.
+
+\bibitem[\protect\citeauthoryear{Van~Calster et~al.}{2019}]{vancalster2019}
+Van~Calster B, McLernon DJ, van Smeden M, Wynants L, Steyerberg EW.
+\newblock Calibration: the {Achilles} heel of predictive analytics.
+\newblock BMC Medicine. 2019;17:230.
+\newblock \doi{10.1186/s12916-019-1466-7}.
+
+\bibitem[\protect\citeauthoryear{Brier}{1950}]{brier1950}
+Brier GW.
+\newblock Verification of forecasts expressed in terms of probability.
+\newblock Monthly Weather Review. 1950;78(1):1--3.
+\newblock \doi{10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2}.
+
+\bibitem[\protect\citeauthoryear{Altman and Bland}{1994}]{altman1994predictive}
+Altman DG, Bland JM.
+\newblock Diagnostic tests 2: Predictive values.
+\newblock BMJ. 1994;309(6947):102.
+\newblock \doi{10.1136/bmj.309.6947.102}.
+
+\bibitem[\protect\citeauthoryear{Dhorda et~al.}{2020}]{dhorda2020harmonization}
+Dhorda M, Ba EH, Baird JK, Barnwell J, Bell D, Carter JY, et~al.
+\newblock Towards harmonization of microscopy methods for malaria clinical
+  research studies.
+\newblock Malaria Journal. 2020;19(1):324.
+\newblock \doi{10.1186/s12936-020-03352-z}.
+
+\bibitem[\protect\citeauthoryear{Deng et~al.}{2026}]{deng2026fuzzymoe}
+Deng X, Hu P, Herget T, Tan F, Zhu X, Zhang J, et~al.
+\newblock Fuzzy mixture-of-experts aggregation for organoid identification with
+  multiscale state space features.
+\newblock IEEE Transactions on Fuzzy Systems. 2026;34(1):324--335.
+\newblock \doi{10.1109/TFUZZ.2025.3622935}.
+
+\bibitem[\protect\citeauthoryear{Deng et~al.}{2026}]{deng2026orgline}
+Deng X, Hao X, Herget T, Gao M, Winkel M, Tan F, et~al.
+\newblock {OrgLine}: a versatile pipeline for organoid morphometry using
+  detector-guided prompts.
+\newblock Cell Reports Methods. 2026;6(8):101482.
+\newblock \doi{10.1016/j.crmeth.2026.101482}.
+
+\end{thebibliography}

@@ -1,0 +1,23 @@
+{
+ "checkpoint": "yolov8x",
+ "checkpoint_sha256": "8f014a52219f3efb9ca2ac1e525c28c7f3e30a784cec397337711860e01727c7",
+ "conf_floor": 0.001,
+ "nms": "none",
+ "iou": null,
+ "imgsz": 640,
+ "n_images": 4507,
+ "n_detections": 3827086,
+ "content_sha256": "0c5b8ff2ee482495e2e520164d51dd016a90c05fa5d736cdd9a1e704160ca47b",
+ "software": {
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "pyarrow": "21.0.0",
+  "scipy": "1.13.1",
+  "sklearn": "1.6.1",
+  "torch": "2.7.1+cu118",
+  "ultralytics": "8.4.127"
+ },
+ "seed": 0,
+ "created_utc": "2026-09-01T18:40:02+00:00"
+}

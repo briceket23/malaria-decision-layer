@@ -1,0 +1,8 @@
+  rtdetr   identical=True  boxes 1,352,400 vs 1,352,400  fields 4508 vs 4508
+  yolov5x  identical=False  boxes 9,524,755 vs 8,576,004  fields 4508 vs 4508
+  yolov8x  identical=True  boxes 3,827,086 vs 3,827,086  fields 4507 vs 4507
+
+  yolov5x: only in A 948,751 (max score 0.942395031452179), only in B 0 (max score None)
+  pure truncation: arm B's boxes are a subset of arm A's
+  17 changed calls on yolov5x; field detail in changed_fields.csv
+wrote D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\results_reviewer\caparm\summary.json

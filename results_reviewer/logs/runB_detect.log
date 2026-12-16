@@ -1,0 +1,224 @@
+==============================================================================
+ run_experiment.py --- the experiment, start to finish
+==============================================================================
+  mag       3.0.1  build 74e42cdb83
+  stages    detect
+  max_det   6,580
+  archive   D:\malariaaggregation\malaria_france_data_set\Plasmodium-v1.zip\Plasmodium-v1
+
+--- detect -------------------------------------------------------------------
+  detection cap: mag.detect.MAX_DET 3,000 -> 6,580
+  A declared property of the detection stage. A cache built at one cap
+  is not interchangeable with a cache built at another, and the
+  manifest's content hash does not record it --- so it is recorded in
+  run_state.json and in the capMaxDet macro.
+mag 3.0.1  build 74e42cdb83  from D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\vendor\mag3.0.1\src\mag
+
+=== rtdetr ===
+  9 classes, sha 6b5df5bfc433, format ultralytics
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 5 reusable, 165 to infer
+  10/165 smears  (23.4/min, ~6.6 min left)
+  20/165 smears  (24.7/min, ~5.9 min left)
+  30/165 smears  (21.4/min, ~6.3 min left)
+  40/165 smears  (20.7/min, ~6.0 min left)
+  50/165 smears  (20.8/min, ~5.5 min left)
+  60/165 smears  (21.4/min, ~4.9 min left)
+  70/165 smears  (21.4/min, ~4.4 min left)
+  80/165 smears  (22.3/min, ~3.8 min left)
+  90/165 smears  (22.1/min, ~3.4 min left)
+  100/165 smears  (22.6/min, ~2.9 min left)
+  110/165 smears  (22.4/min, ~2.5 min left)
+  120/165 smears  (22.4/min, ~2.0 min left)
+  130/165 smears  (22.9/min, ~1.5 min left)
+  140/165 smears  (23.2/min, ~1.1 min left)
+  150/165 smears  (23.4/min, ~0.6 min left)
+  160/165 smears  (22.9/min, ~0.2 min left)
+  165/165 smears  (23.0/min, ~0.0 min left)
+  cached 1,352,400 detections; 4,508 of 4,508 fields produced at least one box, across 170 smears
+
+=== yolov5x ===
+  9 classes, sha 1810d0797ed0, format yolov5-repo
+  ! format guard: yolov5 declares 'ultralytics' but its pickled model class is 'yolov5-repo'.
+    Using the class. mag decides the format by whether an unpickle
+    raises, and something earlier in this process already imported
+    the yolov5 modules, which prevents the raise. Loading a v5
+    pickle through ultralytics' YOLO returns garbage.
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 0 reusable, 170 to infer
+python : YOLOv5  2026-8-25 Python-3.9.13 torch-2.7.1+cu118 CUDA:0 (NVIDIA GeForce RTX 4050 Laptop GPU, 6140MiB)
+Au caractère Ligne:1 : 1
++ python "$V3\analysis\run_experiment.py" --root $A --stages detect --s ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (YOLOv5  2026-8-...p GPU, 6140MiB):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Fusing layers... 
+Model summary: 567 layers, 86271646 parameters, 0 gradients, 204.8 GFLOPs
+Adding AutoShape... 
+  10/170 smears  (39.2/min, ~4.1 min left)
+  20/170 smears  (44.4/min, ~3.4 min left)
+  30/170 smears  (45.2/min, ~3.1 min left)
+  40/170 smears  (36.2/min, ~3.6 min left)
+  50/170 smears  (35.8/min, ~3.3 min left)
+  60/170 smears  (36.0/min, ~3.1 min left)
+  70/170 smears  (35.8/min, ~2.8 min left)
+  80/170 smears  (36.5/min, ~2.5 min left)
+  90/170 smears  (37.0/min, ~2.2 min left)
+  100/170 smears  (36.3/min, ~1.9 min left)
+  110/170 smears  (35.9/min, ~1.7 min left)
+  120/170 smears  (35.9/min, ~1.4 min left)
+  130/170 smears  (35.9/min, ~1.1 min left)
+  140/170 smears  (36.5/min, ~0.8 min left)
+  150/170 smears  (36.4/min, ~0.5 min left)
+  160/170 smears  (36.0/min, ~0.3 min left)
+  170/170 smears  (36.2/min, ~0.0 min left)
+  (recorded in results\stage_failures.json)
+
+  BadInput: 16,844 detections have a non-positive width or height
+
+--- recovery -----------------------------------------------------------------
+  mag refused the cache AS IT WAS WRITTEN, which means the
+  inference already happened: every shard is on disk under
+  data\test-zoom\_shards.
+  Filtering the shards and re-assembling from them recovers
+  the pass without spending the GPU again.
+
+  ! yolov5x: 16,844 of 7,068,626 boxes have w <= 0 or h <= 0 (0.238%),
+    over 3,398 fields. By class: RBC 16,827, platelet 15, WBC 2
+    their scores run 0.001 to 0.04503 (median 0.002609); 0 above 0.25.
+    A zero-area box is invisible to suppression and would survive the
+    matched condition unchallenged, so it cannot enter the factorial.
+    Excluded, and written to excluded_geometry_yolov5x.parquet with this
+    accounting, so the exclusion is reported rather than silent.
+    re-assembled yolov5x: 7,051,782 detections over 4,508 fields
+
+  repaired. Calling mag again: assembled checkpoints are
+  skipped by resume, and any checkpoint it never reached runs now.
+
+  EXPECT A LONG SILENCE HERE. mag re-assembles EVERY checkpoint on
+  this call --- concatenating 8,404,182 rows, validating them, writing
+  the table and hashing what it wrote --- and prints nothing while it
+  does. On a cache this size that is minutes of pure disk and memory
+  work with no progress line. It is not hung. run_all.py prints a
+  heartbeat every minute so the difference is visible.
+mag 3.0.1  build 74e42cdb83  from D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\vendor\mag3.0.1\src\mag
+
+=== rtdetr ===
+  9 classes, sha 6b5df5bfc433, format ultralytics
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 170 reusable, 0 to infer
+  cached 1,352,400 detections; 4,508 of 4,508 fields produced at least one box, across 170 smears
+
+=== yolov5x ===
+  ! format guard: yolov5 declares 'ultralytics' but its pickled model class is 'yolov5-repo'.
+    Using the class. mag decides the format by whether an unpickle
+    raises, and something earlier in this process already imported
+    the yolov5 modules, which prevents the raise. Loading a v5
+    pickle through ultralytics' YOLO returns garbage.
+  9 classes, sha 1810d0797ed0, format yolov5-repo
+  ! format guard: yolov5 declares 'ultralytics' but its pickled model class is 'yolov5-repo'.
+    Using the class. mag decides the format by whether an unpickle
+    raises, and something earlier in this process already imported
+    the yolov5 modules, which prevents the raise. Loading a v5
+    pickle through ultralytics' YOLO returns garbage.
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 170 reusable, 0 to infer
+  cached 7,051,782 detections; 4,508 of 4,508 fields produced at least one box, across 170 smears
+
+=== yolov8x ===
+  9 classes, sha 8f014a52219f, format ultralytics
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 0 reusable, 170 to infer
+  10/170 smears  (23.6/min, ~6.8 min left)
+  20/170 smears  (28.4/min, ~5.3 min left)
+  30/170 smears  (29.5/min, ~4.7 min left)
+  40/170 smears  (24.4/min, ~5.3 min left)
+  50/170 smears  (24.3/min, ~4.9 min left)
+  60/170 smears  (24.7/min, ~4.5 min left)
+  70/170 smears  (24.7/min, ~4.0 min left)
+  80/170 smears  (25.5/min, ~3.5 min left)
+  90/170 smears  (26.0/min, ~3.1 min left)
+  100/170 smears  (25.6/min, ~2.7 min left)
+  110/170 smears  (25.4/min, ~2.4 min left)
+  120/170 smears  (25.7/min, ~1.9 min left)
+  130/170 smears  (25.8/min, ~1.5 min left)
+  140/170 smears  (26.4/min, ~1.1 min left)
+  150/170 smears  (26.5/min, ~0.8 min left)
+  160/170 smears  (26.3/min, ~0.4 min left)
+  170/170 smears  (26.6/min, ~0.0 min left)
+  (recorded in results\stage_failures.json)
+
+  BadInput: 6,718 detections have a non-positive width or height
+
+--- recovery -----------------------------------------------------------------
+  mag refused the cache AS IT WAS WRITTEN, which means the
+  inference already happened: every shard is on disk under
+  data\test-zoom\_shards.
+  Filtering the shards and re-assembling from them recovers
+  the pass without spending the GPU again.
+
+  ! yolov8x: 6,718 of 2,928,770 boxes have w <= 0 or h <= 0 (0.229%),
+    over 4,279 fields. By class: RBC 6,718
+    their scores run 0.001004 to 0.02696 (median 0.003885); 0 above 0.25.
+    A zero-area box is invisible to suppression and would survive the
+    matched condition unchallenged, so it cannot enter the factorial.
+    Excluded, and written to excluded_geometry_yolov8x.parquet with this
+    accounting, so the exclusion is reported rather than silent.
+    re-assembled yolov8x: 2,922,052 detections over 4,507 fields
+
+  repaired. Calling mag again: assembled checkpoints are
+  skipped by resume, and any checkpoint it never reached runs now.
+
+  EXPECT A LONG SILENCE HERE. mag re-assembles EVERY checkpoint on
+  this call --- concatenating 11,326,234 rows, validating them, writing
+  the table and hashing what it wrote --- and prints nothing while it
+  does. On a cache this size that is minutes of pure disk and memory
+  work with no progress line. It is not hung. run_all.py prints a
+  heartbeat every minute so the difference is visible.
+mag 3.0.1  build 74e42cdb83  from D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\vendor\mag3.0.1\src\mag
+
+=== rtdetr ===
+  9 classes, sha 6b5df5bfc433, format ultralytics
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 170 reusable, 0 to infer
+  cached 1,352,400 detections; 4,508 of 4,508 fields produced at least one box, across 170 smears
+
+=== yolov5x ===
+  ! format guard: yolov5 declares 'ultralytics' but its pickled model class is 'yolov5-repo'.
+    Using the class. mag decides the format by whether an unpickle
+    raises, and something earlier in this process already imported
+    the yolov5 modules, which prevents the raise. Loading a v5
+    pickle through ultralytics' YOLO returns garbage.
+  9 classes, sha 1810d0797ed0, format yolov5-repo
+  ! format guard: yolov5 declares 'ultralytics' but its pickled model class is 'yolov5-repo'.
+    Using the class. mag decides the format by whether an unpickle
+    raises, and something earlier in this process already imported
+    the yolov5 modules, which prevents the raise. Loading a v5
+    pickle through ultralytics' YOLO returns garbage.
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 170 reusable, 0 to infer
+  cached 7,051,782 detections; 4,508 of 4,508 fields produced at least one box, across 170 smears
+
+=== yolov8x ===
+  9 classes, sha 8f014a52219f, format ultralytics
+  image size 640 (from the checkpoint's training arguments)
+  batch 2 for NVIDIA GeForce RTX 4050 Laptop GPU, 6.4 GB
+  170 smears, 4,508 fields; 170 reusable, 0 to infer
+  cached 2,922,052 detections; 4,507 of 4,508 fields produced at least one box, across 170 smears
+
+copied the patient table beside the cache
+
+--- geometry -----------------------------------------------------------------
+  no box has a non-positive width or height
+
+--- done ---------------------------------------------------------------------
+  detect       rc=0  1469.2s

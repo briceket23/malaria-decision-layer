@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use this software or its analysis outputs, please cite the article below."
+title: "Decision-layer reanalysis of automated malaria microscopy: analysis code, engine and results"
+abstract: >-
+  Analysis code, the mag analysis engine (3.0.1, with the 3.0.0 build that
+  produced the reported results kept for reference), stored results and manuscript
+  sources for a secondary reanalysis of the public Plasmodium-v1 archive,
+  measuring how patient-level calls change across downstream inference
+  configurations with a released detector's output held fixed.
+type: software
+license: MIT
+repository-code: "https://github.com/briceket23/malaria-decision-layer"
+authors:
+  - family-names: "Fomazou Tchinda"
+    given-names: "Cyrille Brice"
+    email: "fomazou_tchinda@enspd-udo.cm"
+    orcid: "https://orcid.org/0009-0005-5176-3934"
+    affiliation: "Laboratory of Methods, National Higher Polytechnic School of Douala, University of Douala, Cameroon"
+  - family-names: "Offole"
+    given-names: "Florence"
+    affiliation: "Laboratory of Mechanics and Materials (LaMM), National Higher Polytechnic School of Douala, University of Douala, Cameroon"
+  - family-names: "Essola"
+    given-names: "Dieudonne"
+    affiliation: "Laboratory of Mechanics and Materials (LaMM), National Higher Polytechnic School of Douala, University of Douala, Cameroon"
+  - family-names: "Onana Akoa"
+    given-names: "Francois Anicet"
+    affiliation: "Faculty of Health Sciences, Catholic University of Central Africa, Yaounde, Cameroon"
+preferred-citation:
+  type: article
+  title: >-
+    From Detector Checkpoints to Patient-Level Calls: Inference Configuration
+    and Reproducibility in Automated Malaria Microscopy
+  authors:
+    - family-names: "Fomazou Tchinda"
+      given-names: "Cyrille Brice"
+    - family-names: "Offole"
+      given-names: "Florence"
+    - family-names: "Essola"
+      given-names: "Dieudonne"
+    - family-names: "Onana Akoa"
+      given-names: "Francois Anicet"
+  year: 2026
+  # Journal, volume and DOI to be added on acceptance.
+references:
+  - type: data
+    title: "Plasmodium-v1"
+    doi: "10.5281/zenodo.8358829"
+    license: CC-BY-4.0
+    notes: "Source dataset and detector weights reanalysed in this work."

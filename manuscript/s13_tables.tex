@@ -1,0 +1,8 @@
+% s13_tables.tex --- written by gen_tables.py. Do not edit.
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llllrrrr@{}}\toprule
+checkpoint & checkpoint SHA-256 & cache content SHA-256 & floor & imgsz & seed & fields$^{a}$ & detections \\ \midrule
+RT-DETR & \texttt{6b5df5bfc433} & \texttt{e170b0bef248} & 0.001 & 640 & 0 & 4,508 & 1,352,400 \\
+YOLOv5x & \texttt{1810d0797ed0} & \texttt{6e6f85743379} & 0.001 & 640 & 0 & 4,508 & 9,524,755 \\
+YOLOv8x & \texttt{8f014a52219f} & \texttt{0c5b8ff2ee48} & 0.001 & 640 & 0 & 4,507 & 3,827,086 \\
+\bottomrule\multicolumn{8}{@{}p{0.95\linewidth}@{}}{\footnotesize Test images; hashes truncated to their first 12 hexadecimal characters (full values in the manifests). $^{a}$Fields with at least one detection.}\end{tabular}\end{center}

@@ -1,0 +1,53 @@
+# commands:  manuscript, register, compare, check_overrides
+# date:      2026-12-16T06:06:33Z
+# git HEAD:  682a81c480c450c35dc6cb298470b3187faea3ee, plus the working-tree changes listed below (review pass against the verbatim comments)
+# python:    Python 3.9.25 (virtual environment with the requirements.txt pins)
+# platform:  Linux 6.18.44-fc-v2641 x86_64
+# git status --short (before these commands):
+#    M analysis/baseline_comparison.json
+#    M manuscript/MISSING_RESULTS.md
+#    M manuscript/additional_file_1.pdf
+#    M manuscript/additional_file_1.tex
+#    M manuscript/main_sn.pdf
+#    M manuscript/main_sn.tex
+#    M manuscript/outstanding.tex
+#   ?? verify/logs_v3.2/review_pass_verbatim.log
+=== python orchestrate.py manuscript
+built /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/main_sn.pdf
+built /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/additional_file_1.pdf
+exit 0
+=== python orchestrate.py register
+  manuscript   /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/main_sn.tex
+  macros called 194
+    resolved    194
+    outstanding 0
+  LaTeX hazards         2 (0 unhandled)
+    handled   specBrierFormula: 1 bare '^'
+    handled   specCalSentence: 1 bare '^'
+  wrote /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/MISSING_RESULTS.md and /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/outstanding.tex
+exit 0
+=== python orchestrate.py compare
+  macro layer: /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/archive.tex
+  macro layer: /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/tables.tex
+  macro layer: /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/results.tex
+  macro layer: /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/revision.tex
+baseline version f2bb184603a8905c09c37e505d4fd9a1ee610c838ee5bb67c005558a749d8568  frozen 2026-09-01T07:20:23+00:00
+identical 10212   tolerance 0   approved 0   unexpected 0   CONSEQUENTIAL 0   added 13   removed 0
+
+added (new quantities, not in the baseline): macro.srcCompanionSentence, macro.srcSensB, macro.srcSensC, macro.srcSensN, macro.srcSensP, macro.srcSensTangoLower, macro.srcSpecB, macro.srcSpecC, macro.srcSpecN, macro.srcSpecP, macro.srcSpecTangoLower, macro.r0Threshold, macro.r0ThresholdSource
+
+wrote baseline_comparison.json
+
+VERDICT: current build reproduces the frozen completed results within tolerance.
+exit 0
+=== python analysis/check_overrides.py --dir manuscript
+35 overrides checked, 0 changing a numeral
+VERDICT: no override changes a number.
+exit 0
+=== LaTeX errors / undefined
+manuscript/main_sn.log:0
+manuscript/additional_file_1.log:0
+manuscript/main_sn.log:0
+manuscript/additional_file_1.log:0
+manuscript/additional_file_1.log:Output written on additional_file_1.pdf (35 pages, 528936 bytes).
+manuscript/main_sn.log:Output written on main_sn.pdf (45 pages, 546353 bytes).

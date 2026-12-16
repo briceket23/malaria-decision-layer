@@ -1,0 +1,23 @@
+# command:   python orchestrate.py register
+# date:      2026-12-14T11:32:59Z
+# git HEAD:  a4cab7e7a1e86f3999056451c0adfed395d83293, plus the working-tree changes listed below
+# python:    Python 3.9.25 (virtual environment with the requirements.txt pins)
+# packages:  
+# platform:  Linux 6.18.44-fc-v1607 x86_64
+# git status --short (before this command):
+#    M analysis/baseline_comparison.json
+#    M verify/logs_v3.2/check.log
+#    M verify/logs_v3.2/compare.log
+#    M verify/logs_v3.2/test.log
+# ---------------------------------------------------------------
+$ /tmp/claude-0/s/926264998936/scratchpad/venv39/bin/python /tmp/claude-0/s/926264998936/scratchpad/work/analysis/missing_results.py --manuscript /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/main_sn.tex --macros /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/archive.tex /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/tables.tex /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/results.tex /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/revision.tex /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/ontology.tex /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/confusion.tex /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/environment.tex /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/overrides.tex /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/bmc_extra_macros.tex /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/gee.tex /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/localrun.tex /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/reviewer.tex /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/revision_prose.tex /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/supp_generated.tex /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/selection.tex --known /tmp/claude-0/s/926264998936/scratchpad/work/analysis/results_keys.txt --md /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/MISSING_RESULTS.md --tex /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/outstanding.tex   (cwd: /tmp/claude-0/s/926264998936/scratchpad/work/analysis)
+  manuscript   /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/main_sn.tex
+  macros called 193
+    resolved    193
+    outstanding 0
+  LaTeX hazards         2 (0 unhandled)
+    handled   specBrierFormula: 1 bare '^'
+    handled   specCalSentence: 1 bare '^'
+  wrote /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/MISSING_RESULTS.md and /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/outstanding.tex
+# ---------------------------------------------------------------
+# exit code: 0

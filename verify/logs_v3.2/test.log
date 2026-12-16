@@ -1,0 +1,321 @@
+# command:   python orchestrate.py test
+# date:      2026-12-14T11:32:57Z
+# git HEAD:  a4cab7e7a1e86f3999056451c0adfed395d83293, plus the working-tree changes listed below
+# python:    Python 3.9.25 (virtual environment with the requirements.txt pins)
+# packages:  
+# platform:  Linux 6.18.44-fc-v1607 x86_64
+# git status --short (before this command):
+#    M verify/logs_v3.2/check.log
+# ---------------------------------------------------------------
+$ /tmp/claude-0/s/926264998936/scratchpad/venv39/bin/python /tmp/claude-0/s/926264998936/scratchpad/work/analysis/test_revision_analyses.py   (cwd: /tmp/claude-0/s/926264998936/scratchpad/work/analysis)
+
+Wilson interval
+  [ok ] 47/54 lower ~ 0.756
+  [ok ] 47/54 upper ~ 0.936
+  [ok ] 0/54 lower is 0
+  [ok ] 0/54 upper positive
+
+exact one-sided McNemar
+  [ok ] b=47,c=0 gives 0.5^47
+  [ok ] matches the manuscript's 7.1e-15 order
+  [ok ] b=0,c=4 gives 1.0
+  [ok ] 4 discordant pairs cannot reach 0.05
+  [ok ] 5 discordant pairs can
+  [ok ] minimum rejecting b at n=47 is 30
+
+Tango one-sided lower bound
+  [ok ] b=0,c=4,N=116 lower ~ -0.075 (manuscript -7.5pp)
+  [ok ] bound sits below the point estimate
+  [ok ] b=47,c=0,N=54 lower is large and positive
+  [ok ] two-sided score interval brackets the point estimate 0.870
+  [ok ] two-sided lower is below the one-sided lower
+  [ok ] score stat decreasing in delta
+
+Monte-Carlo p convention
+  [ok ] (1+0)/(1+50) cannot say <0.0001
+  [ok ] B=10000 floor is ~1e-4
+
+macro emission guard
+  [ok ] percent is escaped
+  [ok ] bare % refused
+  [ok ] unbalanced braces refused
+
+spans on a fixture
+  factorial: /tmp/tmprp7al5qe/factorial.csv (7 cells)
+  [ok ] spans runs
+  [ok ] rule span recheck 50.0
+  [ok ] exR6 span 15.0
+  [ok ] composition names R4 and R6
+  [ok ] oracle excluded from marginals
+  [ok ] cellwise Wilson table produced
+
+spans refuses an engine disagreement
+  factorial: /tmp/tmpzw3qo7mb/factorial.csv (7 cells)
+DISAGREE spans: engine rule_spread 0.99 vs recheck 0.5000
+  [ok ] EXIT_DISAGREE on a mismatched engine spread
+
+symmetric permutation nulls on constructed grids
+  predictions: /tmp/tmpu5yrbbhm/predictions.csv (40 patients, 6 arms)
+  reference standard: predictions.csv column 'reference'
+  looked for factorial.csv in: /tmp/tmpu5yrbbhm/factorial.csv
+  [ok ] nulls runs
+  [ok ] B emitted
+  [ok ] a pure rule effect rejects under the rule null
+  [ok ] no checkpoint effect: checkpoint null does not reject
+  [ok ] null sentence names both constructions
+
+permutation optimisation is RNG/statistic preserving
+  [ok ] checkpoint exceedance count preserved
+  [ok ] rule exceedance count preserved
+  [ok ] checkpoint null mean preserved
+  [ok ] rule null mean preserved
+  [ok ] same seed returns identical summary
+  [ok ] non-finite input refused
+
+calibration references and geometry macros
+REFUSED  eceBins*: results.json calibration block carries no per-map binning; re-run `mag report` at >= the engine version that writes it
+  [ok ] calibration runs
+  [ok ] no-skill Brier at the cohort prevalence is 0.2167
+  [ok ] geometry runs
+  [ok ] geometry totals
+
+absent inputs are refused, not defaulted
+  looked for predictions.csv in: /tmp/tmpkpe033mp/predictions.csv
+REFUSED  nulls: predictions.csv not found or not in the expected `patient_id` + `<checkpoint>:<rule>` shape
+  [ok ] nulls refuses without predictions.csv
+  looked for geometry_exclusions.json in: /tmp/tmpkpe033mp/geometry_exclusions.json
+REFUSED  geometry: no geometry_exclusions.json (written by run_experiment.sanitise_geometry into the cache directory; pass --data <that directory>)
+  [ok ] geometry refuses without the exclusion record
+  looked for results.json in: /tmp/tmpkpe033mp/results.json
+  looked for patients.csv in: data/patients.csv, build/data/patients.csv, hb2/data/patients.csv, out/data/patients.csv
+REFUSED  reference standard: no reference column, no --truth, and no patients.csv under the data roots (--patients PATH)
+REFUSED  calibration: no cohort denominators in results.json and no reference standard to derive them from
+  [ok ] calibration refuses without denominators
+
+end-to-end on the build/ layout, no flags
+  factorial: build/results/factorial.csv (6 cells)
+  reference standard: build/data/patients.csv column 'species' (30 patients, 10 negative)
+  predictions: build/results/predictions.csv (30 patients, 6 arms)
+  reference standard: build/data/patients.csv column 'species' (30 patients, 10 negative)
+  predictions: build/results/predictions.csv (30 patients, 6 arms)
+  reference standard: build/data/patients.csv column 'species' (30 patients, 10 negative)
+  matched  spec: b=10 c=0 n=10 p=0.000977 tango_lower=+57.4pp
+  matched  sens: b=0 c=1 n=20 p=1 tango_lower=-19.6pp
+REFUSED  paired[source]: no --results-source given. Build the source condition on the SAME cache (no re-detection):  python run_experiment.py --root <archive> --stages analyse --condition source --out <cache dir> --results results_source --force-reconstruction
+  reference standard: build/data/patients.csv column 'species' (30 patients, 10 negative)
+REFUSED  eceBins*: results.json calibration block carries no per-map binning; re-run `mag report` at >= the engine version that writes it
+  looked for geometry_exclusions.json in: data/geometry_exclusions.json, build/data/geometry_exclusions.json, hb2/data/geometry_exclusions.json, out/data/geometry_exclusions.json
+REFUSED  geometry: no geometry_exclusions.json (written by run_experiment.sanitise_geometry into the cache directory; pass --data <that directory>)
+  familyGee derived from factorial.csv: 3 rules (R0, R4, R6)
+REFUSED  families: absent in results.json: familySweep, familySelectionNull --- re-run `mag report` at an engine version that writes the family sizes; do NOT type them
+REFUSED  registration: no registration file given/found (--registration registration.json)
+  cohort: build/data/patients.csv, 30 patients over 3 centres; identical species rows: 0 pair(s)
+wrote revision.tex (30 macro(s))
+  [ok ] `all` completes on the build/ layout
+  [ok ] emits spreadRuleExR6
+  [ok ] emits permRuleP
+  [ok ] emits recheckSpecB
+  [ok ] emits specDeltaCiScore
+  [ok ] emits brierNoSkill
+  [ok ] emits cohortDupCheck
+  [ok ] emits mainFactorialCiTable
+  [ok ] emits familyGee
+  [ok ] recheck b matches the engine (10 negatives corrected)
+  [ok ] recheck c is structurally zero against a degenerate comparator
+  [ok ] no-skill Brier at 20/30 prevalence is 0.2222
+  [ok ] familyGee derived from factorial.csv is 3
+== artefacts ==
+  results.json                 FOUND build/results/results.json
+  factorial.csv                FOUND build/results/factorial.csv
+  predictions.csv              FOUND build/results/predictions.csv
+  patients.csv                 FOUND build/data/patients.csv
+  looked for geometry_exclusions.json in: data/geometry_exclusions.json, build/data/geometry_exclusions.json, hb2/data/geometry_exclusions.json, out/data/geometry_exclusions.json
+  geometry_exclusions.json     absent
+== results.json structure (keys only) ==
+  confirmatory: dict[2]
+    checkpoint: str
+    mcnemar: dict[2]
+      b: int
+      c: int
+== predictions.csv columns ==
+  patient, rtdetr:R0, rtdetr:R4, rtdetr:R6, yolov8x:R0, yolov8x:R4, yolov8x:R6
+== patients.csv columns ==
+  patient_id, centre, species, partition, n_fields
+  [ok ] inspect runs
+
+ALL PASS
+$ /tmp/claude-0/s/926264998936/scratchpad/venv39/bin/python /tmp/claude-0/s/926264998936/scratchpad/work/analysis/test_gee_diagnostics.py   (cwd: /tmp/claude-0/s/926264998936/scratchpad/work/analysis)
+GEE working-correlation diagnostics
+  [ok ] all patient clusters contribute six observations
+  [ok ] additive model matrix full rank ((480, 4); rank 4)
+  [ok ] saturated interaction matrix full rank ((480, 6); rank 6)
+  [ok ] hand Fisher scoring converges
+  [ok ] hand Fisher agrees with statsmodels independence GEE (max |Δβ|=2.950e-10)
+  [ok ] full interaction coefficients invariant to working correlation (max |Δβ|=1.110e-15)
+  [ok ] both main working-correlation fits converge
+  [ok ] model column names remain identifiable
+ALL PASS
+$ /tmp/claude-0/s/926264998936/scratchpad/venv39/bin/python /tmp/claude-0/s/926264998936/scratchpad/work/analysis/test_baseline_tools.py   (cwd: /tmp/claude-0/s/926264998936/scratchpad/work/analysis)
+
+freeze
+  predictions: build/results/predictions.csv (20 patients, 2 arms)
+  reference standard: build/data/patients.csv column 'species' (20 patients, 8 negative)
+  looked for archive.tex in: archive.tex, manuscript/archive.tex, results/archive.tex, build/results/archive.tex, hb2/results/archive.tex, out/results/archive.tex
+  looked for tables.tex in: tables.tex, manuscript/tables.tex, results/tables.tex, build/results/tables.tex, hb2/results/tables.tex, out/results/tables.tex
+  macro layer: build/results/results.tex
+  looked for revision.tex in: revision.tex, manuscript/revision.tex, results/revision.tex, build/results/revision.tex, hb2/results/revision.tex, out/results/revision.tex
+frozen: 2 arms, 2 confusion tables, 2 factorial rows, 4 macros, 2 blocks, 4 input hashes
+version 4395669895ad165c9f7d6f67c01858bbe2f912ec35ed0f444e334e07a8d8ef13
+not frozen (absent): archive.tex, tables.tex, revision.tex
+  [ok ] freeze succeeds
+  [ok ] calls frozen for both arms
+  [ok ] confusion recomputed: R0 FP=8, TN=0
+  [ok ] confusion recomputed: R4 TN=7, FP=1
+  [ok ] macros frozen
+  [ok ] inputs hashed
+  [ok ] version is a sha256
+
+freeze refuses to overwrite
+REFUSED  freeze: baseline/frozen_results.json exists. A baseline is never overwritten; delete it by hand if a new one is intended, and say why in CHANGELOG.md.
+  [ok ] second freeze refused
+
+compare: unchanged build
+  predictions: build/results/predictions.csv (20 patients, 2 arms)
+  reference standard: build/data/patients.csv column 'species' (20 patients, 8 negative)
+  looked for archive.tex in: archive.tex, manuscript/archive.tex, results/archive.tex, build/results/archive.tex, hb2/results/archive.tex, out/results/archive.tex
+  looked for tables.tex in: tables.tex, manuscript/tables.tex, results/tables.tex, build/results/tables.tex, hb2/results/tables.tex, out/results/tables.tex
+  macro layer: build/results/results.tex
+  looked for revision.tex in: revision.tex, manuscript/revision.tex, results/revision.tex, build/results/revision.tex, hb2/results/revision.tex, out/results/revision.tex
+baseline version 4395669895ad165c9f7d6f67c01858bbe2f912ec35ed0f444e334e07a8d8ef13  frozen 2026-12-14T11:32:59+00:00
+identical 66   tolerance 0   approved 0   unexpected 0   CONSEQUENTIAL 0   added 0   removed 0
+current build lacks (compared as absent): archive.tex, tables.tex, revision.tex
+
+wrote r0.json
+
+VERDICT: current build reproduces the frozen completed results within tolerance.
+  [ok ] identical build passes
+
+compare: a Monte-Carlo macro moves within its precision
+  predictions: build/results/predictions.csv (20 patients, 2 arms)
+  reference standard: build/data/patients.csv column 'species' (20 patients, 8 negative)
+  looked for archive.tex in: archive.tex, manuscript/archive.tex, results/archive.tex, build/results/archive.tex, hb2/results/archive.tex, out/results/archive.tex
+  looked for tables.tex in: tables.tex, manuscript/tables.tex, results/tables.tex, build/results/tables.tex, hb2/results/tables.tex, out/results/tables.tex
+  macro layer: build/results/results.tex
+  looked for revision.tex in: revision.tex, manuscript/revision.tex, results/revision.tex, build/results/revision.tex, hb2/results/revision.tex, out/results/revision.tex
+baseline version 4395669895ad165c9f7d6f67c01858bbe2f912ec35ed0f444e334e07a8d8ef13  frozen 2026-12-14T11:32:59+00:00
+identical 65   tolerance 1   approved 0   unexpected 0   CONSEQUENTIAL 0   added 0   removed 0
+input files whose hash changed:
+  build/results/results.tex
+current build lacks (compared as absent): archive.tex, tables.tex, revision.tex
+
+wrote r1.json
+
+VERDICT: current build reproduces the frozen completed results within tolerance.
+  [ok ] within-precision MC change is tolerance
+
+compare: an undeclared non-consequential macro change
+  predictions: build/results/predictions.csv (20 patients, 2 arms)
+  reference standard: build/data/patients.csv column 'species' (20 patients, 8 negative)
+  looked for archive.tex in: archive.tex, manuscript/archive.tex, results/archive.tex, build/results/archive.tex, hb2/results/archive.tex, out/results/archive.tex
+  looked for tables.tex in: tables.tex, manuscript/tables.tex, results/tables.tex, build/results/tables.tex, hb2/results/tables.tex, out/results/tables.tex
+  macro layer: build/results/results.tex
+  looked for revision.tex in: revision.tex, manuscript/revision.tex, results/revision.tex, build/results/revision.tex, hb2/results/revision.tex, out/results/revision.tex
+baseline version 4395669895ad165c9f7d6f67c01858bbe2f912ec35ed0f444e334e07a8d8ef13  frozen 2026-12-14T11:32:59+00:00
+identical 64   tolerance 1   approved 0   unexpected 1   CONSEQUENTIAL 0   added 0   removed 0
+input files whose hash changed:
+  build/results/results.tex
+current build lacks (compared as absent): archive.tex, tables.tex, revision.tex
+
+unexpected:
+  someSentence | a b c | a b d
+
+wrote r2.json
+
+VERDICT: undeclared differences. Declare each in approved_changes.json with a reason, or fix the cause.
+  [ok ] undeclared change -> EXIT_DIFF
+  predictions: build/results/predictions.csv (20 patients, 2 arms)
+  reference standard: build/data/patients.csv column 'species' (20 patients, 8 negative)
+  looked for archive.tex in: archive.tex, manuscript/archive.tex, results/archive.tex, build/results/archive.tex, hb2/results/archive.tex, out/results/archive.tex
+  looked for tables.tex in: tables.tex, manuscript/tables.tex, results/tables.tex, build/results/tables.tex, hb2/results/tables.tex, out/results/tables.tex
+  macro layer: build/results/results.tex
+  looked for revision.tex in: revision.tex, manuscript/revision.tex, results/revision.tex, build/results/revision.tex, hb2/results/revision.tex, out/results/revision.tex
+baseline version 4395669895ad165c9f7d6f67c01858bbe2f912ec35ed0f444e334e07a8d8ef13  frozen 2026-12-14T11:32:59+00:00
+identical 64   tolerance 1   approved 1   unexpected 0   CONSEQUENTIAL 0   added 0   removed 0
+input files whose hash changed:
+  build/results/results.tex
+current build lacks (compared as absent): archive.tex, tables.tex, revision.tex
+
+approved:
+  someSentence | a b c | a b d
+
+wrote r3.json
+
+VERDICT: current build reproduces the frozen completed results within tolerance.
+  [ok ] declared change -> passes
+
+compare: a patient call flips
+  predictions: build/results/predictions.csv (20 patients, 2 arms)
+  reference standard: build/data/patients.csv column 'species' (20 patients, 8 negative)
+  looked for archive.tex in: archive.tex, manuscript/archive.tex, results/archive.tex, build/results/archive.tex, hb2/results/archive.tex, out/results/archive.tex
+  looked for tables.tex in: tables.tex, manuscript/tables.tex, results/tables.tex, build/results/tables.tex, hb2/results/tables.tex, out/results/tables.tex
+  macro layer: build/results/results.tex
+  looked for revision.tex in: revision.tex, manuscript/revision.tex, results/revision.tex, build/results/revision.tex, hb2/results/revision.tex, out/results/revision.tex
+baseline version 4395669895ad165c9f7d6f67c01858bbe2f912ec35ed0f444e334e07a8d8ef13  frozen 2026-12-14T11:32:59+00:00
+identical 60   tolerance 1   approved 1   unexpected 0   CONSEQUENTIAL 4   added 0   removed 0
+input files whose hash changed:
+  build/results/predictions.csv
+  build/results/results.tex
+current build lacks (compared as absent): archive.tex, tables.tex, revision.tex
+
+CONSEQUENTIAL:
+  calls.rtdetr:R4.S000 | uninfected | P_falciparum | undeclared
+  confusion.rtdetr:R4.FP | 1 | 2 | undeclared
+  confusion.rtdetr:R4.TN | 7 | 6 | undeclared
+  confusion.rtdetr:R4.species_correct | 19 | 18 | undeclared
+
+approved:
+  someSentence | a b c | a b d
+
+wrote r4.json
+
+VERDICT: consequential differences. The completed result moved. Do not accept this build until every row above is explained in CHANGELOG.md and the manuscript describes the change.
+  [ok ] flipped call -> CONSEQUENTIAL
+  [ok ] the flipped patient and its confusion table are named
+
+compare: a consequential macro changes even if 'approved'
+  predictions: build/results/predictions.csv (20 patients, 2 arms)
+  reference standard: build/data/patients.csv column 'species' (20 patients, 8 negative)
+  looked for archive.tex in: archive.tex, manuscript/archive.tex, results/archive.tex, build/results/archive.tex, hb2/results/archive.tex, out/results/archive.tex
+  looked for tables.tex in: tables.tex, manuscript/tables.tex, results/tables.tex, build/results/tables.tex, hb2/results/tables.tex, out/results/tables.tex
+  macro layer: build/results/results.tex
+  looked for revision.tex in: revision.tex, manuscript/revision.tex, results/revision.tex, build/results/revision.tex, hb2/results/revision.tex, out/results/revision.tex
+baseline version 4395669895ad165c9f7d6f67c01858bbe2f912ec35ed0f444e334e07a8d8ef13  frozen 2026-12-14T11:32:59+00:00
+identical 63   tolerance 1   approved 1   unexpected 0   CONSEQUENTIAL 1   added 0   removed 0
+input files whose hash changed:
+  build/results/results.tex
+current build lacks (compared as absent): archive.tex, tables.tex, revision.tex
+
+CONSEQUENTIAL:
+  primaryB | 7 | 8 | approved
+
+approved:
+  someSentence | a b c | a b d
+
+wrote r5.json
+
+VERDICT: consequential differences. The completed result moved. Do not accept this build until every row above is explained in CHANGELOG.md and the manuscript describes the change.
+  [ok ] consequential macro still fails the build
+
+ALL PASS
+$ /tmp/claude-0/s/926264998936/scratchpad/venv39/bin/python /tmp/claude-0/s/926264998936/scratchpad/work/analysis/test_source_ontology.py   (cwd: /tmp/claude-0/s/926264998936/scratchpad/work/analysis)
+  [ok ] 170 patient calls
+  [ok ] six-class target is 116 and five-class target is 135
+  [ok ] the five-class merge pools ovale and vivax only
+  [ok ] six-class reconstruction 105/170
+  [ok ] source five-class reconstruction 122/170
+  [ok ] binary reconstruction 155/170
+  [ok ] uninfected 40/54, as published
+ALL PASS
+(test_experiment.py needs the mag engine and a prepared archive; run it yourself when both are present)
+# ---------------------------------------------------------------
+# exit code: 0

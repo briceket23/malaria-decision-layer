@@ -1,0 +1,11 @@
+claim,evidence,scope,verdict
+the aggregation rule is consequential,"marginal rule effect, patient-clustered","this cohort, the levels surviving the yield gate",supported
+R4 improves specificity over the reconstructed rule,"paired 2x2, exact p = 7.105e-15","among uninfected patients from the Montpellier cohort of this archive, under the reconstructed pipeline",supported
+R4 is superior overall,intersection-union co-primary endpoint,both components must pass,not established
+detector checkpoints differ,"marginal checkpoint effect, patient-clustered",matched post-processing only,supported
+the rule effect exceeds the checkpoint effect,contrast of marginal effects; NOT variance components,"this cohort, these levels",supported
+the published result is reconstructible from the release,105/170 against a published 135,the released artefacts under the documented procedure,not established
+the ordering of the rules survives field dilution,Kendall tau 1.00 at the lowest positive-field rate,"a stated resampling model, not screening performance",supported
+the screening statistic is calibrated,expected calibration error against its finite-sample null,within finite-sample variability; not an inferential test,not assessed
+clinical utility,—,outside the estimand,not assessed
+deployment readiness,—,outside the dataset,not assessed

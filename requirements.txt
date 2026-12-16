@@ -1,0 +1,29 @@
+# Python environment for the decision-layer reanalysis.
+#
+# These pins are the exact versions recorded by the offline run that produced
+# the results in this repository (offline_run/results/environment.json),
+# under Python 3.9.13 on Windows 10 with an NVIDIA RTX 4050 (CUDA 11.8).
+#
+# ---------------------------------------------------------------------------
+# Core: everything needed to re-derive the auditable revision layer, rebuild
+# the result tables, run the frozen-baseline comparator, and regenerate the
+# exploratory-data figures. These run WITHOUT the detector or the raw archive.
+# ---------------------------------------------------------------------------
+numpy==2.0.2
+pandas==2.3.3
+pyarrow==21.0.0
+matplotlib==3.9.4
+statsmodels==0.14.6
+openpyxl==3.1.5
+Pillow==11.3.0
+
+# ---------------------------------------------------------------------------
+# Detection stage only (optional): needed to re-run inference over the raw
+# archive with the released checkpoints. This step also uses the `mag`
+# analysis engine (bundled in vendor/mag3.0.1; the reported results were
+# produced by 3.0.0, build 8d3140ff57, kept in vendor/mag3.0.0-reference), a
+# CUDA GPU and the Plasmodium-v1 weights and images from Zenodo
+# (DOI 10.5281/zenodo.8358829); it is NOT required to verify the reported
+# numbers from the stored results shipped here (README, Tier A).
+# torch==2.7.1        # recorded build: 2.7.1+cu118 (CUDA 11.8)
+# ultralytics==8.4.127

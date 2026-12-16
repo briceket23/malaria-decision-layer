@@ -1,0 +1,5 @@
+setting,prevalence,ppv,npv,assumed
+0.01,0.01,0.06997084548104955,0.9995999733315554,"computed at an assumed prevalence of 1%, not the prevalence of this cohort"
+0.05,0.05,0.28161668839634946,0.9979191553312011,"computed at an assumed prevalence of 5%, not the prevalence of this cohort"
+0.2,0.2,0.6506024096385542,0.9901925172539048,"computed at an assumed prevalence of 20%, not the prevalence of this cohort"
+cohort,0.6823529411764706,0.9411764705882354,0.9215686274509804,the prevalence of this referral-centre cohort (68.2%). Not a screening prevalence and not transportable to one.

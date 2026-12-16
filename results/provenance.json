@@ -1,0 +1,41 @@
+{
+ "cache": "test",
+ "image_set": "test",
+ "post": "matched",
+ "origins": {
+  "rtdetr": {
+   "name": "rtdetr",
+   "sha256": "6b5df5bfc433b6faa1cba32cb35589321ccf4fff1e9d5293366bedde23c428c8",
+   "weights": "D:\\malariaaggregation\\malaria_france_data_set\\models\\models\\rt-detr\\model.pt",
+   "n_detections": 1352400,
+   "n_images": 4508,
+   "n_shards": 170,
+   "content_sha256": "e170b0bef24803ada1532367a954d78b6c4bfd78951019b40397334d16a5dc02"
+  },
+  "yolov5x": {
+   "name": "yolov5x",
+   "sha256": "1810d0797ed0884905bf50377e6a299994fb2e93d8f9358ea2b7370f650b86b8",
+   "weights": "D:\\malariaaggregation\\malaria_france_data_set\\models\\models\\yolov5\\model.pt",
+   "n_detections": 9524755,
+   "n_images": 4508,
+   "n_shards": 170,
+   "content_sha256": "6e6f857433793e4870701b1a46b9db3293afaa1bd70ca4fca866d2519d7e157d"
+  },
+  "yolov8x": {
+   "name": "yolov8x",
+   "sha256": "8f014a52219f3efb9ca2ac1e525c28c7f3e30a784cec397337711860e01727c7",
+   "weights": "D:\\malariaaggregation\\malaria_france_data_set\\models\\models\\yolov8\\model.pt",
+   "n_detections": 3827086,
+   "n_images": 4507,
+   "n_shards": 170,
+   "content_sha256": "0c5b8ff2ee482495e2e520164d51dd016a90c05fa5d736cdd9a1e704160ca47b"
+  }
+ },
+ "patients_hash": "7026a3f02770a48c6adda42f5d21fe2a10a08adb06ecd174cac33cf1d36a540c",
+ "n_patients": 170,
+ "version": "3.0.0",
+ "build": "8d3140ff57",
+ "excluded": {},
+ "reasons": [],
+ "usable": true
+}

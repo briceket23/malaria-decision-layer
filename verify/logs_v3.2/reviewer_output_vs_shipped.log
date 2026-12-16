@@ -1,0 +1,47 @@
+# Comparison of the files rewritten by 'python orchestrate.py reviewer' (this run) with the shipped files at git HEAD 8c98b250b836e3dd2abc7e1d6558c99bf7e0b205
+# date: 2026-12-14T11:07:44Z; python: Python 3.9.25
+## tracked files under results_reviewer/ rewritten by the run:
+ 34 files changed, 4583 insertions(+), 4583 deletions(-)
+## files that still differ when end-of-line differences are ignored:
+ results_reviewer/cells.csv                | 196 ++++-----
+ results_reviewer/fields.csv               | 158 +++----
+ results_reviewer/gee/gee_diagnostics.json | 202 ++++-----
+ results_reviewer/gee/gee_diagnostics.md   |  12 +-
+ results_reviewer/species_recall.csv       | 704 +++++++++++++++---------------
+ 5 files changed, 636 insertions(+), 636 deletions(-)
+## cell-by-cell numeric comparison of those CSVs:
+cells.csv: rows 159, cells 3816, differing cells 141 (non-numeric 0), max relative difference 5.680e-16
+fields.csv: rows 385, cells 4620, differing cells 85 (non-numeric 0), max relative difference 3.870e-16
+species_recall.csv: rows 1107, cells 12177, differing cells 426 (non-numeric 0), max relative difference 9.289e-16
+## gee_diagnostics.json leaf-by-leaf comparison:
+gee_diagnostics.json: numeric leaves 624, differing 95, max abs diff 1.523e-11, max rel diff 7.980e-01; non-numeric differences at: ['[0]/paths/predictions', '[0]/paths/patients', '[1]/paths/predictions', '[1]/paths/patients', '[2]/paths/predictions', '[2]/paths/patients']
+## gee_diagnostics.json leaves with relative difference > 1e-9 (all are agreement residuals of order 1e-10 or below):
+  [0]/additive_model/coefficient_gaps/independence_vs_hand_fisher_max_abs_beta: shipped 5.090217136682895e-10, rerun 5.090152743747467e-10
+  [0]/additive_model/max_abs_coefficient_difference_hand_vs_independence: shipped 5.090217136682895e-10, rerun 5.090152743747467e-10
+  [0]/full_interaction_model/wald_tests/max_abs_beta_difference_exchangeable_vs_independence: shipped 2.4424906541753444e-15, rerun 9.992007221626409e-15
+  [0]/ontology_sensitivities/six_parasite_classes/max_abs_beta_difference: shipped 2.4424906541753444e-15, rerun 9.992007221626409e-15
+  [0]/ontology_sensitivities/source_five_merge_ovale_vivax/max_abs_beta_difference: shipped 3.552713678800501e-15, rerun 1.9984014443252818e-15
+  [1]/additive_model/coefficient_gaps/independence_vs_hand_fisher_max_abs_beta: shipped 2.608517846169889e-10, rerun 2.6085600346448246e-10
+  [1]/additive_model/max_abs_coefficient_difference_hand_vs_independence: shipped 2.608517846169889e-10, rerun 2.6085600346448246e-10
+  [1]/full_interaction_model/wald_tests/max_abs_beta_difference_exchangeable_vs_independence: shipped 1.7069679003611782e-14, rerun 8.104628079763643e-15
+  [1]/ontology_sensitivities/six_parasite_classes/max_abs_beta_difference: shipped 1.7069679003611782e-14, rerun 8.104628079763643e-15
+  [1]/ontology_sensitivities/source_five_merge_ovale_vivax/max_abs_beta_difference: shipped 3.9968028886505635e-15, rerun 8.520961713998076e-15
+  [2]/additive_model/coefficient_gaps/independence_vs_hand_fisher_max_abs_beta: shipped 5.134124236860771e-10, rerun 5.134119795968672e-10
+  [2]/additive_model/max_abs_coefficient_difference_hand_vs_independence: shipped 5.134124236860771e-10, rerun 5.134119795968672e-10
+  [2]/full_interaction_model/wald_tests/max_abs_beta_difference_exchangeable_vs_independence: shipped 1.099120794378905e-14, rerun 2.220446049250313e-15
+  [2]/ontology_sensitivities/six_parasite_classes/max_abs_beta_difference: shipped 1.099120794378905e-14, rerun 2.220446049250313e-15
+  [2]/ontology_sensitivities/source_five_merge_ovale_vivax/max_abs_beta_difference: shipped 4.6629367034256575e-15, rerun 7.993605777301127e-15
+## gee_diagnostics.md lines that differ (ignoring end of line):
+--- a/results_reviewer/gee/gee_diagnostics.md
+-- Additive hand Fisher vs independence GEE max |Δβ|: 5.09021714e-10
++- Additive hand Fisher vs independence GEE max |Δβ|: 5.09015274e-10
+-- Full interaction β max |Δβ| (exchangeable vs independence): 2.44249065e-15
++- Full interaction β max |Δβ| (exchangeable vs independence): 9.99200722e-15
+-- Additive hand Fisher vs independence GEE max |Δβ|: 2.60851785e-10
++- Additive hand Fisher vs independence GEE max |Δβ|: 2.60856003e-10
+-- Full interaction β max |Δβ| (exchangeable vs independence): 1.7069679e-14
++- Full interaction β max |Δβ| (exchangeable vs independence): 8.10462808e-15
+-- Additive hand Fisher vs independence GEE max |Δβ|: 5.13412424e-10
++- Additive hand Fisher vs independence GEE max |Δβ|: 5.1341198e-10
+-- Full interaction β max |Δβ| (exchangeable vs independence): 1.09912079e-14
++- Full interaction β max |Δβ| (exchangeable vs independence): 2.22044605e-15

@@ -1,0 +1,27 @@
+# command:   python orchestrate.py compare
+# date:      2026-12-14T11:32:59Z
+# git HEAD:  a4cab7e7a1e86f3999056451c0adfed395d83293, plus the working-tree changes listed below
+# python:    Python 3.9.25 (virtual environment with the requirements.txt pins)
+# packages:  
+# platform:  Linux 6.18.44-fc-v1607 x86_64
+# git status --short (before this command):
+#    M verify/logs_v3.2/check.log
+#    M verify/logs_v3.2/test.log
+# ---------------------------------------------------------------
+$ /tmp/claude-0/s/926264998936/scratchpad/venv39/bin/python /tmp/claude-0/s/926264998936/scratchpad/work/analysis/baseline_tools.py compare --baseline /tmp/claude-0/s/926264998936/scratchpad/work/baseline --tex /tmp/claude-0/s/926264998936/scratchpad/work/manuscript --results /tmp/claude-0/s/926264998936/scratchpad/work/results --data /tmp/claude-0/s/926264998936/scratchpad/work/data   (cwd: /tmp/claude-0/s/926264998936/scratchpad/work/analysis)
+  predictions: /tmp/claude-0/s/926264998936/scratchpad/work/results/predictions.csv (170 patients, 49 arms)
+  reference standard: /tmp/claude-0/s/926264998936/scratchpad/work/data/patients.csv column 'truth' (170 patients, 54 negative)
+  macro layer: /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/archive.tex
+  macro layer: /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/tables.tex
+  macro layer: /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/results.tex
+  macro layer: /tmp/claude-0/s/926264998936/scratchpad/work/manuscript/revision.tex
+baseline version f2bb184603a8905c09c37e505d4fd9a1ee610c838ee5bb67c005558a749d8568  frozen 2026-09-01T07:20:23+00:00
+identical 10212   tolerance 0   approved 0   unexpected 0   CONSEQUENTIAL 0   added 13   removed 0
+
+added (new quantities, not in the baseline): macro.srcCompanionSentence, macro.srcSensB, macro.srcSensC, macro.srcSensN, macro.srcSensP, macro.srcSensTangoLower, macro.srcSpecB, macro.srcSpecC, macro.srcSpecN, macro.srcSpecP, macro.srcSpecTangoLower, macro.r0Threshold, macro.r0ThresholdSource
+
+wrote baseline_comparison.json
+
+VERDICT: current build reproduces the frozen completed results within tolerance.
+# ---------------------------------------------------------------
+# exit code: 0

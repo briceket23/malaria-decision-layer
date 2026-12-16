@@ -1,0 +1,14 @@
+$ D:\malariaaggregation\malaria_venv\Scripts\python.exe D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\analysis\reviewer_tables.py --results D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\results --results-source D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\results_source --patients D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\data\patients.csv --out D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\results_reviewer --extra zoom_source=D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\results_zoom_source zoom_matched=D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\results_zoom_matched   (cwd: D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\analysis)
+wrote D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\results_reviewer
+  R0 rtdetr matched          six-class 51/170  published 116/170  gap 65
+  R0 rtdetr source           six-class 105/170  published 116/170  gap 11
+  R0 rtdetr zoom_source      six-class 117/170  published 116/170  gap -1
+  R0 rtdetr zoom_matched     six-class 60/170  published 116/170  gap 56
+  sweep: 3 rows hit the published total exactly, 2 distinct confusion signatures; within 5: 73 rows, 38 distinct
+$ D:\malariaaggregation\malaria_venv\Scripts\python.exe D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\analysis\gee_diagnostics.py --results D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\results --results-source D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\results_source --results-cap D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\results_cap3000 --patients D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\data\patients.csv --out D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\results_reviewer\gee   (cwd: D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\analysis)
+diagnosing D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\results
+diagnosing D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\results_source
+diagnosing D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\results_cap3000
+wrote D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\results_reviewer\gee\gee.tex
+wrote D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\results_reviewer\gee\gee_diagnostics.json
+wrote D:\malariaaggregation\malaria-decision-layer_release_v3.1\malaria-decision-layer\results_reviewer\gee\gee_diagnostics.md

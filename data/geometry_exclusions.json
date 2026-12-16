@@ -1,0 +1,23 @@
+{
+ "rtdetr": {
+  "checkpoint": "rtdetr",
+  "n_total": 1352400,
+  "n_excluded": 0,
+  "was_assembled": true,
+  "share": 0.0
+ },
+ "yolov5x": {
+  "checkpoint": "yolov5x",
+  "n_total": 9524755,
+  "n_excluded": 0,
+  "was_assembled": true,
+  "share": 0.0
+ },
+ "yolov8x": {
+  "checkpoint": "yolov8x",
+  "n_total": 3827086,
+  "n_excluded": 0,
+  "was_assembled": true,
+  "share": 0.0
+ }
+}

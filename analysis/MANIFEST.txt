@@ -1,0 +1,29 @@
+malaria experiment suite v5.0 --- analysis repository
+built 2026-08-30
+
+run_all.py                 the whole experiment, one command (reconstruction
+                           gate now a real gate: --accept-reconstruction-refusal)
+run_experiment.py          ingest -> detect -> analyse -> sensitivity -> audit
+                           -> manuscript (--reps default 10000, documented;
+                           cropModelGap percent escaped)
+revision_analyses.py       NEW: spans/composition, symmetric permutation nulls,
+                           paired recheck + source-condition companion,
+                           calibration references, geometry disclosure,
+                           family sizes, registration (R0 threshold), cohort
+                           duplication check -> revision.tex
+make_results_snapshot.py   NEW: partial v4.0 results layer from the register,
+                           truncated values refused
+verify_models.py           checkpoint hashes, smoke tests, cap probe
+eda_dataset.py             archive verification, identifiability
+exp_schema.py              schemas for eda.json / verify.json
+experiment_findings.py     narrative findings from eda/verify
+make_archive_macros.py     archive.tex
+make_result_tables.py      tables.tex
+missing_results.py         the register (hazard scan now covers every macro)
+make_fixture.py            offline fixture
+verify_offline.py          offline checks
+test_experiment.py         suite assertions (wording guard now actually runs)
+test_revision_analyses.py  NEW: the revision module against known values
+results_keys.txt           every macro any stage can define (+ v5.0 names,
+                           + required engine additions, labelled)
+declarations.template.json, OFFLINE_RUNBOOK.md, README.md, VERSION.txt

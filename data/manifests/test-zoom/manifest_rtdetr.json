@@ -1,0 +1,23 @@
+{
+ "checkpoint": "rtdetr",
+ "checkpoint_sha256": "6b5df5bfc433b6faa1cba32cb35589321ccf4fff1e9d5293366bedde23c428c8",
+ "conf_floor": 0.001,
+ "nms": "none",
+ "iou": null,
+ "imgsz": 640,
+ "n_images": 4508,
+ "n_detections": 1352400,
+ "content_sha256": "2a3bb37839601bc175b9f144ca826e0ff433abc7c45834c8e736fd23b6d6c499",
+ "software": {
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "pyarrow": "21.0.0",
+  "scipy": "1.13.1",
+  "sklearn": "1.6.1",
+  "torch": "2.7.1+cu118",
+  "ultralytics": "8.4.127"
+ },
+ "seed": 0,
+ "created_utc": "2026-12-09T21:27:25+00:00"
+}

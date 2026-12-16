@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: >-
+  mag — detector versus decision rule: patient-level aggregation in
+  automated malaria microscopy
+message: >-
+  If you use this software, please cite both the software and the
+  paper it was written for.
+type: software
+authors:
+  - family-names: "Fomazou Tchinda"
+    given-names: "Cyrille Brice"
+    orcid: "https://orcid.org/0009-0005-5176-3934"
+repository-code: "https://github.com/briceket23/malaria-decision-layer"
+license: MIT
+version: 3.0.1
+abstract: >-
+  A re-analysis package that separates the detector checkpoint from the
+  patient-level aggregation rule in automated malaria microscopy. It runs the
+  released detectors over the released archive, applies fourteen aggregation
+  rules to the same detections, and refuses to write any result that cannot be
+  traced to that run: there is no synthetic generation, no default cache path,
+  and no fallback that manufactures an input a stage cannot find.
+keywords:
+  - malaria
+  - microscopy
+  - reproducibility
+  - diagnostic-ai
+  - aggregation
+  - patient-level

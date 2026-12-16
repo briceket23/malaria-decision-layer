@@ -1,0 +1,29 @@
+{
+ "generated_utc": "2026-08-31T23:03:05+00:00",
+ "n_checks": 7,
+ "passed": false,
+ "n_failed": 1,
+ "declarations_supplied": true,
+ "manuscript_checked": false,
+ "findings": [
+  {
+   "check": "declarations",
+   "severity": "fail",
+   "message": "10 declaration(s) still hold a placeholder: ethics_source_study, ethics_present_study, consent_for_publication, funding, author_contributions, ai_use, repository_url, osf_registration, code_archive_doi, data_availability",
+   "detail": {
+    "placeholder": [
+     "ethics_source_study",
+     "ethics_present_study",
+     "consent_for_publication",
+     "funding",
+     "author_contributions",
+     "ai_use",
+     "repository_url",
+     "osf_registration",
+     "code_archive_doi",
+     "data_availability"
+    ]
+   }
+  }
+ ]
+}

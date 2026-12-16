@@ -1,0 +1,27 @@
+{
+ "python": "3.9.13",
+ "executable": "D:\\malariaaggregation\\malaria_venv\\Scripts\\python.exe",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "started_utc": "2026-08-31T21:05:54+00:00",
+ "argv": [
+  "--root",
+  "D:\\malariaaggregation\\malaria_france_data_set",
+  "--accept-reconstruction-refusal",
+  "registered endpoint must be evaluated; refusal recorded"
+ ],
+ "packages": {
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "pyarrow": "21.0.0",
+  "matplotlib": "3.9.4",
+  "statsmodels": "0.14.6",
+  "openpyxl": "3.1.5",
+  "PIL": "11.3.0",
+  "torch": "2.7.1+cu118",
+  "ultralytics": "8.4.127",
+  "yolov5": "7.0.14 (present; not imported)"
+ },
+ "mag": "3.0.0 build 8d3140ff57",
+ "cuda": true,
+ "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+}

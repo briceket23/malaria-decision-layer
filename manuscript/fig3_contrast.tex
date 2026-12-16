@@ -1,0 +1,34 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{xcolor}
+\input{resultmacros.tex}\input{bmc_extra_macros.tex}
+\begin{document}
+\begin{tikzpicture}[
+    node distance=7mm,
+    src/.style={draw=black!55,rounded corners=2pt,inner sep=6pt,
+                align=center,font=\small},
+    cond/.style={draw=black,line width=0.8pt,rounded corners=2pt,
+                 inner sep=6pt,align=center,font=\small,text width=4.6cm},
+    res/.style={draw=black,line width=1pt,fill=black!5,rounded corners=2pt,
+                inner sep=6pt,align=center,font=\small\bfseries,
+                text width=4.6cm},
+    to/.style={-{Stealth[length=2mm]},draw=black!55}]
+  \node[src] (cache) {RT-DETR checkpoint, used as released\\
+    one cached detection pass over \R{arcImagesTest} fields\\
+    of \R{arcNPatients} patients (floor 0.001, no suppression)\\
+    \textit{held fixed}};
+  \node[cond,below left=10mm and -14mm of cache] (a)
+    {\textbf{published operating point}\\confidence floor 0.25\\
+     class-agnostic suppression, IoU 0.45};
+  \node[cond,below right=10mm and -14mm of cache] (b)
+    {\textbf{matched post-processing}\\no confidence floor\\
+     per-class suppression, IoU 0.45};
+  \node[res,below=7mm of a] (ra) {rule R0 (summed confidence)\\
+    \R{reconWhere}};
+  \node[res,below=7mm of b] (rb) {rule R0 (summed confidence)\\
+    sensitivity \R{sensConfBase}; specificity \R{specConfBase}\\
+    \textit{every patient called infected}};
+  \draw[to] (cache) -- (a); \draw[to] (cache) -- (b);
+  \draw[to] (a) -- (ra); \draw[to] (b) -- (rb);
+\end{tikzpicture}
+\end{document}

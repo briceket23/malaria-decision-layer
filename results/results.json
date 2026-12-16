@@ -1,0 +1,1675 @@
+{
+ "provenance": "cache test/test, mag 3.0.0 build 8d3140ff57, post-processing matched, 3 checkpoints (rtdetr, yolov5x, yolov8x) [e170b0be+6e6f8574+0c5b8ff2], 170 patients [7026a3f0]",
+ "meta": {
+  "cache": "data\\test",
+  "condition": "matched",
+  "seed": 0,
+  "checkpoints_requested": [
+   "rtdetr",
+   "yolov5x",
+   "yolov8x"
+  ],
+  "depth": "full",
+  "folds": 10,
+  "version": "3.0.0",
+  "build": "8d3140ff57",
+  "protocol": "v3",
+  "join": {
+   "rtdetr": {
+    "n_detections": 766900,
+    "n_dropped": 0,
+    "n_patients": 170,
+    "condition": "matched",
+    "dropped_share": 0.0
+   },
+   "yolov5x": {
+    "n_detections": 587753,
+    "n_dropped": 0,
+    "n_patients": 170,
+    "condition": "matched",
+    "dropped_share": 0.0
+   },
+   "yolov8x": {
+    "n_detections": 421663,
+    "n_dropped": 0,
+    "n_patients": 170,
+    "condition": "matched",
+    "dropped_share": 0.0
+   }
+  },
+  "forced_past_reconstruction": true
+ },
+ "identifiability": {
+  "passed": false,
+  "message": "all 54 uninfected patients come from Montpellier, so specificity is perfectly collinear with centre; no estimator separates them and no sample size fixes it",
+  "n_uninfected": 54,
+  "centres": [
+   "Montpellier"
+  ]
+ },
+ "excluded": {},
+ "estimands": {
+  "screening specificity": {
+   "target": "the probability that the rule calls a patient uninfected, among uninfected patients",
+   "scope": "among uninfected patients from the Montpellier cohort of this archive, under the reconstructed pipeline",
+   "identifiable": false,
+   "why_not": "every uninfected patient in the released test set comes from one centre, which also supplied training material, so specificity is perfectly collinear with centre and with internal/external domain. This is rank deficiency, not low power: no estimator separates them and no sample size fixes it",
+   "forbidden": [
+    "the rule controls false positives",
+    "specificity of the rule",
+    "site-invariant specificity"
+   ],
+   "required_form": "reduced false-positive calls in the Montpellier-negative subset of this archive"
+  },
+  "screening sensitivity": {
+   "target": "the probability that the rule calls a patient infected, among infected patients",
+   "scope": "among infected patients, when every examined field is known to contain a parasite",
+   "identifiable": true,
+   "why_not": "",
+   "forbidden": [
+    "sensitivity in screening",
+    "the rule detects infection in N% of cases"
+   ],
+   "required_form": "called N% of infected patients infected, on smears whose every field was selected to contain a parasite"
+  },
+  "patient-level accuracy": {
+   "target": "the proportion of patients whose label the rule reproduces",
+   "scope": "in a cohort of 68% prevalence with a species mix chosen by a referral centre; a design-dependent summary, not a headline",
+   "identifiable": true,
+   "why_not": "",
+   "forbidden": [
+    "accuracy of the system",
+    "overall performance"
+   ],
+   "required_form": "reproduced the reference label for N% of patients in this cohort"
+  },
+  "speciation accuracy": {
+   "target": "the proportion of truly infected patients whose species the rule reproduces",
+   "scope": "among the truly infected patients, regardless of the screening call, so the denominator is identical across rules",
+   "identifiable": true,
+   "why_not": "",
+   "forbidden": [],
+   "required_form": ""
+  }
+ },
+ "cohort_check": {
+  "negative_centres": [
+   "Montpellier"
+  ],
+  "n_uninfected": 54,
+  "specificity_scope_still_holds": true,
+  "note": "the specificity scope names Montpellier; this cohort's uninfected patients come from Montpellier"
+ },
+ "reconstruction": {
+  "n_correct": 105,
+  "n_total": 170,
+  "published": 135,
+  "published_total": 170,
+  "delta": -30,
+  "tolerance": 5,
+  "direction": "below",
+  "checkpoint": "rtdetr",
+  "sensitivity": 0.9913793103448276,
+  "specificity": 0.7407407407407407,
+  "condition": "source",
+  "vocabulary": "not reconstructible from the released artefacts; this is a finding about the release, not evidence about the original implementation",
+  "passed": false
+ },
+ "transform": {
+  "all_kept": 0.7661325116420187,
+  "base_set": "test",
+  "boxes_base": 359259,
+  "boxes_zoom": 275240,
+  "by_class": {
+   "Babesia_divergens": {
+    "base": 221,
+    "kept": 1.1312217194570136,
+    "zoom": 250
+   },
+   "P_falciparum": {
+    "base": 2965,
+    "kept": 0.839123102866779,
+    "zoom": 2488
+   },
+   "P_malariae": {
+    "base": 514,
+    "kept": 0.9727626459143969,
+    "zoom": 500
+   },
+   "P_ovale": {
+    "base": 696,
+    "kept": 0.7614942528735632,
+    "zoom": 530
+   },
+   "P_vivax": {
+    "base": 706,
+    "kept": 0.9518413597733711,
+    "zoom": 672
+   },
+   "T_brucei": {
+    "base": 68,
+    "kept": 0.9852941176470589,
+    "zoom": 67
+   }
+  },
+  "empty_fields_base": 6,
+  "empty_fields_zoom": 6,
+  "fields_base": 4508,
+  "fields_zoom": 4508,
+  "other_base": 354089,
+  "other_kept": 0.7645902583813674,
+  "other_zoom": 270733,
+  "parasite_base": 5170,
+  "parasite_kept": 0.8717601547388781,
+  "parasite_zoom": 4507,
+  "smears_base": 170,
+  "smears_zoom": 170,
+  "verdict": "consistent with a 4:3 to 16:9 crop of the field margins: all-box retention sits at the 75% a uniform crop preserves, while parasite boxes survive preferentially, as expected when parasites are centred by the operator",
+  "zoom_set": "test-zoom",
+  "measured": true,
+  "source": "data\\transform.json"
+ },
+ "design": {
+  "headroom": {
+   "rtdetr": 54,
+   "yolov5x": 32,
+   "yolov8x": 34
+  },
+  "discordance": {
+   "rtdetr": 47,
+   "yolov5x": 31,
+   "yolov8x": 32
+  },
+  "selected": "rtdetr",
+  "selection_rule": "declared",
+  "selection_detail": {
+   "declared": "rtdetr",
+   "by_max_headroom": "rtdetr",
+   "by_max_discordance": "rtdetr",
+   "headrooms": {
+    "rtdetr": 54,
+    "yolov5x": 32,
+    "yolov8x": 34
+   },
+   "discordances": {
+    "rtdetr": 47,
+    "yolov5x": 31,
+    "yolov8x": 32
+   },
+   "agree_with_headroom": true,
+   "agree_with_discordance": true,
+   "primary_is_pre_registered": true,
+   "caveat": "the checkpoint is declared in the protocol, not selected from these data. Headroom is reported as a descriptive feasibility statement only; selecting on it inflates the size of the test that follows (see simulate.selection_null)."
+  },
+  "family": [
+   "rtdetr:R4"
+  ]
+ },
+ "confirmatory": {
+  "checkpoint": "rtdetr",
+  "rule": "R4",
+  "comparator": "R0",
+  "alpha": 0.05,
+  "arms_are_fixed": true,
+  "specificity_table": {
+   "both_correct": 0,
+   "candidate_corrects": 47,
+   "candidate_breaks": 0,
+   "both_wrong": 7,
+   "n": 54,
+   "n_discordant": 47,
+   "comparator_correct": 0,
+   "candidate_correct": 47,
+   "sentence": "the candidate corrected 47 of the comparator's errors and introduced 0, over 54 patients, giving 47 discordant pairs"
+  },
+  "sensitivity_table": {
+   "both_correct": 112,
+   "candidate_corrects": 0,
+   "candidate_breaks": 4,
+   "both_wrong": 0,
+   "n": 116,
+   "n_discordant": 4,
+   "comparator_correct": 116,
+   "candidate_correct": 112,
+   "sentence": "the candidate corrected 0 of the comparator's errors and introduced 4, over 116 patients, giving 4 discordant pairs"
+  },
+  "mcnemar": {
+   "b": 47,
+   "c": 0,
+   "p": 7.105427357601002e-15,
+   "n_discordant": 47,
+   "alternative": "greater",
+   "valid": true,
+   "reason": ""
+  },
+  "noninferiority": {
+   "diff": -0.03448275862068961,
+   "one_sided_lower": -0.07461244005532133,
+   "margin": -0.05,
+   "non_inferior": false,
+   "criterion": "one-sided lower confidence limit on the paired difference, by Tango's score method, > -margin",
+   "method": "tango",
+   "n": 116,
+   "b": 0,
+   "c": 4,
+   "n_discordant": 4,
+   "tango_lower": -0.07461244005532133,
+   "bootstrap_lower": -0.06896551724137934,
+   "bootstrap_degenerate": 0,
+   "methods_agree": true,
+   "note": "Tango's score limit governs; the percentile bootstrap is reported beside it because it does not hold its level on this endpoint"
+  },
+  "spec_base": 0.0,
+  "spec_new": 0.8703703703703703,
+  "spec_delta": 0.8703703703703703,
+  "spec_delta_ci": [
+   0.7777777777777778,
+   0.9444444444444444
+  ],
+  "sens_base": 1.0,
+  "sens_new": 0.9655172413793104,
+  "n_neg": 54,
+  "n_pos": 116,
+  "iu": {
+   "components": {
+    "specificity_superior": true,
+    "sensitivity_non_inferior": false
+   },
+   "reject": false,
+   "failed": [
+    "sensitivity_non_inferior"
+   ]
+  },
+  "scope_specificity": "among uninfected patients from the Montpellier cohort of this archive, under the reconstructed pipeline",
+  "scope_sensitivity": "among infected patients, when every examined field is known to contain a parasite",
+  "governs": "the exact test decides; the interval describes",
+  "sensitivity_analysis": {
+   "checkpoint": "rtdetr",
+   "same_as_primary": true,
+   "note": "the level-preserving criterion selects the same checkpoint the protocol declares, so the size inflation of a headroom-selected design cannot have affected this result"
+  }
+ },
+ "attribution": {
+  "n_patients": 170,
+  "n_rules": 10,
+  "n_checkpoints": 3,
+  "rule_effect": {
+   "levels": {
+    "R1": {
+     "beta": 0.734756988850875,
+     "se": 0.12077035306416031,
+     "lo": 0.4980514464449342,
+     "hi": 0.9714625312568159
+    },
+    "R2": {
+     "beta": 0.2770053677402322,
+     "se": 0.16020705162613397,
+     "lo": -0.036994683516339555,
+     "hi": 0.5910054189968039
+    },
+    "R3": {
+     "beta": 0.8341268342473073,
+     "se": 0.11585975281429689,
+     "lo": 0.6070458914735721,
+     "hi": 1.0612077770210424
+    },
+    "R4": {
+     "beta": 1.0137496580225345,
+     "se": 0.13572266027471064,
+     "lo": 0.7477381319981364,
+     "hi": 1.2797611840469325
+    },
+    "R5": {
+     "beta": 1.0039994724262002,
+     "se": 0.15310198785218246,
+     "lo": 0.7039250902744336,
+     "hi": 1.3040738545779669
+    },
+    "R6": {
+     "beta": -0.6467026630659886,
+     "se": 0.15937974746531056,
+     "lo": -0.9590812279630863,
+     "hi": -0.3343240981688908
+    },
+    "R6b": {
+     "beta": 0.22792720070865344,
+     "se": 0.06844903456258601,
+     "lo": 0.09376955818944746,
+     "hi": 0.3620848432278594
+    },
+    "R7": {
+     "beta": 0.3592756780079791,
+     "se": 0.07087660160410877,
+     "lo": 0.22036009151733205,
+     "hi": 0.49819126449862616
+    },
+    "R8": {
+     "beta": 0.4842914768972624,
+     "se": 0.07702665406690114,
+     "lo": 0.33332200907651044,
+     "hi": 0.6352609447180143
+    },
+    "R0": {
+     "beta": 0.0,
+     "se": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "reference": true
+    }
+   },
+   "max_level": "R4",
+   "min_level": "R6",
+   "spread_logodds": 1.6604523210885231
+  },
+  "checkpoint_effect": {
+   "levels": {
+    "yolov5x": {
+     "beta": 0.8029958548324962,
+     "se": 0.1298207937246191,
+     "lo": 0.5485517746878392,
+     "hi": 1.0574399349771533
+    },
+    "yolov8x": {
+     "beta": 0.8299132192433984,
+     "se": 0.1427625992052304,
+     "lo": 0.5501036664618202,
+     "hi": 1.1097227720249767
+    },
+    "rtdetr": {
+     "beta": 0.0,
+     "se": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "reference": true
+    }
+   },
+   "max_level": "yolov8x",
+   "min_level": "rtdetr",
+   "spread_logodds": 0.8299132192433984
+  },
+  "contrast": {
+   "scale": "probability (patient-level accuracy)",
+   "rule_spread": 0.3803921568627452,
+   "checkpoint_spread": 0.19235294117647067,
+   "estimate": 0.18803921568627452,
+   "lo": 0.12254411764705872,
+   "hi": 0.24705882352941172,
+   "excludes_zero": true,
+   "n_boot": 2000,
+   "n_patients": 170,
+   "estimand": "the difference between the rule marginal-mean spread and the checkpoint marginal-mean spread in patient-level accuracy, bootstrapped over patients; pre-declared"
+  },
+  "contrast_logodds": {
+   "reported": false,
+   "why": "the two implementations disagree by 7.60e-02 on the log-odds scale, which exceeds the tolerance; a number two independent fits cannot reproduce is not a number"
+  },
+  "separation": {
+   "rules": [],
+   "checkpoints": [],
+   "cells": [],
+   "any": false,
+   "n_separated_levels": 0,
+   "note": "no level was separated"
+  },
+  "numerics": {
+   "link_overflowed": false,
+   "expected": false,
+   "note": "no overflow"
+  },
+  "interaction": {
+   "n_terms": 18,
+   "wald_chi2": 284.75275366807284,
+   "p": 6.510791117109326e-50,
+   "detected": true,
+   "note": "a Wald test on the rule x checkpoint terms, clustered on patient. This test is what the previous version said could not be computed."
+  },
+  "rule_means": {
+   "means": {
+    "R0": 0.4666666666666667,
+    "R1": 0.6392156862745098,
+    "R2": 0.5333333333333333,
+    "R3": 0.6607843137254902,
+    "R4": 0.6980392156862745,
+    "R5": 0.696078431372549,
+    "R6": 0.3176470588235294,
+    "R6b": 0.5215686274509804,
+    "R7": 0.5529411764705883,
+    "R8": 0.5823529411764706
+   },
+   "range": 0.3803921568627451,
+   "n_levels": 10
+  },
+  "checkpoint_means": {
+   "means": {
+    "rtdetr": 0.44058823529411767,
+    "yolov5x": 0.6270588235294118,
+    "yolov8x": 0.6329411764705882
+   },
+   "range": 0.19235294117647056,
+   "n_levels": 3
+  },
+  "agreement": {
+   "checked": true,
+   "max_abs_coefficient_difference": 0.07600002467315603,
+   "tolerance": 0.001,
+   "agree": false,
+   "hand_rolled_converged": true,
+   "n_clusters": 170,
+   "note": "statsmodels GEE against an independently written Fisher scoring fit with a cluster-robust sandwich. Two implementations that agree are evidence; one is an assertion."
+  },
+  "converged": true,
+  "note": "the two implementations disagree by 7.60e-02 on the log-odds scale, which exceeds the tolerance; a number two independent fits cannot reproduce is not a number",
+  "sentence": "Within the levels surviving the yield gate and under matched post-processing, the marginal effect of the aggregation rule on patient-level accuracy exceeded the marginal effect of the detector checkpoint by 18.8 percentage points (95% CI 12.3 to 24.7, bootstrapped over 170 patients, who each contribute an outcome to every cell). A rule-by-checkpoint interaction was detected (Wald chi-square 284.75 on 18 degrees of freedom, p = 0.0000), so the marginal effects above are averages over the other factor. These are marginal effects with an interval, not variance components, and the descriptive ranges reported beside them are ranges over factors with different numbers of levels."
+ },
+ "apportionment": {
+  "spread_rule": 0.3803921568627452,
+  "spread_checkpoint": 0.19235294117647067,
+  "pairwise_rule_median": 0.11568627450980401,
+  "pairwise_checkpoint_median": 0.18647058823529422,
+  "n_rules": 10,
+  "n_checkpoints": 3,
+  "rule_exceeds_checkpoint": true,
+  "status": "descriptive; the attribution claim is made by the patient-clustered model in `attribution`, not here",
+  "perm_null_checkpoint_p95": 0.1371176470588235,
+  "perm_null_checkpoint_p": 0.0,
+  "perm_null_rule_p95": null,
+  "perm_null_note": "the checkpoint null permutes each rule's values across checkpoints. No permutation null is reported for the rule factor: with one observation per cell-mean there is no permutation that removes a rule effect without also removing the values it is made of.",
+  "bootstrap": {
+   "n_boot": 1000,
+   "n_patients": 170,
+   "spread_rule_ci": [
+    0.3431372549019608,
+    0.42750000000000005
+   ],
+   "spread_checkpoint_ci": [
+    0.14645588235294124,
+    0.26117647058823523
+   ],
+   "difference": 0.18803921568627452,
+   "difference_ci": [
+    0.12274019607843126,
+    0.24492156862745104
+   ],
+   "excludes_zero": true,
+   "note": "patients are the resampling unit; both spreads are recomputed on the same resample so their difference retains the correlation between them"
+  },
+  "leave_one_checkpoint_out": {
+   "rtdetr": {
+    "spread_rule": 0.3823529411764707,
+    "spread_checkpoint": 0.00588235294117645,
+    "pairwise_rule_median": 0.06470588235294117,
+    "pairwise_checkpoint_median": 0.00588235294117645,
+    "n_rules": 10,
+    "n_checkpoints": 2
+   },
+   "yolov5x": {
+    "spread_rule": 0.37941176470588234,
+    "spread_checkpoint": 0.19235294117647067,
+    "pairwise_rule_median": 0.14705882352941174,
+    "pairwise_checkpoint_median": 0.19235294117647067,
+    "n_rules": 10,
+    "n_checkpoints": 2
+   },
+   "yolov8x": {
+    "spread_rule": 0.39705882352941174,
+    "spread_checkpoint": 0.18647058823529422,
+    "pairwise_rule_median": 0.16176470588235292,
+    "pairwise_checkpoint_median": 0.18647058823529422,
+    "n_rules": 10,
+    "n_checkpoints": 2
+   }
+  },
+  "ordering_stable": true,
+  "cell_means": {
+   "rtdetr": {
+    "R0": 0.3,
+    "R1": 0.6294117647058823,
+    "R2": 0.3176470588235294,
+    "R3": 0.6588235294117647,
+    "R4": 0.6294117647058823,
+    "R5": 0.6705882352941176,
+    "R6": 0.2529411764705882,
+    "R6b": 0.2529411764705882,
+    "R7": 0.29411764705882354,
+    "R8": 0.4
+   },
+   "yolov5x": {
+    "R0": 0.5588235294117647,
+    "R1": 0.6352941176470588,
+    "R2": 0.611764705882353,
+    "R3": 0.6176470588235294,
+    "R4": 0.7529411764705882,
+    "R5": 0.7176470588235294,
+    "R6": 0.3411764705882353,
+    "R6b": 0.6882352941176471,
+    "R7": 0.6823529411764706,
+    "R8": 0.6647058823529411
+   },
+   "yolov8x": {
+    "R0": 0.5411764705882353,
+    "R1": 0.6529411764705882,
+    "R2": 0.6705882352941176,
+    "R3": 0.7058823529411765,
+    "R4": 0.711764705882353,
+    "R5": 0.7,
+    "R6": 0.3588235294117647,
+    "R6b": 0.6235294117647059,
+    "R7": 0.6823529411764706,
+    "R8": 0.6823529411764706
+   }
+  },
+  "including_fitted_rules": {
+   "spread_rule": 0.3803921568627452,
+   "spread_checkpoint": 0.2079831932773109,
+   "pairwise_rule_median": 0.09215686274509804,
+   "pairwise_checkpoint_median": 0.2079831932773109,
+   "n_rules": 14,
+   "n_checkpoints": 3,
+   "rule_exceeds_checkpoint": true,
+   "note": "a sensitivity analysis, not the primary apportionment: the fitted rules' parameters come from these patients"
+  },
+  "n_fitted_rules_excluded": 4
+ },
+ "bounds": {
+  "oracle": {
+   "rtdetr": 1.0,
+   "yolov5x": 0.9705882352941176,
+   "yolov8x": 0.9058823529411765
+  },
+  "trivial": {
+   "rtdetr": 0.3176470588235294,
+   "yolov5x": 0.3176470588235294,
+   "yolov8x": 0.3176470588235294
+  },
+  "source_settings": {
+   "rtdetr": 0.6176470588235294,
+   "n_correct": 105,
+   "condition": "source"
+  }
+ },
+ "fitted": {
+  "rtdetr:R9iso": {
+   "rule": "R9iso",
+   "fitted": true,
+   "calibrator": "isotonic",
+   "fitted_on": "an isotonic map on the screening statistic, both cross-fitted by fold",
+   "k": 10,
+   "folds_fitted": 10,
+   "folds_degenerate": 0,
+   "theta_mode": "fixed",
+   "theta_min": 0.5,
+   "theta_max": 0.5,
+   "theta_spread": 0.0,
+   "confirm_rule": null,
+   "n_returned_by_stage_two": 0,
+   "exact_test_valid": false,
+   "why_not": "a component of this rule was estimated from the patients it is scored on, so its discordant pairs are not exchangeable with the baseline's under the null"
+  },
+  "rtdetr:R10platt": {
+   "rule": "R10platt",
+   "fitted": true,
+   "calibrator": "platt",
+   "fitted_on": "a platt map on the screening statistic, both cross-fitted by fold",
+   "k": 10,
+   "folds_fitted": 10,
+   "folds_degenerate": 0,
+   "theta_mode": "fixed",
+   "theta_min": 0.5,
+   "theta_max": 0.5,
+   "theta_spread": 0.0,
+   "confirm_rule": null,
+   "n_returned_by_stage_two": 0,
+   "exact_test_valid": false,
+   "why_not": "a component of this rule was estimated from the patients it is scored on, so its discordant pairs are not exchangeable with the baseline's under the null"
+  },
+  "rtdetr:R11temp": {
+   "rule": "R11temp",
+   "fitted": true,
+   "calibrator": "temperature",
+   "fitted_on": "a temperature map on the screening statistic, both cross-fitted by fold",
+   "k": 10,
+   "folds_fitted": 10,
+   "folds_degenerate": 0,
+   "theta_mode": "fixed",
+   "theta_min": 0.5,
+   "theta_max": 0.5,
+   "theta_spread": 0.0,
+   "confirm_rule": null,
+   "n_returned_by_stage_two": 0,
+   "exact_test_valid": false,
+   "why_not": "a component of this rule was estimated from the patients it is scored on, so its discordant pairs are not exchangeable with the baseline's under the null"
+  },
+  "rtdetr:R13staged": {
+   "rule": "R13staged",
+   "fitted": true,
+   "calibrator": "platt",
+   "fitted_on": "a platt map on the screening statistic and a threshold set for 95% sensitivity, both cross-fitted by fold",
+   "k": 10,
+   "folds_fitted": 10,
+   "folds_degenerate": 0,
+   "theta_mode": "train_sensitivity",
+   "theta_min": 0.31370691406775164,
+   "theta_max": 0.5356556362038165,
+   "theta_spread": 0.22194872213606487,
+   "confirm_rule": "R4",
+   "n_returned_by_stage_two": 39,
+   "exact_test_valid": false,
+   "why_not": "a component of this rule was estimated from the patients it is scored on, so its discordant pairs are not exchangeable with the baseline's under the null"
+  },
+  "yolov5x:R9iso": {
+   "rule": "R9iso",
+   "fitted": true,
+   "calibrator": "isotonic",
+   "fitted_on": "an isotonic map on the screening statistic, both cross-fitted by fold",
+   "k": 10,
+   "folds_fitted": 10,
+   "folds_degenerate": 0,
+   "theta_mode": "fixed",
+   "theta_min": 0.5,
+   "theta_max": 0.5,
+   "theta_spread": 0.0,
+   "confirm_rule": null,
+   "n_returned_by_stage_two": 0,
+   "exact_test_valid": false,
+   "why_not": "a component of this rule was estimated from the patients it is scored on, so its discordant pairs are not exchangeable with the baseline's under the null"
+  },
+  "yolov5x:R10platt": {
+   "rule": "R10platt",
+   "fitted": true,
+   "calibrator": "platt",
+   "fitted_on": "a platt map on the screening statistic, both cross-fitted by fold",
+   "k": 10,
+   "folds_fitted": 10,
+   "folds_degenerate": 0,
+   "theta_mode": "fixed",
+   "theta_min": 0.5,
+   "theta_max": 0.5,
+   "theta_spread": 0.0,
+   "confirm_rule": null,
+   "n_returned_by_stage_two": 0,
+   "exact_test_valid": false,
+   "why_not": "a component of this rule was estimated from the patients it is scored on, so its discordant pairs are not exchangeable with the baseline's under the null"
+  },
+  "yolov5x:R11temp": {
+   "rule": "R11temp",
+   "fitted": true,
+   "calibrator": "temperature",
+   "fitted_on": "a temperature map on the screening statistic, both cross-fitted by fold",
+   "k": 10,
+   "folds_fitted": 10,
+   "folds_degenerate": 0,
+   "theta_mode": "fixed",
+   "theta_min": 0.5,
+   "theta_max": 0.5,
+   "theta_spread": 0.0,
+   "confirm_rule": null,
+   "n_returned_by_stage_two": 0,
+   "exact_test_valid": false,
+   "why_not": "a component of this rule was estimated from the patients it is scored on, so its discordant pairs are not exchangeable with the baseline's under the null"
+  },
+  "yolov5x:R13staged": {
+   "rule": "R13staged",
+   "fitted": true,
+   "calibrator": "platt",
+   "fitted_on": "a platt map on the screening statistic and a threshold set for 95% sensitivity, both cross-fitted by fold",
+   "k": 10,
+   "folds_fitted": 10,
+   "folds_degenerate": 0,
+   "theta_mode": "train_sensitivity",
+   "theta_min": 0.9513883277438175,
+   "theta_max": 0.9994985920600294,
+   "theta_spread": 0.048110264316211904,
+   "confirm_rule": "R4",
+   "n_returned_by_stage_two": 0,
+   "exact_test_valid": false,
+   "why_not": "a component of this rule was estimated from the patients it is scored on, so its discordant pairs are not exchangeable with the baseline's under the null"
+  },
+  "yolov8x:R9iso": {
+   "rule": "R9iso",
+   "fitted": true,
+   "calibrator": "isotonic",
+   "fitted_on": "an isotonic map on the screening statistic, both cross-fitted by fold",
+   "k": 10,
+   "folds_fitted": 10,
+   "folds_degenerate": 0,
+   "theta_mode": "fixed",
+   "theta_min": 0.5,
+   "theta_max": 0.5,
+   "theta_spread": 0.0,
+   "confirm_rule": null,
+   "n_returned_by_stage_two": 0,
+   "exact_test_valid": false,
+   "why_not": "a component of this rule was estimated from the patients it is scored on, so its discordant pairs are not exchangeable with the baseline's under the null"
+  },
+  "yolov8x:R10platt": {
+   "rule": "R10platt",
+   "fitted": true,
+   "calibrator": "platt",
+   "fitted_on": "a platt map on the screening statistic, both cross-fitted by fold",
+   "k": 10,
+   "folds_fitted": 10,
+   "folds_degenerate": 0,
+   "theta_mode": "fixed",
+   "theta_min": 0.5,
+   "theta_max": 0.5,
+   "theta_spread": 0.0,
+   "confirm_rule": null,
+   "n_returned_by_stage_two": 0,
+   "exact_test_valid": false,
+   "why_not": "a component of this rule was estimated from the patients it is scored on, so its discordant pairs are not exchangeable with the baseline's under the null"
+  },
+  "yolov8x:R11temp": {
+   "rule": "R11temp",
+   "fitted": true,
+   "calibrator": "temperature",
+   "fitted_on": "a temperature map on the screening statistic, both cross-fitted by fold",
+   "k": 10,
+   "folds_fitted": 10,
+   "folds_degenerate": 0,
+   "theta_mode": "fixed",
+   "theta_min": 0.5,
+   "theta_max": 0.5,
+   "theta_spread": 0.0,
+   "confirm_rule": null,
+   "n_returned_by_stage_two": 0,
+   "exact_test_valid": false,
+   "why_not": "a component of this rule was estimated from the patients it is scored on, so its discordant pairs are not exchangeable with the baseline's under the null"
+  },
+  "yolov8x:R13staged": {
+   "rule": "R13staged",
+   "fitted": true,
+   "calibrator": "platt",
+   "fitted_on": "a platt map on the screening statistic and a threshold set for 95% sensitivity, both cross-fitted by fold",
+   "k": 10,
+   "folds_fitted": 10,
+   "folds_degenerate": 0,
+   "theta_mode": "train_sensitivity",
+   "theta_min": 0.7649767232379229,
+   "theta_max": 0.912000122424602,
+   "theta_spread": 0.14702339918667917,
+   "confirm_rule": "R4",
+   "n_returned_by_stage_two": 3,
+   "exact_test_valid": false,
+   "why_not": "a component of this rule was estimated from the patients it is scored on, so its discordant pairs are not exchangeable with the baseline's under the null"
+  }
+ },
+ "calibration": {
+  "raw": {
+   "brier": 0.30514375921049613,
+   "ece": 0.30465696611451365,
+   "bins": 5,
+   "slope": 3.3608580643389856,
+   "intercept": -13.343200068808553,
+   "ici": 0.30790404669576016,
+   "n": 170,
+   "null_reference": 0.01593540092874466,
+   "detail": [
+    {
+     "n": 34,
+     "conf": 0.971845209539593,
+     "acc": 0.2647058823529412
+    },
+    {
+     "n": 34,
+     "conf": 0.9822218390766075,
+     "acc": 0.2647058823529412
+    },
+    {
+     "n": 34,
+     "conf": 0.9864563084105119,
+     "acc": 0.9411764705882353
+    },
+    {
+     "n": 34,
+     "conf": 0.9894527978377307,
+     "acc": 0.9411764705882353
+    },
+    {
+     "n": 34,
+     "conf": 0.994926618409522,
+     "acc": 1.0
+    }
+   ]
+  },
+  "isotonic": {
+   "brier": 0.11116117490361764,
+   "ece": 0.04676786754045522,
+   "bins": 5,
+   "slope": 0.5662107418622149,
+   "intercept": -0.07660358238258791,
+   "ici": 0.02317542759448002,
+   "n": 170,
+   "null_reference": 0.031286514268302,
+   "detail": [
+    {
+     "n": 39,
+     "conf": 0.2271321089948541,
+     "acc": 0.3333333333333333
+    },
+    {
+     "n": 35,
+     "conf": 0.3697318667726831,
+     "acc": 0.3142857142857143
+    },
+    {
+     "n": 35,
+     "conf": 0.9390878398752225,
+     "acc": 0.9142857142857143
+    },
+    {
+     "n": 61,
+     "conf": 1.0,
+     "acc": 0.9836065573770492
+    }
+   ],
+   "folds": 10,
+   "folds_fitted": 10,
+   "folds_degenerate": 0,
+   "cross_fitted": true
+  },
+  "platt": {
+   "brier": 0.16951715557050268,
+   "ece": 0.18588319688422789,
+   "bins": 5,
+   "slope": 0.34827042454380863,
+   "intercept": 0.4940344339080682,
+   "ici": 0.20494641384328907,
+   "n": 170,
+   "null_reference": 0.058536130300789815,
+   "detail": [
+    {
+     "n": 34,
+     "conf": 0.40017107966828463,
+     "acc": 0.29411764705882354
+    },
+    {
+     "n": 34,
+     "conf": 0.632608807607778,
+     "acc": 0.2647058823529412
+    },
+    {
+     "n": 34,
+     "conf": 0.7218826543374129,
+     "acc": 0.9117647058823529
+    },
+    {
+     "n": 34,
+     "conf": 0.7916309228940871,
+     "acc": 0.9411764705882353
+    },
+    {
+     "n": 34,
+     "conf": 0.8839679726822468,
+     "acc": 1.0
+    }
+   ],
+   "folds": 10,
+   "folds_fitted": 10,
+   "folds_degenerate": 0,
+   "cross_fitted": true
+  },
+  "temperature": {
+   "brier": 0.20845353905102906,
+   "ece": 0.18022355686958885,
+   "bins": 5,
+   "slope": 8.989611931553219,
+   "intercept": -7.180321539954635,
+   "ici": 0.2037793872095861,
+   "n": 170,
+   "null_reference": 0.061327099552655306,
+   "detail": [
+    {
+     "n": 34,
+     "conf": 0.6776787991064245,
+     "acc": 0.3235294117647059
+    },
+    {
+     "n": 34,
+     "conf": 0.6997822436284133,
+     "acc": 0.5294117647058824
+    },
+    {
+     "n": 34,
+     "conf": 0.7084560362568452,
+     "acc": 0.7647058823529411
+    },
+    {
+     "n": 34,
+     "conf": 0.7191346368280878,
+     "acc": 0.8235294117647058
+    },
+    {
+     "n": 34,
+     "conf": 0.7546349382431371,
+     "acc": 0.9705882352941176
+    }
+   ],
+   "folds": 10,
+   "folds_fitted": 10,
+   "folds_degenerate": 0,
+   "cross_fitted": true
+  },
+  "endpoint": "binary infection screening",
+  "note": "the raw row is the screening statistic as the rule computes it; the three others are cross-fitted, so each patient's probability comes from a map fitted without that patient. Reported to four decimals: a Brier of 0.000 is indistinguishable from 0.0004. The expected calibration error of a perfectly calibrated predictor is not zero at this sample size, which is what null_reference records."
+ },
+ "selective": {
+  "R0": {
+   "aurc": 0.5160805759396533,
+   "operating": {
+    "0.95": {
+     "coverage": 0.9470588235294117,
+     "n_referred": 9,
+     "threshold": 0.02527755102543363,
+     "threshold_reproduces_coverage": true,
+     "n_at_threshold": 1,
+     "risk": 0.7080745341614907
+    },
+    "0.9": {
+     "coverage": 0.9,
+     "n_referred": 17,
+     "threshold": 0.060136187579360144,
+     "threshold_reproduces_coverage": true,
+     "n_at_threshold": 1,
+     "risk": 0.7254901960784313
+    },
+    "0.8": {
+     "coverage": 0.8,
+     "n_referred": 34,
+     "threshold": 0.1253921908923236,
+     "threshold_reproduces_coverage": true,
+     "n_at_threshold": 1,
+     "risk": 0.6911764705882353
+    }
+   }
+  },
+  "R4": {
+   "aurc": 0.3190538058047739,
+   "operating": {
+    "0.95": {
+     "coverage": 0.9470588235294117,
+     "n_referred": 9,
+     "threshold": 0.0,
+     "threshold_reproduces_coverage": false,
+     "n_at_threshold": 48,
+     "risk": 0.38509316770186336
+    },
+    "0.9": {
+     "coverage": 0.9,
+     "n_referred": 17,
+     "threshold": 0.0,
+     "threshold_reproduces_coverage": false,
+     "n_at_threshold": 48,
+     "risk": 0.40522875816993464
+    },
+    "0.8": {
+     "coverage": 0.8,
+     "n_referred": 34,
+     "threshold": 0.0,
+     "threshold_reproduces_coverage": false,
+     "n_at_threshold": 48,
+     "risk": 0.4338235294117647
+    }
+   }
+  },
+  "note": "kappa = (largest minus second largest class posterior) times the screening score, identically for every rule. The coverage threshold is taken by rank because dozens of patients sit at exactly zero confidence and no quantile separates them. The headline is workload, not the area under the curve."
+ },
+ "error_summary": {
+  "n_errors": 119,
+  "top_category": "many_low_confidence",
+  "top_category_share": 0.42857142857142855,
+  "categories": {
+   "many_low_confidence": 51,
+   "majority_capture": 50,
+   "minority_suppressed": 9,
+   "ovale_vivax": 6,
+   "many_with_a_confident_one": 3
+  },
+  "top_predicted": "P_falciparum",
+  "top_predicted_share": 0.8739495798319328,
+  "median_fragility": 150.5,
+  "median_fragility_false_positive": 207.5,
+  "share_flipped_by_two_boxes": 0.0,
+  "by_centre": {
+   "Lille": 6,
+   "Montpellier": 54,
+   "Nantes": 1,
+   "Rouen": 32,
+   "Saint-Louis": 17,
+   "Toulouse": 9
+  },
+  "share_caveat": "43% of errors fell into the 'many low confidence' category. This describes the decision rule, not the detector: it says every observed patient-level error arrived through that pathway under this rule, not that no other failure mode exists in the detections.",
+  "checkpoint": "rtdetr",
+  "rule": "R0"
+ },
+ "domain": {
+  "difference_in_differences": -0.04642857142857143,
+  "ci": [
+   -0.17161493429919136,
+   0.0836226121996982
+  ],
+  "n_internal": 56,
+  "n_external": 60,
+  "n_degenerate": 0,
+  "note": "speciation only: specificity is not estimable by domain because every uninfected smear is internal"
+ },
+ "field_curve": {
+  "n_eligible": 87,
+  "n_excluded": 83,
+  "min_fields_required": 25,
+  "reps": 10000,
+  "sizes": [
+   5,
+   10,
+   15,
+   20,
+   25
+  ],
+  "condition": "matched",
+  "by_rule": {
+   "R0": {
+    "5": {
+     "mean": 0.3079241379310345,
+     "lo": 0.27586206896551724,
+     "hi": 0.3333333333333333
+    },
+    "10": {
+     "mean": 0.3114758620689655,
+     "lo": 0.28735632183908044,
+     "hi": 0.3333333333333333
+    },
+    "15": {
+     "mean": 0.3136517241379311,
+     "lo": 0.2988505747126437,
+     "hi": 0.3333333333333333
+    },
+    "20": {
+     "mean": 0.31540804597701155,
+     "lo": 0.2988505747126437,
+     "hi": 0.3333333333333333
+    },
+    "25": {
+     "mean": 0.32134827586206893,
+     "lo": 0.3103448275862069,
+     "hi": 0.3218390804597701
+    }
+   },
+   "R4": {
+    "5": {
+     "mean": 0.8176114942528736,
+     "lo": 0.7816091954022989,
+     "hi": 0.8505747126436781
+    },
+    "10": {
+     "mean": 0.8050068965517241,
+     "lo": 0.7701149425287356,
+     "hi": 0.8390804597701149
+    },
+    "15": {
+     "mean": 0.7936344827586207,
+     "lo": 0.7701149425287356,
+     "hi": 0.8275862068965517
+    },
+    "20": {
+     "mean": 0.7840310344827585,
+     "lo": 0.7586206896551724,
+     "hi": 0.8045977011494253
+    },
+    "25": {
+     "mean": 0.7762896551724138,
+     "lo": 0.7586206896551724,
+     "hi": 0.7931034482758621
+    }
+   }
+  }
+ },
+ "power": {
+  "specificity": {
+   "n_uninfected": 54,
+   "n_discordant": 47,
+   "discordance_rate": 0.8703703703703703,
+   "critical_b_at_realised_discordance": 30,
+   "min_discordant_pairs_that_can_reject": 5,
+   "power_if_candidate_wins_every_pair": 1.000000000000006,
+   "detectable": {
+    "psi": 0.6878496431199224,
+    "odds": 2.2035843559332573,
+    "achievable": true,
+    "max_power": 1.000000000000006,
+    "note": "with 54 patients and a discordance rate of 0.870, the candidate would need to win about 2.2 discordant pairs for every one it loses"
+   },
+   "required_n_for_3_to_1": {
+    "n": 31,
+    "power_at_n": 0.8130361124968442,
+    "note": "the smallest n meeting the target; the power curve is not monotone in n because the exact test's critical value jumps"
+   },
+   "sentence": "with 47 discordant pairs among 54 uninfected patients, a one-sided exact test rejects only if at least 30 of them favour the candidate"
+  },
+  "sensitivity": {
+   "n_infected": 116,
+   "margin": -0.05,
+   "observed_diff": -0.03448275862068961,
+   "baseline_sensitivity": 1.0,
+   "discordance_rate": 0.034482758620689655,
+   "feasible_discordance_at_zero": [
+    0.0,
+    0.0
+   ],
+   "power_at_zero_true_difference": 1.0,
+   "detectable": {
+    "delta": -0.0041666671633720405,
+    "achievable": true,
+    "margin": -0.05,
+    "power_at_zero": 1.0,
+    "discordance_was_clipped": true,
+    "note": "a true deficit larger than 0.4 percentage points would usually fail this component (the assumed disagreement rate was reduced to the largest one compatible with the baseline accuracy)"
+   },
+   "sentence": "with 116 infected patients and a 5 percentage point margin, the component concludes non-inferiority with probability 1.00 when the two rules are in truth equally sensitive"
+  },
+  "method_agreement": {
+   "tango_lower": -0.07461244005532133,
+   "bootstrap_lower": -0.06896551724137934,
+   "abs_difference": 0.005646922813941996,
+   "as_share_of_margin": 0.11293845627883992,
+   "same_verdict": true,
+   "governs": "tango",
+   "note": "the percentile bootstrap's type I error at this endpoint's null was 0.063 to 0.076 against a nominal 0.05, so it is reported and not used"
+  },
+  "note": "detectable effects, not observed power. Observed power is a monotone function of the p-value and would restate the test result as if it were an explanation for it."
+ },
+ "nulls": {
+  "winners_curse": {
+   "name": "winners_curse",
+   "observed": 0.1663865546218487,
+   "null_mean": 0.06625126050420167,
+   "null_p95": 0.08991596638655464,
+   "p_value": 0.0004997501249375312,
+   "reps": 2000,
+   "detail": {
+    "n_patients": 170,
+    "n_cells": 42,
+    "best_cell": "yolov5x:R4",
+    "best_accuracy": 0.7529411764705882,
+    "mean_accuracy": 0.5865546218487395,
+    "expected_optimism": 0.06625126050420167,
+    "shrunk_best": 0.6866899159663865,
+    "sentence": "the best of 42 cells stands 16.6 percentage points above the mean cell; under a null in which no cell is better than any other, and with each patient's difficulty held fixed, that gap is 6.6 points on average and exceeds the observed gap in 0.0% of replicates"
+   }
+  },
+  "crossfit": {
+   "k10": {
+    "k": 10,
+    "mean_apparent_gain": 0.0010294117647058852,
+    "p95_apparent_gain": 0.005882352941176561,
+    "max_apparent_gain": 0.03529411764705881,
+    "reps": 120,
+    "n": 170,
+    "monte_carlo_se": 0.00039785670734882587,
+    "reference": "the best constant predictor at the realised prevalence",
+    "note": "the true gain is zero by construction; what is reported here is how much the best of three cross-fitted calibrators appears to gain on pure noise, and is the amount by which an observed fitted-rule gain must be discounted before it is called an improvement"
+   },
+   "loo": {
+    "k": "leave-one-out",
+    "mean_apparent_gain": 0.000588235294117645,
+    "p95_apparent_gain": 0.00588235294117645,
+    "max_apparent_gain": 0.00588235294117645,
+    "reps": 30,
+    "n": 170,
+    "monte_carlo_se": 0.0003276976556065609,
+    "reference": "the best constant predictor at the realised prevalence",
+    "note": "the true gain is zero by construction; what is reported here is how much the best of three cross-fitted calibrators appears to gain on pure noise, and is the amount by which an observed fitted-rule gain must be discounted before it is called an improvement"
+   },
+   "loo_penalty": -0.0004411764705882403,
+   "loo_penalty_se": 0.0005154373997611014,
+   "loo_penalty_resolved": false,
+   "verdict": "the two fold counts left indistinguishable optimism at this number of replicates"
+  },
+  "selection": {
+   "fixed": {
+    "size_after_selection": 0.0,
+    "monte_carlo_se": 0.0,
+    "upper_95": 0.0,
+    "level_preserved": true,
+    "level_verdict": "preserved",
+    "conservatism_spent": 0.0,
+    "selection_was_effectively_deterministic": true
+   },
+   "headroom": {
+    "size_after_selection": 0.0,
+    "monte_carlo_se": 0.0,
+    "upper_95": 0.0,
+    "level_preserved": true,
+    "level_verdict": "preserved",
+    "conservatism_spent": 0.0,
+    "selection_was_effectively_deterministic": true
+   },
+   "discordance": {
+    "size_after_selection": 0.033666666666666664,
+    "monte_carlo_se": 0.0032930847859427193,
+    "upper_95": 0.04012111284711439,
+    "level_preserved": true,
+    "level_verdict": "preserved",
+    "conservatism_spent": 0.033666666666666664,
+    "selection_was_effectively_deterministic": false
+   },
+   "degenerate": false,
+   "verdict": "at these arms the discordance criterion had the largest size (3.37% against a nominal 5%); selection by discordance held its level, as the conditional argument requires"
+  }
+ },
+ "sweep": {
+  "n_configurations": 276,
+  "n_conditions": 3,
+  "n_rules": 9,
+  "target": 135,
+  "tolerance": 5,
+  "n_total": 170,
+  "any_reproduces": false,
+  "n_reproducing": 0,
+  "closest": {
+   "condition": "matched",
+   "rule": "R2",
+   "theta_key": "theta",
+   "theta": 0.1,
+   "n_correct": 119,
+   "gap": 16,
+   "sensitivity": 0.9655172413793104,
+   "specificity": 0.9444444444444444
+  },
+  "range_n_correct": [
+   43,
+   119
+  ],
+  "post_hoc": true,
+  "note": "a post hoc characterisation of the reproduction gap; every configuration here was chosen by its score, so no accuracy in this table estimates the accuracy of anything",
+  "sentence": "across 276 configurations spanning 9 rules, 3 post-processing conditions and the declared threshold grid, 0 landed within 5 of the published 135/170; the closest was R2 at theta=0.1 under matched, scoring 119/170; this is a post hoc sweep and the configurations it names were selected by their scores, so none of these accuracies estimates out-of-sample performance",
+  "checkpoint": "rtdetr",
+  "is_reconstruction_checkpoint": true
+ },
+ "stress": {
+  "rates": [
+   1.0,
+   0.5,
+   0.25,
+   0.1
+  ],
+  "by_rule": {
+   "R0": {
+    "1": {
+     "sensitivity": 1.0,
+     "sensitivity_sd": 0.0,
+     "specificity": 0.0,
+     "specificity_sd": 0.0,
+     "reps": 1
+    },
+    "0.5": {
+     "sensitivity": 1.0,
+     "sensitivity_sd": 0.0,
+     "specificity": 0.0,
+     "specificity_sd": 0.0,
+     "reps": 30
+    },
+    "0.25": {
+     "sensitivity": 1.0,
+     "sensitivity_sd": 0.0,
+     "specificity": 0.0,
+     "specificity_sd": 0.0,
+     "reps": 30
+    },
+    "0.1": {
+     "sensitivity": 1.0,
+     "sensitivity_sd": 0.0,
+     "specificity": 0.0,
+     "specificity_sd": 0.0,
+     "reps": 30
+    }
+   },
+   "R1": {
+    "1": {
+     "sensitivity": 0.9827586206896551,
+     "sensitivity_sd": 0.0,
+     "specificity": 0.7407407407407407,
+     "specificity_sd": 0.0,
+     "reps": 1
+    },
+    "0.5": {
+     "sensitivity": 0.9804597701149426,
+     "sensitivity_sd": 0.00888484185847144,
+     "specificity": 0.7407407407407407,
+     "specificity_sd": 0.0,
+     "reps": 30
+    },
+    "0.25": {
+     "sensitivity": 0.9635057471264369,
+     "sensitivity_sd": 0.011711312570295881,
+     "specificity": 0.7407407407407407,
+     "specificity_sd": 0.0,
+     "reps": 30
+    },
+    "0.1": {
+     "sensitivity": 0.932471264367816,
+     "sensitivity_sd": 0.01725334833595181,
+     "specificity": 0.7407407407407407,
+     "specificity_sd": 0.0,
+     "reps": 30
+    }
+   },
+   "R4": {
+    "1": {
+     "sensitivity": 0.9655172413793104,
+     "sensitivity_sd": 0.0,
+     "specificity": 0.8703703703703703,
+     "specificity_sd": 0.0,
+     "reps": 1
+    },
+    "0.5": {
+     "sensitivity": 0.9479885057471261,
+     "sensitivity_sd": 0.012289313092151215,
+     "specificity": 0.8703703703703703,
+     "specificity_sd": 0.0,
+     "reps": 30
+    },
+    "0.25": {
+     "sensitivity": 0.9068965517241381,
+     "sensitivity_sd": 0.018273693213315692,
+     "specificity": 0.8703703703703703,
+     "specificity_sd": 0.0,
+     "reps": 30
+    },
+    "0.1": {
+     "sensitivity": 0.7577586206896552,
+     "sensitivity_sd": 0.03062873328131212,
+     "specificity": 0.8703703703703703,
+     "specificity_sd": 0.0,
+     "reps": 30
+    }
+   },
+   "R5": {
+    "1": {
+     "sensitivity": 0.8879310344827587,
+     "sensitivity_sd": 0.0,
+     "specificity": 1.0,
+     "specificity_sd": 0.0,
+     "reps": 1
+    },
+    "0.5": {
+     "sensitivity": 0.5522988505747127,
+     "sensitivity_sd": 0.02761612362467578,
+     "specificity": 1.0,
+     "specificity_sd": 0.0,
+     "reps": 30
+    },
+    "0.25": {
+     "sensitivity": 0.002011494252873563,
+     "sensitivity_sd": 0.0036461429713935405,
+     "specificity": 1.0,
+     "specificity_sd": 0.0,
+     "reps": 30
+    },
+    "0.1": {
+     "sensitivity": 0.0,
+     "sensitivity_sd": 0.0,
+     "specificity": 1.0,
+     "specificity_sd": 0.0,
+     "reps": 30
+    }
+   },
+   "R6": {
+    "1": {
+     "sensitivity": 1.0,
+     "sensitivity_sd": 0.0,
+     "specificity": 0.0,
+     "specificity_sd": 0.0,
+     "reps": 1
+    },
+    "0.5": {
+     "sensitivity": 1.0,
+     "sensitivity_sd": 0.0,
+     "specificity": 0.0,
+     "specificity_sd": 0.0,
+     "reps": 30
+    },
+    "0.25": {
+     "sensitivity": 1.0,
+     "sensitivity_sd": 0.0,
+     "specificity": 0.0,
+     "specificity_sd": 0.0,
+     "reps": 30
+    },
+    "0.1": {
+     "sensitivity": 1.0,
+     "sensitivity_sd": 0.0,
+     "specificity": 0.0,
+     "specificity_sd": 0.0,
+     "reps": 30
+    }
+   }
+  },
+  "ordering": {
+   "reference_rate": 1.0,
+   "rules": [
+    "R0",
+    "R1",
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "by_rate": {
+    "1": {
+     "kendall_tau": 1.0,
+     "n_pairs": 9,
+     "n_discordant_pairs": 0,
+     "top_rule": "R0"
+    },
+    "0.5": {
+     "kendall_tau": 1.0,
+     "n_pairs": 9,
+     "n_discordant_pairs": 0,
+     "top_rule": "R0"
+    },
+    "0.25": {
+     "kendall_tau": 1.0,
+     "n_pairs": 9,
+     "n_discordant_pairs": 0,
+     "top_rule": "R0"
+    },
+    "0.1": {
+     "kendall_tau": 1.0,
+     "n_pairs": 9,
+     "n_discordant_pairs": 0,
+     "top_rule": "R0"
+    }
+   },
+   "min_tau": 1.0,
+   "stable": true,
+   "inverted": false,
+   "top_rule_changes": false,
+   "top_rules_seen": [
+    "R0"
+   ]
+  },
+  "donor_mismatch": {
+   "n_infected": 116,
+   "n_with_no_same_centre_donor": 105,
+   "share": 0.9051724137931034,
+   "donor_centres": [
+    "Montpellier"
+   ],
+   "note": "every uninfected patient in this archive comes from one centre, so an infected patient from anywhere else is diluted with fields from a different centre and the dilution carries a domain shift. This count is the size of that problem."
+  },
+  "n_donor_fields": 1692,
+  "reps": 30,
+  "note": "",
+  "sentence": "Diluting each infected patient's fields with parasite-free fields down to a positive-field rate of 0.1, holding the field count and the detector cache fixed, the ordering of the rules was preserved (minimum Kendall tau 1.00 against the undiluted ordering); the best-performing rule was unchanged. This is a sensitivity analysis under a stated resampling model, not an estimate of screening performance: the donor fields come from a different patient, and for 105 of 116 infected patients from a different centre."
+ },
+ "predictive": {
+  "at": {
+   "0.01": {
+    "prevalence": 0.01,
+    "ppv": 0.06997084548104955,
+    "ppv_ci": [
+     0.041322314049586785,
+     0.151623912152807
+    ],
+    "npv": 0.9995999733315554,
+    "npv_ci": [
+     0.9991647525579452,
+     0.9999059649562737
+    ],
+    "assumed": "computed at an assumed prevalence of 1%, not the prevalence of this cohort"
+   },
+   "0.05": {
+    "prevalence": 0.05,
+    "ppv": 0.28161668839634946,
+    "ppv_ci": [
+     0.1834012597258244,
+     0.4821973811752118
+    ],
+    "npv": 0.9979191553312011,
+    "npv_ci": [
+     0.9956631731116733,
+     0.9995102218513614
+    ],
+    "assumed": "computed at an assumed prevalence of 5%, not the prevalence of this cohort"
+   },
+   "0.2": {
+    "prevalence": 0.2,
+    "ppv": 0.6506024096385542,
+    "ppv_ci": [
+     0.516162669447341,
+     0.8156130363150186
+    ],
+    "npv": 0.9901925172539048,
+    "npv_ci": [
+     0.9797297297297297,
+     0.997677818869872
+    ],
+    "assumed": "computed at an assumed prevalence of 20%, not the prevalence of this cohort"
+   },
+   "cohort": {
+    "prevalence": 0.6823529411764706,
+    "ppv": 0.9411764705882354,
+    "npv": 0.9215686274509804,
+    "ppv_ci": [
+     NaN,
+     NaN
+    ],
+    "npv_ci": [
+     NaN,
+     NaN
+    ],
+    "assumed": "the prevalence of this referral-centre cohort (68.2%). Not a screening prevalence and not transportable to one."
+   }
+  },
+  "cohort_prevalence": 0.6823529411764706,
+  "sensitivity": 0.9655172413793104,
+  "specificity": 0.8703703703703703,
+  "scope": "among uninfected patients from the Montpellier cohort of this archive, under the reconstructed pipeline",
+  "note": "",
+  "sentence": "At an assumed prevalence of 1%, the positive predictive value was 7.0% and the negative predictive value 100.0%; at this cohort's own 68.2% prevalence the positive predictive value was 94.1%. Predictive values do not transport between settings, and the cohort figure is a referral-centre quantity. Among uninfected patients from the montpellier cohort of this archive, under the reconstructed pipeline."
+ },
+ "speciation_calibration": {
+  "n": 116,
+  "n_classes": 6,
+  "brier": 0.6445229088861809,
+  "brier_formula": "BS = mean_i sum_k (p_ik - y_ik)^2, range [0, 2]",
+  "per_class": [
+   {
+    "class": "P_falciparum",
+    "n": 43,
+    "mean_probability_when_true": 0.6663812554560927,
+    "mean_probability_when_false": 0.39692429008843466,
+    "interpretable": true
+   },
+   {
+    "class": "P_ovale",
+    "n": 23,
+    "mean_probability_when_true": 0.16446302109442798,
+    "mean_probability_when_false": 0.08149301830810576,
+    "interpretable": true
+   },
+   {
+    "class": "P_malariae",
+    "n": 22,
+    "mean_probability_when_true": 0.19284304829786822,
+    "mean_probability_when_false": 0.07837083000380907,
+    "interpretable": true
+   },
+   {
+    "class": "P_vivax",
+    "n": 22,
+    "mean_probability_when_true": 0.2123087699602352,
+    "mean_probability_when_false": 0.1309825787635278,
+    "interpretable": true
+   },
+   {
+    "class": "Babesia_divergens",
+    "n": 3,
+    "mean_probability_when_true": 0.31623429025252797,
+    "mean_probability_when_false": 0.12632617830742665,
+    "interpretable": false
+   },
+   {
+    "class": "T_brucei",
+    "n": 3,
+    "mean_probability_when_true": 0.26864337941316296,
+    "mean_probability_when_false": 0.02112018643860511,
+    "interpretable": false
+   }
+  ],
+  "top_label_accuracy": 0.4396551724137931,
+  "mean_top_probability": 0.5264420983377881,
+  "probabilities_sum_to_one": true,
+  "uninfected_mass": "none: the posterior is over the parasite classes only, conditional on infection, so no mass is assigned to uninfected",
+  "note": "0 of 116 infected patients carried no parasite evidence and therefore no posterior; they are excluded from this analysis and counted here rather than given a uniform posterior, which would assert equal support where there is none"
+ },
+ "loco": {
+  "overall_speciation_accuracy": 0.5172413793103449,
+  "by_centre": {
+   "Lille": {
+    "n_infected_at_centre": 15,
+    "n_remaining": 101,
+    "accuracy_without_this_centre": 0.48514851485148514,
+    "accuracy_at_this_centre": 0.7333333333333333,
+    "interpretable": true
+   },
+   "Montpellier": {
+    "n_infected_at_centre": 11,
+    "n_remaining": 105,
+    "accuracy_without_this_centre": 0.4857142857142857,
+    "accuracy_at_this_centre": 0.8181818181818182,
+    "interpretable": true
+   },
+   "Nantes": {
+    "n_infected_at_centre": 1,
+    "n_remaining": 115,
+    "accuracy_without_this_centre": 0.5217391304347826,
+    "accuracy_at_this_centre": 0.0,
+    "interpretable": false
+   },
+   "Rouen": {
+    "n_infected_at_centre": 45,
+    "n_remaining": 71,
+    "accuracy_without_this_centre": 0.5915492957746479,
+    "accuracy_at_this_centre": 0.4,
+    "interpretable": true
+   },
+   "Saint-Louis": {
+    "n_infected_at_centre": 22,
+    "n_remaining": 94,
+    "accuracy_without_this_centre": 0.574468085106383,
+    "accuracy_at_this_centre": 0.2727272727272727,
+    "interpretable": true
+   },
+   "Toulouse": {
+    "n_infected_at_centre": 22,
+    "n_remaining": 94,
+    "accuracy_without_this_centre": 0.46808510638297873,
+    "accuracy_at_this_centre": 0.7272727272727273,
+    "interpretable": true
+   }
+  },
+  "max_swing": 0.07430791646430301,
+  "n_interpretable_centres": 5,
+  "endpoint": "speciation only",
+  "note": "specificity cannot appear in a leave-one-centre-out analysis: every uninfected patient comes from one centre, so holding that centre out leaves no negatives to score"
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "cap_high": 6580,
+ "cap_low": 3000,
+ "checkpoints": [
+  "yolov5x"
+ ],
+ "cells_compared": 2720,
+ "cells_changed": 17,
+ "by_rule": [
+  {
+   "rule": "R2",
+   "changed": 13,
+   "n": 170
+  },
+  {
+   "rule": "R6b",
+   "changed": 2,
+   "n": 170
+  },
+  {
+   "rule": "R5",
+   "changed": 1,
+   "n": 170
+  },
+  {
+   "rule": "B1",
+   "changed": 1,
+   "n": 170
+  },
+  {
+   "rule": "R1",
+   "changed": 0,
+   "n": 170
+  },
+  {
+   "rule": "R10platt",
+   "changed": 0,
+   "n": 170
+  },
+  {
+   "rule": "R0",
+   "changed": 0,
+   "n": 170
+  },
+  {
+   "rule": "B0",
+   "changed": 0,
+   "n": 170
+  },
+  {
+   "rule": "R13staged",
+   "changed": 0,
+   "n": 170
+  },
+  {
+   "rule": "R11temp",
+   "changed": 0,
+   "n": 170
+  },
+  {
+   "rule": "R4",
+   "changed": 0,
+   "n": 170
+  },
+  {
+   "rule": "R3",
+   "changed": 0,
+   "n": 170
+  },
+  {
+   "rule": "R6",
+   "changed": 0,
+   "n": 170
+  },
+  {
+   "rule": "R7",
+   "changed": 0,
+   "n": 170
+  },
+  {
+   "rule": "R8",
+   "changed": 0,
+   "n": 170
+  },
+  {
+   "rule": "R9iso",
+   "changed": 0,
+   "n": 170
+  }
+ ],
+ "note": "per-patient labels from mag's own predictions.csv; the quantity the manuscript reports, not a proxy"
+}

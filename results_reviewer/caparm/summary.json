@@ -1,0 +1,152 @@
+{
+ "arm_a": "data\\test",
+ "arm_b": "data\\test_cap3000",
+ "checkpoints": {
+  "rtdetr": {
+   "identical_content": true,
+   "detections_a": 1352400,
+   "detections_b": 1352400,
+   "images_a": 4508,
+   "images_b": 4508
+  },
+  "yolov5x": {
+   "identical_content": false,
+   "detections_a": 9524755,
+   "detections_b": 8576004,
+   "images_a": 4508,
+   "images_b": 4508
+  },
+  "yolov8x": {
+   "identical_content": true,
+   "detections_a": 3827086,
+   "detections_b": 3827086,
+   "images_a": 4507,
+   "images_b": 4507
+  }
+ },
+ "capped_checkpoint": {
+  "checkpoint": "yolov5x",
+  "only_in_a": {
+   "n": 948751,
+   "max_score": 0.942395031452179,
+   "n_at_or_above_0_25": 79502,
+   "n_at_or_above_0_5": 30438,
+   "parasite_n": 9282,
+   "parasite_max_score": 0.9241294264793396
+  },
+  "only_in_b": {
+   "n": 0,
+   "max_score": null,
+   "n_at_or_above_0_25": 0,
+   "n_at_or_above_0_5": 0,
+   "parasite_n": 0,
+   "parasite_max_score": null
+  },
+  "b_is_subset_of_a": true,
+  "verdict": "pure truncation: arm B's boxes are a subset of arm A's"
+ },
+ "changed_calls": [
+  {
+   "rule": "B1",
+   "patient_id": "cf8a3025-c5b8-43e9-8a66-0367abdaa840",
+   "call_a": "P_malariae",
+   "call_b": "P_falciparum"
+  },
+  {
+   "rule": "R2",
+   "patient_id": "3823ed93-015d-4ce9-8255-9b123b7b5fd6",
+   "call_a": "uninfected",
+   "call_b": "Babesia_divergens"
+  },
+  {
+   "rule": "R2",
+   "patient_id": "38351ffa-176e-403b-8ad8-e8ac771ba22c",
+   "call_a": "uninfected",
+   "call_b": "P_falciparum"
+  },
+  {
+   "rule": "R2",
+   "patient_id": "435252d2-45d4-4b6b-9331-330ae1e0dc77",
+   "call_a": "uninfected",
+   "call_b": "T_brucei"
+  },
+  {
+   "rule": "R2",
+   "patient_id": "777e3457-8d19-4393-91bc-2ff9949c8f6e",
+   "call_a": "uninfected",
+   "call_b": "P_falciparum"
+  },
+  {
+   "rule": "R2",
+   "patient_id": "7e2af601-68b2-40b3-ada3-be252c9c6369",
+   "call_a": "uninfected",
+   "call_b": "P_falciparum"
+  },
+  {
+   "rule": "R2",
+   "patient_id": "9f01d763-d656-4a38-9d4e-693fd2fbcdf9",
+   "call_a": "uninfected",
+   "call_b": "P_falciparum"
+  },
+  {
+   "rule": "R2",
+   "patient_id": "a43fd07f-c241-4f35-9a63-b9958cf81367",
+   "call_a": "P_vivax",
+   "call_b": "P_ovale"
+  },
+  {
+   "rule": "R2",
+   "patient_id": "ad8a806e-130d-43d6-ad4e-d4c1a331c7a2",
+   "call_a": "P_ovale",
+   "call_b": "P_vivax"
+  },
+  {
+   "rule": "R2",
+   "patient_id": "af382d1e-4ba1-41e6-8778-937a342e33c5",
+   "call_a": "uninfected",
+   "call_b": "P_vivax"
+  },
+  {
+   "rule": "R2",
+   "patient_id": "d92e581c-c168-4cc2-81f8-7cdf9cb88669",
+   "call_a": "uninfected",
+   "call_b": "P_ovale"
+  },
+  {
+   "rule": "R2",
+   "patient_id": "df03886e-1add-4ada-857d-2f65c5a17735",
+   "call_a": "uninfected",
+   "call_b": "P_falciparum"
+  },
+  {
+   "rule": "R2",
+   "patient_id": "f135afae-4250-479e-bb25-4a10db596b2e",
+   "call_a": "uninfected",
+   "call_b": "P_falciparum"
+  },
+  {
+   "rule": "R2",
+   "patient_id": "f5b4afdf-fd71-4ecc-867e-c3e88bf94dfc",
+   "call_a": "uninfected",
+   "call_b": "Babesia_divergens"
+  },
+  {
+   "rule": "R5",
+   "patient_id": "afbda56e-b471-40fe-addc-3f3fe8e862be",
+   "call_a": "P_falciparum",
+   "call_b": "uninfected"
+  },
+  {
+   "rule": "R6b",
+   "patient_id": "12fb383a-25a4-4d22-8d2c-bb53e9be1dbe",
+   "call_a": "P_malariae",
+   "call_b": "P_ovale"
+  },
+  {
+   "rule": "R6b",
+   "patient_id": "f135afae-4250-479e-bb25-4a10db596b2e",
+   "call_a": "P_falciparum",
+   "call_b": "P_malariae"
+  }
+ ]
+}

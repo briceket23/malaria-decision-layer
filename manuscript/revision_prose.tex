@@ -1,0 +1,34 @@
+% revision_prose.tex --- prose-only additions for the BMC revision (December
+% 2026). Loaded right after resultmacros.tex and bmc_extra_macros.tex.
+% No numerical value is defined or typed here: every numeral still comes from
+% an existing generated layer.
+%
+% 1. Reviewer tables layer (rv... macros, written by reviewer_tables.py from
+%    the stored per-patient calls). It is read from the manuscript folder if
+%    it has been copied there, otherwise from the revision results folder.
+\IfFileExists{reviewer.tex}{\input{reviewer.tex}}{%
+  \PackageWarning{results}{reviewer.tex absent: run reviewer_tables.py}}
+%
+% 2. mainFactorialRulesTable: the body of mainFactorialTable (tables.tex) with
+%    its last row, the B1 "oracle bound", removed (R1 minor 7: B1 is a
+%    descriptive true-class emission rate, not a rule, and is no longer shown
+%    beside the rules). The rows are taken from the generated macro by a
+%    delimited TeX macro; nothing is retyped. The R6 row label "density per
+%    erythrocyte" is relabelled to the detector-defined box ratio (R1 minor 4)
+%    by the same mechanism.
+\makeatletter
+\long\def\rp@stripBone#1B1 & oracle bound#2\rp@stop{%
+  \rp@relabelRsix#1\rp@stop}
+\long\def\rp@relabelRsix#1density per erythrocyte#2\rp@stop{%
+  \expandafter\gdef\csname RES@mainFactorialRulesTable\endcsname{%
+    #1parasite:RBC box ratio#2}}
+\expandafter\expandafter\expandafter\rp@stripBone
+  \csname RES@mainFactorialTable\endcsname\rp@stop
+\makeatother
+%
+% 3. Prose overrides of archive.tex / revision.tex phrase macros (R1 major 4,
+%    R1 minor 7): "screening" is replaced by the binary-call vocabulary and
+%    the oracle is renamed. Every numeral is supplied by an existing macro.
+\defresult{arcIdentifiabilitySentence}{All \R{arcNUninfected} uninfected patients in this archive come from a single centre (\R{arcUninfectedCentres}), so binary specificity and centre are perfectly collinear. This is rank deficiency rather than low power: no estimator separates the two and no sample size repairs it. Every specificity quantity below is therefore an estimate for the \R{arcUninfectedCentres}-negative subset of this archive, and is reported with that scope attached.}
+\defresult{arcEnrichmentSentence}{\R{arcEnrichment} of the fields of an infected patient carry at least one annotated parasite (median \R{arcLoadMedian} parasite boxes per smear, range \R{arcLoadMin} to \R{arcLoadMax}). Fields were selected for annotation, not sampled from a slide, so every rule here is evaluated under field sampling far more favourable than routine slide reading. This is part of the sensitivity estimand and not a limitation disclosed afterwards.}
+\defresult{familyGee}{\R{attrNRules} (the rules entering the patient-clustered model, excluding B1)}

@@ -1,0 +1,227 @@
+% overrides.tex --- declared, documented corrections to macro bodies written by
+% earlier layers. Loaded LAST, so these definitions win.
+%
+% WHY THIS FILE EXISTS
+% Three text macros produced by the engine and the revision layer still carry
+% the vocabulary of a registered study. The analysis was NOT deposited in a
+% public registry (see Methods and Declarations), so those bodies contradict
+% the manuscript wherever they render. The engine layers (results.tex,
+% tables.tex) are byte-frozen against baseline/frozen_results.json and must not
+% be edited: correcting them here preserves that proof while removing the
+% contradiction from the rendered text.
+%
+% Each override below states the original body, what is wrong with it, and the
+% replacement. No numerical value is changed by any override in this file.
+% Where an override touches a macro whose body carries numerals (overrides 6
+% to 8),
+% every numeral is reproduced character for character and only the connecting
+% words change; the digit sequence of the original and the replacement are
+% asserted equal by analysis/check_overrides.py.
+
+% --- 1. r0ThresholdSource (from revision.tex) -------------------------------
+% ORIGINAL: "the registration fixed no explicit threshold for R0: the
+%            documented rule calls a patient infected on any positive summed
+%            evidence, which is the mechanism of its degeneracy under an
+%            unfloored condition"
+% WRONG:    asserts a registration; also duplicates the clause that already
+%           precedes the macro at both call sites.
+% CALLED:   main.tex, supplement.tex (renders in both).
+\defresult{r0ThresholdSource}{which is the mechanism of its degeneracy under an unfloored condition}
+
+% --- 2. selSentence (from results.tex) --------------------------------------
+% ORIGINAL: "the pre-registered criterion chose the checkpoint on which ..."
+% WRONG:    "pre-registered". Not currently called by either document; corrected
+%           so the layer set cannot reintroduce the claim if it is ever called.
+%           Round 4: "not level-preserving" also replaced, because
+%           selSizeHeadroom (results.tex) = 0.00%: headroom selection held its
+%           level in the engine's simulation at these arms.
+\defresult{selSentence}{the pre-specified criterion chose the checkpoint on which the published rule leaves the most room to improve. That criterion is not guaranteed to preserve the level, because headroom contains the count the test statistic is built from; in the engine's size simulation at these arms every criterion, headroom included, held its level, and maximum discordance selects the same checkpoint}
+
+% --- 3. reconForcedSentence (from tables.tex) -------------------------------
+% ORIGINAL: "... so that the registered endpoint could be evaluated ..."
+% WRONG:    "registered". Not currently called by either document; corrected for
+%           the same reason as above.
+\defresult{reconForcedSentence}{The reconstruction gate refused, and this run is recorded as having been forced past it so that the pre-specified endpoint could be evaluated; every quantity downstream carries the comparator's revised description.}
+
+% --- 4. reconVerdict (from results.tex) -------------------------------------
+% ORIGINAL: "not reconstructible from the released artefacts"
+% WRONG:    asserts impossibility. The experiment establishes that WE did not
+%           reproduce the total with the artefacts and the pipeline as we
+%           interpreted and implemented it; other interpretations were not
+%           exhausted. Called in main.tex.
+\defresult{reconVerdict}{not reproduced from the released artefacts using the documented pipeline as we interpreted and implemented it}
+
+% --- 5. primaryVerdict (from results.tex) -----------------------------------
+% ORIGINAL: "... (exact $p$ = $<$0.0001) ..." which renders as "p = <0.0001".
+% WRONG:    malformed relation; also states superiority without the comparator
+%           caveat that the manuscript attaches everywhere else.
+% CALLED:   main.tex.
+\defresult{primaryVerdict}{the specificity component was significant (exact $p<0.0001$) but against a comparator that was constant-positive under this condition, and non-inferiority of sensitivity was not demonstrated, so the intersection--union endpoint was not established}
+
+% --- 6. reconWhere (from results.tex) ---------------------------------------
+% ORIGINAL: "sensitivity 99.1\%; specificity 74.1\%"
+% WRONG:    not an error of fact, an error of punctuation in context. This is a
+%           PHRASE macro spliced inside running sentences at seven call sites
+%           ("the comparator rule reached \R{reconWhere}."), and the internal
+%           semicolon breaks each host sentence in the rendered PDF. The other
+%           semicolon-bearing macros are whole-sentence macros, where the
+%           semicolon is correct; this one is not.
+% CALLED:   main.tex (6), supplement.tex (1).
+% NUMERALS: 99.1 and 74.1, unchanged; only ";" becomes " and".
+\defresult{reconWhere}{sensitivity 99.1\% and specificity 74.1\%}
+
+% --- 7. arcCapSentence (from archive.tex) -----------------------------------
+% ORIGINAL: "... nothing in the pipeline's yield gate --- which checks a floor
+%            --- detects a ceiling. ..."
+% WRONG:    punctuation only. The em-dash pair is one of the constructions this
+%           manuscript no longer uses in running prose; commas do the same work.
+% CALLED:   main.tex.
+% NUMERALS: unchanged.
+\defresult{arcCapSentence}{yolov5x returned exactly the package default detection limit (3,000) on 5 of 20 fields at the cached operating point. A field at the limit is truncated: the highest-scoring boxes are kept and the remainder discarded, and nothing in the pipeline's yield gate, which checks a floor, detects a ceiling. Re-running those fields with the limit lifted to 30,000 showed the truncation discarding 565 boxes (3.6\% of the true output: RBC 555, platelet 7, \emph{P.\,vivax} 2, WBC 1), which moved the parasites-per-erythrocyte statistic from 0.00760 to 0.00775, a bias of 2.0\%. That is material for the density rule, which applies no score filter and therefore reads the censored tail directly. Above a score of 0.0020 the truncation provably changed nothing on these fields, since everything discarded lay below it. The confirmatory pass was therefore run at a limit of 6,580, chosen from the probe's own measured maximum, and the original limit is retained as a pre-specified sensitivity arm.}
+
+% --- 8. permNullSentence (from revision.tex) --------------------------------
+% ORIGINAL: "... within patient and checkpoint --- which leaves every patient
+%            and checkpoint marginal untouched --- gave ..."
+% WRONG:    same em-dash pair, same remedy.
+% CALLED:   main.tex.
+% NUMERALS: unchanged.
+\defresult{permNullSentence}{permutation nulls were constructed symmetrically for the two factors (B = 10,000 each; p-values are (1+r)/(1+B)): permuting each rule's values across checkpoints within patient gave a mean null checkpoint span of 1.7\% against the observed 19.2\% (p = 0.0001); permuting rule labels within patient and checkpoint, which leaves every patient and checkpoint marginal untouched, gave a mean null rule span of 4.7\% against the observed 38.0\% (p = 0.0001)}
+
+% --- 9. calibrationCaveat (from results.tex) --------------------------------
+% ORIGINAL: "calibration acts on the screening statistic alone. It is a
+%            monotone map on one number, ..."
+% WRONG:    vocabulary. "Screening statistic" is the engine's internal name;
+%           the manuscript calls the calibrated quantity the infection score
+%           (defined in S6: t/(1+t), t = R0's summed confidence pooled over
+%           classes) and keeps "patient-level statistic" for each rule's g_i.
+% CALLED:   supplement.tex (S6), where it opens a sentence: capitalised
+%           (round 4).
+% NUMERALS: none.
+\defresult{calibrationCaveat}{Calibration acts on the infection score alone. It is a monotone map on one number, so it can move the infected/uninfected boundary and cannot reorder the species; no speciation result here is attributable to it.}
+
+% --- 10. attrSpreadEstimand (from tables.tex) -------------------------------
+% ORIGINAL: "the difference between the rule marginal-mean spread and the
+%            checkpoint marginal-mean spread in patient-level accuracy,
+%            bootstrapped over patients; pre-declared"
+% WRONG:    the trailing "; pre-declared" repeats "pre-specified" in the host
+%           sentence (S4) and, inside quotation marks, rendered as
+%           "pre-declared ." Prose only (round 4).
+% CALLED:   supplement.tex (S4).
+% NUMERALS: none.
+\defresult{attrSpreadEstimand}{the difference between the rule marginal-mean spread and the checkpoint marginal-mean spread in patient-level accuracy, bootstrapped over patients}
+
+% --- 11-14. Sentence-initial capitals (round 4) -----------------------------
+% The engine writes these sentence macros in lower case for splicing after a
+% colon; in the supplement each now opens a sentence, so only the first letter
+% (or, for locoSentence, the first letter of its second sentence) is
+% capitalised. No other character changes.
+% 11. locoSentence (results.tex): "... to estimate it. specificity cannot
+%     appear ..." -> "Specificity". CALLED: supplement.tex (S9).
+\defresult{locoSentence}{Holding each centre out in turn, speciation accuracy moved by at most 7.4\% from its all-centre value of 51.7\% across the 5 centres with enough infected patients to estimate it. Specificity cannot appear in a leave-one-centre-out analysis: every uninfected patient comes from one centre, so holding that centre out leaves no negatives to score}
+% 12. fittedSentence (results.tex): "the best ..." -> "The best".
+%     CALLED: supplement.tex (S9).
+\defresult{fittedSentence}{The best cross-fitted rule (R13staged on YOLOv5x) reached 74.1\% against 75.3\% for the best rule with parameters fixed in advance, a difference of -1.2\%, to be read against the 0.1\% such a procedure gains on a score carrying no information at all. No exact test is reported against any fitted arm: its parameters come from the patients it is scored on, so its discordant pairs are not exchangeable with the baseline's}
+% 13. selectiveSentence (results.tex): "referring ..." -> "Referring".
+%     CALLED: supplement.tex (S10).
+\defresult{selectiveSentence}{Referring the 17 least confident patients (10\% of the cohort) left a risk of 72.5\% among those still answered automatically, against an area under the risk--coverage curve of 0.5161 for the published rule and 0.3191 for the counting rule. A lower area is better, and the comparison is meaningful because both rules are ranked by the same confidence}
+% 14. wcSentence (results.tex): "the best of 42 cells ..." -> "The best".
+%     CALLED: supplement.tex (S5).
+\defresult{wcSentence}{The best of 42 cells stands 16.6 percentage points above the mean cell; under a null in which no cell is better than any other, and with each patient's difficulty held fixed, that gap is 6.6 points on average and exceeds the observed gap in 0.0\% of replicates}
+
+% --- 15. arcFixedBudgetSentence (from archive.tex) --------------------------
+% ORIGINAL: "rtdetr returned exactly the same number of boxes ..."
+% WRONG:    opens a sentence in lower case, and uses the engine's checkpoint
+%           identifier where the manuscript writes RT-DETR (round 4).
+% CALLED:   main.tex (Results 3.3).
+% NUMERALS: unchanged (300.0).
+\defresult{arcFixedBudgetSentence}{RT-DETR returned exactly the same number of boxes on every field examined (300.0 per field, with no variation between a parasite-dense smear and a clean one). That is a decoder query budget, not a detection count: any statistic that counts, averages or thresholds boxes measures the output convention before it measures the detector. It is the evidence for treating matched post-processing as the only condition in which a checkpoint comparison is interpretable.}
+
+% =========================================================================== %
+% ROUND-3 ADDITIONS (December 2026). These are NEW macros, not overrides: no
+% earlier layer defines them, so check_overrides.py lists them as "not an
+% override". They are placed here because overrides.tex is the one hand-kept
+% layer that both documents load. Each value was read from a stored output
+% named beside it; none is a new computation.
+%
+% niBootLower: the analysis plan's one-sided percentile-bootstrap lower bound
+%   for the sensitivity difference, results/results.json
+%   noninferiority.bootstrap_lower = -0.06896551724137934, in percentage
+%   points at the precision of niLower (results.tex).
+\defresult{niBootLower}{-6.9}
+% srcTab*: the source study's per-species denominators. Table 1 = the archive
+%   manifest (data/patients.csv: 43 P_falciparum, 22 P_vivax); Table 3 = the
+%   denominators of lrPubClassPf (38/42) and lrPubClassPv (6/23), localrun.tex.
+\defresult{srcTabOnePf}{43}
+\defresult{srcTabThreePf}{42}
+\defresult{srcTabOnePv}{22}
+\defresult{srcTabThreePv}{23}
+% fieldCurve*: patients in the field-count curve subset (n_images >= 25 in
+%   data/patients.csv; results/results.json field_curve.n_eligible = 87 =
+%   fieldCurveN) whose reference label is uninfected: 42 of 87 (48.3%).
+\defresult{fieldCurveNUninfected}{42}
+\defresult{fieldCurveUninfectedShare}{48\%}
+% capArmsN: arms compared in the detection-limit arm, results/
+%   cap_sensitivity.json by_rule (16 entries, YOLOv5x only); 170 x 16 =
+%   capCellsCompared (2,720).
+\defresult{capArmsN}{16}
+% geeMatchedIntPMain: geeMatchedIntP (gee.tex, 6.51e-50) and geeMatchedIntPMD
+%   (3.15e-49) stated as a bound for the main text; exact values stay in S4.
+\defresult{geeMatchedIntPMain}{$<10^{-10}$}
+
+% =========================================================================== %
+% ROUND-4 ADDITIONS (December 2026). NEW macros, not overrides (no earlier
+% layer defines them). Each value was read from a stored output named beside
+% it; none is a new computation.
+%
+% fieldCurveReleasedTable: the field-count curve as stored in the released
+%   results object, results/results.json field_curve.by_rule.<rule>.<k>.mean
+%   (k = 5, 10, 15, 20, 25 fields; reps = 10,000), times 100, one decimal:
+%   R0 0.30792, 0.31148, 0.31365, 0.31541, 0.32135;
+%   R4 0.81761, 0.80501, 0.79363, 0.78403, 0.77629.
+%   results/figures/field_curve.pdf is drawn by vendor/mag3.0.1/src/mag/
+%   figures.py field_curve() from the same field_curve object (provenance
+%   string identical in results/results.json and results/figures/
+%   PROVENANCE.txt). tables.tex fieldCurveTable (frozen baseline; R4 81.2 ...
+%   77.6, R0 30.5 ... 32.2) is left untouched and is no longer rendered.
+\defresult{fieldCurveReleasedTable}{R0 & 30.8 & 31.1 & 31.4 & 31.5 & 32.1 \\ R4 & 81.8 & 80.5 & 79.4 & 78.4 & 77.6 \\}
+% cohortDupCheckText: plain-prose rendering of cohortDupCheck (revision.tex,
+%   written by analysis/revision_analyses.py: "Saint-Louis and Toulouse carry
+%   identical species rows and share 0 patient identifier(s); the rows are a
+%   coincidence of distinct patients"). A count of 0 is rendered as "no"; a
+%   new name is used, not an override, so check_overrides.py's numeral
+%   comparison is not affected. Called in main_sn.tex, Table 3 caption.
+\defresult{cohortDupCheckText}{Saint-Louis and Toulouse carry identical species rows and share no patient identifier; the rows are a coincidence of distinct patients}
+% Plain-number family sizes (round 4). The revision-layer macros familySweep,
+%   familyGee and familySelectionNull (revision.tex) carry a parenthetical
+%   gloss ("9 (the rules swept against the published total)") that breaks a
+%   host sentence; these carry the number alone. Values:
+%   sweepNRules = results/results.json sweep.n_rules = 9 (rules R0-R8 in
+%     results/sweep.csv);
+%   geeNRules = fixed rules in results/factorial.csv excluding the bounds and
+%     fitted rules (R0, R1, R2, R3, R4, R5, R6, R6b, R7, R8) = 10 = familyGee;
+%   selNullNCells = results/results.json nulls.winners_curse.detail.n_cells
+%     = 42 = familySelectionNull.
+\defresult{sweepNRules}{9}
+\defresult{geeNRules}{10}
+\defresult{selNullNCells}{42}
+% Sentence-initial numerals (round 4). arcThinSpeciesSentence and
+%   arcRisingSentence (archive.tex) open with a numeral ("2 species ...",
+%   "1 annotated class ..."). New names, not overrides, because the numeral
+%   becomes a word; every other numeral is unchanged (B. divergens 3,
+%   T. brucei 3; 5 patients; 221, 250, 1.131). CALLED: main_sn.tex
+%   (Methods 2.2) and additional_file_1.tex (S9, S13).
+\defresult{arcThinSpeciesSentenceText}{Two species are carried by 5 patients or fewer (\emph{B.\,divergens} 3, \emph{T.\,brucei} 3). A per-class recall over so few patients moves in steps of tens of percentage points, so no per-class claim is made for these species, and a sensitivity analysis excluding them is reported.}
+\defresult{arcRisingSentenceText}{One annotated class gained boxes between the two label trees (\emph{B.\,divergens}, 221 to 250, a factor of 1.131). A crop removes boxes and cannot add one, so these smears were re-annotated rather than only re-cropped. This is a property of the released label trees; it is not a discrepancy between the source publication and its data, and is not reported as one.}
+
+% Round 5: prose form of results.tex stressSensR5 (88.8% at pi=1 to 0.0% at
+%   pi=0.1), pi being the share of a patient's own fields kept (S8). Numbers
+%   unchanged. CALLED: main_sn.tex (Results 3.7).
+\defresult{stressSensRFiveText}{88.8\% with all of a patient's own fields kept to 0.0\% with one in ten kept}
+
+% Language pass (text only; numbers unchanged). locoSentence and ddSentence
+%   report differences between two accuracies, already given in percentage
+%   points in ddSentence's own interval, so the unit is written out.
+\defresult{locoSentence}{Holding each centre out in turn, species-call accuracy moved by at most 7.4 percentage points from its all-centre value of 51.7\% across the 5 centres with enough infected patients to estimate it. Specificity cannot appear in a leave-one-centre-out analysis: every uninfected patient comes from one centre, so holding that centre out leaves no negatives to score}
+\defresult{ddSentence}{on species calls, the candidate's advantage over the baseline differed between internal and external centres by $-$4.6 percentage points (95\% interval $-$17.2 to 8.4 percentage points, 56 internal against 60 external patients). Specificity cannot appear in this contrast: every uninfected smear in the cohort comes from one centre}
+\defresult{errSentence}{of 119 misclassified patients, 42.9\% fell into a single category (many low-confidence detections) and 87.4\% were called \emph{P.\nobreakspace{}falciparum}; the median false positive would have been called correctly after removing 207.5 of its detections, and 0.0\% of them would have turned on two boxes or fewer}
+\defresult{sweepExactList}{R3 at $\theta = 0.6$ under matched; R3 at $\theta = 0.6$ under raw; R5 at $\theta = 0.2$ under source}

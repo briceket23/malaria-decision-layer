@@ -1,0 +1,43 @@
+# command:   python orchestrate.py reviewer
+# date:      2026-12-14T11:05:00Z
+# git HEAD:  8c98b250b836e3dd2abc7e1d6558c99bf7e0b205, plus the uncommitted v3.2 working-tree changes listed below
+# python:    Python 3.9.25 (virtual environment with the requirements.txt pins)
+# packages:  numpy==2.0.2 pandas==2.3.3 pyarrow==21.0.0 matplotlib==3.9.4 statsmodels==0.14.6 scipy==1.13.1 openpyxl==3.1.5 Pillow==11.3.0 pytest==8.4.2
+# platform:  Linux 6.18.44-fc-v1607 x86_64
+# git status --short (before this command):
+#    M CITATION.cff
+#    M LICENSE
+#    M README.md
+#    M analysis/baseline_comparison.json
+#    M analysis/make_supplement_tables.py
+#    M analysis/revision.tex
+#    M manuscript/MISSING_RESULTS.md
+#    M manuscript/additional_file_1.tex
+#    M manuscript/main_sn.tex
+#    M manuscript/outstanding.tex
+#    M manuscript/overrides.tex
+#    M manuscript/resultmacros.tex
+#    M manuscript/s3_tables.tex
+#    M manuscript/supp_generated.tex
+#    M orchestrate.py
+#    M requirements.txt
+#   ?? analysis/selection_bootstrap.py
+#   ?? manuscript/selection.tex
+#   ?? results_reviewer/selection_bootstrap/
+# ---------------------------------------------------------------
+$ /tmp/claude-0/s/926264998936/scratchpad/venv39/bin/python /tmp/claude-0/s/926264998936/scratchpad/work/analysis/reviewer_tables.py --results /tmp/claude-0/s/926264998936/scratchpad/work/results --results-source /tmp/claude-0/s/926264998936/scratchpad/work/results_source --patients /tmp/claude-0/s/926264998936/scratchpad/work/data/patients.csv --out /tmp/claude-0/s/926264998936/scratchpad/work/results_reviewer --extra zoom_source=/tmp/claude-0/s/926264998936/scratchpad/work/results_zoom_source zoom_matched=/tmp/claude-0/s/926264998936/scratchpad/work/results_zoom_matched   (cwd: /tmp/claude-0/s/926264998936/scratchpad/work/analysis)
+wrote /tmp/claude-0/s/926264998936/scratchpad/work/results_reviewer
+  R0 rtdetr matched          six-class 51/170  published 116/170  gap 65
+  R0 rtdetr source           six-class 105/170  published 116/170  gap 11
+  R0 rtdetr zoom_source      six-class 117/170  published 116/170  gap -1
+  R0 rtdetr zoom_matched     six-class 60/170  published 116/170  gap 56
+  sweep: 3 rows hit the published total exactly, 2 distinct confusion signatures; within 5: 73 rows, 38 distinct
+$ /tmp/claude-0/s/926264998936/scratchpad/venv39/bin/python /tmp/claude-0/s/926264998936/scratchpad/work/analysis/gee_diagnostics.py --results /tmp/claude-0/s/926264998936/scratchpad/work/results --results-source /tmp/claude-0/s/926264998936/scratchpad/work/results_source --results-cap /tmp/claude-0/s/926264998936/scratchpad/work/results_cap3000 --patients /tmp/claude-0/s/926264998936/scratchpad/work/data/patients.csv --out /tmp/claude-0/s/926264998936/scratchpad/work/results_reviewer/gee   (cwd: /tmp/claude-0/s/926264998936/scratchpad/work/analysis)
+diagnosing /tmp/claude-0/s/926264998936/scratchpad/work/results
+diagnosing /tmp/claude-0/s/926264998936/scratchpad/work/results_source
+diagnosing /tmp/claude-0/s/926264998936/scratchpad/work/results_cap3000
+wrote /tmp/claude-0/s/926264998936/scratchpad/work/results_reviewer/gee/gee.tex
+wrote /tmp/claude-0/s/926264998936/scratchpad/work/results_reviewer/gee/gee_diagnostics.json
+wrote /tmp/claude-0/s/926264998936/scratchpad/work/results_reviewer/gee/gee_diagnostics.md
+# ---------------------------------------------------------------
+# exit code: 0

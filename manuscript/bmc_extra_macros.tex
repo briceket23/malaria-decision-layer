@@ -1,0 +1,19 @@
+% bmc_extra_macros.tex --- phrase macros added for the BMC revision.
+% Loaded AFTER overrides.tex. No numerical value is defined here; every
+% number remains the engine's. These exist only so that the claims table and
+% the abstract read directional verdicts in words rather than reading raw
+% boolean or component-name macros (primaryFailed = "sensitivity non
+% inferior" and iuReject = "0" rendered as statuses in the previous build,
+% which inverted the meaning of two rows of the claims table).
+\defresult{niVerdictShort}{not demonstrated: one-sided 95\% lower bound \R{niLower} pp lies beyond the \R{niMargin}-point margin}
+\defresult{iuVerdictShort}{not established: the sensitivity component failed}
+\defresult{specVerdictShort}{higher, but against a constant-positive comparator; $c$ is forced to zero}
+
+% Prose-only overrides of two engine phrase macros (numerals unchanged):
+% ddSentence said "the candidate's advantage over the baseline" and
+% "internal and external centres"; the study claims no advantage and no
+% external validation, so the connecting words are neutralised. The
+% selectiveCaveat macro referred to "the predecessor" engine build, which is a
+% change-log remark rather than a result.
+\defresult{ddSentence}{on speciation, the candidate-minus-comparator difference varied between the internal and external centres, as the engine's domain split classifies them, by -4.6\% (95\% interval -17.2 to 8.4 percentage points, 56 internal against 60 external patients). Specificity cannot appear in this contrast: every uninfected smear in the cohort comes from one centre}
+\defresult{selectiveCaveat}{the coverage threshold is taken by rank rather than by quantile value, because dozens of patients sit at exactly zero confidence and no quantile separates them.}

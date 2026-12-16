@@ -1,0 +1,73 @@
+# ---------------------------------------------------------------------------
+# What goes online: code (orchestrate.py, analysis/, vendor/), the small
+# derived results (results*/, baseline/, eda/, data/*.csv, data/manifest*),
+# verification records (verify/) and the manuscript sources (manuscript/).
+# What stays local: the source archive and weights (Zenodo 10.5281/zenodo.8358829),
+# the detection caches and their shards (deposited on Zenodo instead, see
+# README "Zenodo deposit"), local run bundles, build artefacts and editors.
+# ---------------------------------------------------------------------------
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# LaTeX build artefacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Local caches and scratch
+*.tmp
+*.bak
+.mag_cache/
+
+# Source archive and model weights: download from Zenodo, never commit
+data/*.zip
+models/
+weights/
+*.pt
+*.pth
+*.onnx
+Plasmodium-v1/
+
+# Detection caches (large; published on Zenodo, not on GitHub).
+# Any directory under data/ (test/, test-zoom/, test_cap3000/, ...) and any
+# parquet table or shard. The manifests that describe them are committed
+# separately: data/manifest_*.json and data/manifests/<set>/manifest_*.json.
+data/*/
+!data/manifests/
+!data/manifests/**
+_shards/
+*.parquet
+
+# Local run bundles and duplicates kept in the working folder only
+/*.zip
+/*.log
+/results_v301/
+/results_v301_cap3000/
+/zenodo_bundle/
+
+# Shipped on purpose despite the patterns above
+!results/run_all.log
+!manuscript/*.bbl
+!verify/logs_v3.2/*.log
+!results_reviewer/logs/*.log

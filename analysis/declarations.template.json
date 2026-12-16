@@ -1,0 +1,12 @@
+{
+ "ethics_source_study": "[FILL: ethics approval of the SOURCE study, e.g. committee name and reference]",
+ "ethics_present_study": "[FILL: ethics statement for THIS re-analysis of released, de-identified data]",
+ "consent_for_publication": "[FILL: consent statement, or 'not applicable' with the reason]",
+ "funding": "[FILL: funding sources, or 'none']",
+ "author_contributions": "[FILL: CRediT roles per author]",
+ "ai_use": "[FILL: how AI assistance was used in analysis code and manuscript preparation]",
+ "repository_url": "[FILL: URL of the code repository]",
+ "osf_registration": "[FILL: OSF registration DOI or ID]",
+ "code_archive_doi": "[FILL: Zenodo or equivalent archive DOI]",
+ "data_availability": "[FILL: where the Plasmodium-v1 archive and the released checkpoints can be obtained]"
+}

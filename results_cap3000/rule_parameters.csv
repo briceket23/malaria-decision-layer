@@ -1,0 +1,8 @@
+rule,parameter,value,rationale,pre_registered
+R3,k,5,"top-k robustness, an order of magnitude below the median per-patient box count",True
+R4,m,2,minimum evidence: one box is a single-detection artefact,True
+R4,tau,0.50,the source study's own reported operating point,True
+R5,vote_tau,0.50,matches tau so the two counting-family rules share a per-detection floor,True
+R6,rho,0.05,parasitaemia threshold in routine reporting,True
+R6b,rho,0.001,"a screening-sensitive threshold, declared as a sensitivity analysis",True
+R8,beta,10,log-sum-exp sharpness placing it between the max and the sum,True

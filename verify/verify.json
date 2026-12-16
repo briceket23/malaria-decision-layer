@@ -1,0 +1,172 @@
+{
+ "archive": "D:\\malariaaggregation\\malaria_france_data_set\\Plasmodium-v1.zip\\Plasmodium-v1",
+ "mag": "3.0.0 build 8d3140ff57",
+ "generated_utc": "2026-09-01T18:36:07+00:00",
+ "device": "0",
+ "mag_max_det": 3000,
+ "gpu": {
+  "device": "0",
+  "cuda": true,
+  "total_gb": 6.4,
+  "batch": 2,
+  "half": true,
+  "name": "NVIDIA GeForce RTX 4050 Laptop GPU"
+ },
+ "checkpoints": {
+  "rtdetr": {
+   "path": "D:\\malariaaggregation\\malaria_france_data_set\\models\\models\\rt-detr\\model.pt",
+   "problems": [],
+   "sha256": "6b5df5bfc433b6faa1cba32cb35589321ccf4fff1e9d5293366bedde23c428c8",
+   "bytes": 135383339,
+   "metadata": {
+    "format": "ultralytics"
+   },
+   "n_classes": 9
+  },
+  "yolov5x": {
+   "path": "D:\\malariaaggregation\\malaria_france_data_set\\models\\models\\yolov5\\model.pt",
+   "problems": [],
+   "sha256": "1810d0797ed0884905bf50377e6a299994fb2e93d8f9358ea2b7370f650b86b8",
+   "bytes": 173199773,
+   "metadata": {
+    "format": "yolov5-repo"
+   },
+   "n_classes": 9
+  },
+  "yolov8x": {
+   "path": "D:\\malariaaggregation\\malaria_france_data_set\\models\\models\\yolov8\\model.pt",
+   "problems": [],
+   "sha256": "8f014a52219f3efb9ca2ac1e525c28c7f3e30a784cec397337711860e01727c7",
+   "bytes": 136711614,
+   "metadata": {
+    "format": "ultralytics"
+   },
+   "n_classes": 9
+  }
+ },
+ "smoke": {
+  "rtdetr": {
+   "n_images": 20,
+   "problems": [],
+   "notes": [],
+   "loader": "RTDETR",
+   "operating_point": {
+    "conf": 0.001,
+    "iou": 1.0,
+    "agnostic_nms": false,
+    "max_det": 3000
+   },
+   "detections": 6000,
+   "per_field_mean": 300.0,
+   "per_field_min": 300,
+   "per_field_max": 300,
+   "fields_with_any": 20,
+   "seconds_per_field": 0.206,
+   "score_median": 0.0939,
+   "score_max": 0.9839,
+   "non_positive_geometry": 0,
+   "non_positive_geometry_share": 0.0,
+   "min_width": 0.004803,
+   "min_height": 0.004974,
+   "fields_at_cap": 0,
+   "fields_at_cap_share": 0.0
+  },
+  "yolov5x": {
+   "n_images": 20,
+   "problems": [
+    "5 of 20 fields returned exactly 3000 boxes (max_det)"
+   ],
+   "notes": [],
+   "loader": "yolov5-repo",
+   "operating_point": {
+    "conf": 0.001,
+    "iou": 1.0,
+    "agnostic_nms": false,
+    "max_det": 3000
+   },
+   "detections": 54487,
+   "per_field_mean": 2724.3,
+   "per_field_min": 1978,
+   "per_field_max": 3000,
+   "fields_with_any": 20,
+   "seconds_per_field": 0.066,
+   "score_median": 0.9528,
+   "score_max": 0.9856,
+   "non_positive_geometry": 0,
+   "non_positive_geometry_share": 0.0,
+   "min_width": 0.004101,
+   "min_height": 0.006802,
+   "fields_at_cap": 5,
+   "fields_at_cap_share": 0.25,
+   "censoring_threshold": 0.002,
+   "cap_probe": {
+    "probe_max_det": 30000,
+    "n_fields": 5,
+    "true_per_field_mean": 3113.0,
+    "true_per_field_max": 3290,
+    "discarded": 565,
+    "discarded_share": 0.036,
+    "discarded_by_class": {
+     "RBC": 555,
+     "platelet": 7,
+     "P_vivax": 2,
+     "WBC": 1
+    },
+    "still_at_probe_cap": 0,
+    "kept_parasite": 113,
+    "kept_rbc": 14576,
+    "lost_parasite": 2,
+    "lost_rbc": 555,
+    "density_capped": 0.007752,
+    "density_true": 0.0076,
+    "density_bias": 0.02,
+    "material": true,
+    "suggested_max_det": 6580
+   }
+  },
+  "yolov8x": {
+   "n_images": 20,
+   "problems": [],
+   "notes": [],
+   "loader": "YOLO",
+   "operating_point": {
+    "conf": 0.001,
+    "iou": 1.0,
+    "agnostic_nms": false,
+    "max_det": 3000
+   },
+   "detections": 22834,
+   "per_field_mean": 1141.7,
+   "per_field_min": 819,
+   "per_field_max": 1348,
+   "fields_with_any": 20,
+   "seconds_per_field": 0.114,
+   "score_median": 0.9559,
+   "score_max": 0.9759,
+   "non_positive_geometry": 0,
+   "non_positive_geometry_share": 0.0,
+   "min_width": 0.00644,
+   "min_height": 0.007758,
+   "fields_at_cap": 0,
+   "fields_at_cap_share": 0.0
+  }
+ },
+ "agreement": {
+  "excluded": [
+   "yolov5x"
+  ],
+  "per_field_mean": {
+   "rtdetr": 300.0,
+   "yolov8x": 1141.7
+  },
+  "ratio_max_to_min": 3.81,
+  "fixed_budget": [
+   "rtdetr"
+  ]
+ },
+ "projection": {
+  "fields": 4508,
+  "total_minutes": 29.0
+ },
+ "verdict": "1 of 3 checkpoint(s) failed: yolov5x"
+}

@@ -1,0 +1,6 @@
+{
+  "forced_past_reconstruction": true,
+  "reason": "registered endpoint must be evaluated; refusal recorded",
+  "decided_by": "operator via --accept-reconstruction-refusal",
+  "decided_at": "2026-08-31T21:06:47+00:00"
+}
