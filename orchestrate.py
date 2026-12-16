@@ -199,7 +199,7 @@ def cmd_register(args) -> int:
                    "environment.tex", "overrides.tex",
                    "bmc_extra_macros.tex", "gee.tex", "localrun.tex",
                    "reviewer.tex", "revision_prose.tex",
-                   "supp_generated.tex", "selection.tex")]
+                   "supp_generated.tex", "selection.tex", "manifests.tex")]
         fwd += ["--macros", *[str(p) for p in layers if p.is_file()]]
     if "--known" not in fwd:
         fwd += ["--known", str(ANALYSIS / "results_keys.txt")]

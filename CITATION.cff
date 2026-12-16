@@ -8,7 +8,12 @@ abstract: >-
   measuring how patient-level calls change across downstream inference
   configurations with a released detector's output held fixed.
 type: software
+version: "3.2"
 license: MIT
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25307439"
+    description: "Zenodo deposit: cached detector outputs and archived copy of release v3.2"
 repository-code: "https://github.com/briceket23/malaria-decision-layer"
 authors:
   - family-names: "Fomazou Tchinda"

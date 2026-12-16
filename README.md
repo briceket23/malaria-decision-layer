@@ -89,8 +89,9 @@ malaria-decision-layer/
 The SHA-256 manifests of the cached detector outputs are
 `data/manifest_<checkpoint>.json` (test images: checkpoint hash, content hash
 of the whole cache, settings and counts) and `results_cap3000/provenance.json`
-(detection-limit arm). The test-zoom manifests are not yet in this release;
-`analysis/make_zenodo_bundle.py` adds them under `data/manifests/test-zoom/`. The
+(detection-limit arm). The manifests of all three cache sets (test, test-zoom,
+detection-limit) are also in `data/manifests/<set>/`, as written by
+`analysis/make_zenodo_bundle.py` from the deposited caches. The
 provenance of that run (engine build, checkpoint hashes, detection counts,
 return code) is in its log, `results_reviewer/logs/runB_detect.log`, and in
 Additional file 1, S16.
@@ -101,9 +102,8 @@ Not included, because they are large or belong to the source study:
   from Zenodo, DOI above);
 - the cached detector outputs (the raw detection caches). They are not in
   this repository because of their size; they are deposited on Zenodo
-  together with an archived copy of this release (DOI to be added here once
-  the deposit is published; see "Zenodo deposit" below) and, until then, are
-  available from the corresponding author on request. They are
+  together with an archived copy of this release, DOI
+  [10.5281/zenodo.25307439](https://doi.org/10.5281/zenodo.25307439) (see "Zenodo deposit" below). They are
   needed only for Tier B below, not to verify the reported numbers (Tier A).
 
 ## Requirements
@@ -133,7 +133,7 @@ No installation of `mag` is needed: `orchestrate.py` puts
   released checkpoints on the Plasmodium-v1 images from Zenodo, on a CUDA GPU,
   rebuilds the cached detector outputs and then every result. The cached
   detector outputs are not in this repository; they are deposited on Zenodo
-  (see "Zenodo deposit"; on request until then), and with them the cache-level
+  ([10.5281/zenodo.25307439](https://doi.org/10.5281/zenodo.25307439)), and with them the cache-level
   commands (`equivalence`, `scores`, `caparm`) run without a GPU.
 
 What each Tier A command reads (from `orchestrate.py`):
@@ -242,8 +242,7 @@ byte-identical and every JSON value matches.
 
 This regenerates the cached detector outputs and every result from scratch.
 The cached detector outputs of the reported run are not in this repository
-(they are deposited on Zenodo, see "Zenodo deposit"; on request until
-then). Tier B
+(they are deposited on Zenodo, [10.5281/zenodo.25307439](https://doi.org/10.5281/zenodo.25307439)). Tier B
 needs the Plasmodium-v1 archive and weights from Zenodo
 (DOI 10.5281/zenodo.8358829), a CUDA GPU with `torch` and
 `ultralytics` (recorded run: torch 2.7.1+cu118, ultralytics 8.4.127, NVIDIA
@@ -283,7 +282,12 @@ python orchestrate.py caparm --data /path/to/data       # row-by-row diff of the
 ## Zenodo deposit of the derived materials
 
 The cached detector outputs are deposited on Zenodo, not on GitHub, together
-with an archived copy of this release. The deposit is built on the computer
+with an archived copy of this release: DOI
+[10.5281/zenodo.25307439](https://doi.org/10.5281/zenodo.25307439) (CC BY 4.0). It holds one ZIP per cache set
+(test: RT-DETR content `e170b0bef248`, YOLOv5x `6e6f85743379`, YOLOv8x
+`0c5b8ff2ee48`; test-zoom: `2a3bb3783960`, `321e01278c14`, `a6a666cd751f`;
+detection-limit arm: as test except YOLOv5x `90e22805b1f9`), the release
+archive and `SHA256SUMS.txt`. The deposit was built on the computer
 that holds the caches, from the repository root, with the environment above:
 
 ```bash
@@ -311,10 +315,9 @@ the one recorded in this release (`data/manifest_*.json`,
 
 It also copies every cache manifest to `data/manifests/<set>/`, which is
 committed, so the cache-level hashes (including those of the test-zoom
-caches) are published with the code. Then, on Zenodo: New upload, "Reserve
-DOI", upload every file, fill the form from `zenodo_metadata.json`, and add
-the reserved DOI to the Data availability statement, to `CITATION.cff` and to
-this README before publishing.
+caches) are published with the code. To rebuild the deposit yourself, run the
+commands above on your own caches and compare `cache_summary.json` with the
+manifests in `data/manifests/`.
 
 ## Class ontology when comparing with the source study
 

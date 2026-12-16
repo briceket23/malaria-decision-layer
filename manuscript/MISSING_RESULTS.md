@@ -1,6 +1,6 @@
 # Outstanding results
 
-Generated 2026-12-16T06:23:31+00:00 from `main_sn.tex`.
+Generated 2026-12-16T21:50:27+00:00 from `main_sn.tex`.
 
 The manuscript calls **194** result macros.
 **194** are resolved from a completed run; **0** are not yet produced.

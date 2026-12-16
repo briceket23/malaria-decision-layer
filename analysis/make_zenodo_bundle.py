@@ -197,11 +197,17 @@ def metadata(sets_info: dict) -> dict:
         "description": "\n".join(lines),
         "creators": [
             {"name": "Fomazou Tchinda, Cyrille Brice", "orcid": "0009-0005-5176-3934",
-             "affiliation": "University of Douala"},
-            {"name": "Offole, Florence", "affiliation": "University of Douala"},
-            {"name": "Essola, Dieudonné", "affiliation": "University of Douala"},
+             "affiliation": "Laboratory of Methods, National Higher Polytechnic School of "
+                            "Douala, University of Douala, Cameroon"},
+            {"name": "Offole, Florence",
+             "affiliation": "Laboratory of Mechanics and Materials (LaMM), National Higher "
+                            "Polytechnic School of Douala, University of Douala, Cameroon"},
+            {"name": "Essola, Dieudonné",
+             "affiliation": "Laboratory of Mechanics and Materials (LaMM), National Higher "
+                            "Polytechnic School of Douala, University of Douala, Cameroon"},
             {"name": "Onana Akoa, François Anicet",
-             "affiliation": "Catholic University of Central Africa"}],
+             "affiliation": "Faculty of Health Sciences, Catholic University of Central "
+                            "Africa, Yaoundé, Cameroon"}],
         "license": "cc-by-4.0",
         "keywords": ["malaria microscopy", "object detection", "patient-level aggregation",
                      "reproducibility", "RT-DETR", "YOLO", "Plasmodium-v1"],

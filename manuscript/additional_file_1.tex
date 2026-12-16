@@ -1150,9 +1150,8 @@ produced.
 \paragraph{Release contents.} The analysis code, the per-patient calls for
 every rule, condition and checkpoint on the test and test-zoom image sets,
 the frozen results, the verification logs and the SHA-256 manifests (of every file supplied and of the cached detector
-outputs for the test images) are
-provided with this article as Additional file~2 (release v3.2 of the analysis repository), which will be
-mirrored as release v3.2 of
+outputs for the test, test-zoom and detection-limit caches) are
+provided with this article as Additional file~2 (release v3.2 of the analysis repository) and as release v3.2 of
 \url{https://github.com/briceket23/malaria-decision-layer}. With Additional
 file~2 alone, without the images, the cached detector outputs or a GPU
 (Tier~A), the stored results can be checked against the frozen results
@@ -1161,8 +1160,10 @@ Additional file~1 rebuilt from the stored calls
 (\texttt{python orchestrate.py reviewer}) and the offline tests run
 (\texttt{python orchestrate.py test}). Regenerating the detections (Tier~B)
 requires the public Zenodo images and checkpoints \cite{guemas2023data}, the
-released code and a CUDA GPU. The cached detector outputs themselves are not
-included because of their size; they will be deposited on Zenodo together with an archived copy of Additional file~2, and the DOI of that deposit will be added before publication; until then they are available from the corresponding author on request. The code is released under the
+released code and a CUDA GPU. The cached detector outputs themselves (test, test-zoom and
+detection-limit caches, with their manifests) are not included because of
+their size; they are deposited on Zenodo together with an archived copy of
+Additional file~2, \url{https://doi.org/10.5281/zenodo.25307439} (CC~BY~4.0). The code is released under the
 MIT licence and the derived data under CC~BY~4.0; the source images,
 annotations and checkpoints are not redistributed (Declarations, main text).
 Release v3.2 uses the same analysis engine (3.0.1) and the same analysis
@@ -1178,7 +1179,8 @@ and the generated tables of this file; the patient table; the SHA-256
 manifests of the cached detector outputs (for the test images, one per
 checkpoint with the checkpoint hash and the content hash of the whole cache,
 S13; for the detection-limit arm, the same hashes in its provenance record;
-none yet for the test-zoom caches, S16); the per-patient calls for every rule, condition and checkpoint
+for the test-zoom caches, the same fields in
+\texttt{data/manifests/test-zoom/}, S16); the per-patient calls for every rule, condition and checkpoint
 on the test images, on the test-zoom images and in the detection-limit arm;
 the frozen baseline; the generated macro layers; the detection and
 verification logs; and the SHA-256 of every file of the archive
@@ -1277,12 +1279,16 @@ test-image cache manifests (S13). It read the \R{tfFieldsZoom} fields of the
 \R{lrZoomFieldsWithBoxYveight} fields. The per-patient calls computed from
 these caches are released (\texttt{results\_zoom\_source/},
 \texttt{results\_zoom\_matched/}) and are re-scored by
-\texttt{python orchestrate.py reviewer}. Unlike the test-image caches, the
-test-zoom caches have no published content hashes: the release holds no
-manifest for them. A reader can therefore verify every test-zoom table from
-the released calls, but can confirm that the calls came from these caches
-only by regenerating the detections from the public images and checkpoints
-(S15). The analysis on these images remains post hoc.
+\texttt{python orchestrate.py reviewer}. The caches themselves are
+deposited on Zenodo (S15), and their manifests are released in
+\texttt{data/manifests/test-zoom/}: content SHA-256 \texttt{\R{mfZoomContentRtdetr}}
+(RT-DETR), \texttt{\R{mfZoomContentYvfive}} (YOLOv5x) and
+\texttt{\R{mfZoomContentYveight}} (YOLOv8x), first 12 hexadecimal characters;
+the checkpoint hashes in these manifests are those of the test-image caches.
+Before deposit, every table was checked against its manifest with the
+engine's own loader. A reader can therefore verify every test-zoom table from
+the released calls and tie those calls to the deposited caches without
+regenerating the detections. The analysis on these images remains post hoc.
 
 \paragraph{Reconstruction.} R0 implements the source study's documented
 patient rule, which sums confidences over a smear's fields and takes the class
